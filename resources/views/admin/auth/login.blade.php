@@ -14,7 +14,7 @@
             <div class="col-md-7 d-none d-md-flex flex-column justify-content-center 
                 align-items-center text-dark p-4 bg-cover text-center">
                 <img src="{{ asset('images/logo.png') }}" alt="E-Rent Logo" width="100">
-                <h4 class="fw-bold m-0">E<span class="text-danger">-Rent</span></h4>
+                <h4 class="logo m-2">E<span class="text-danger">-Rent</span></h4>
                 <h3 class="fw-bold mt-3">Manage Properties With Ease</h3>
                 <p class="text-dark small mt-2" style="max-width: 80%;">
                     Streamline your rental management, secure, fast, and effortless admin control.

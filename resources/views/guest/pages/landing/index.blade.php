@@ -32,7 +32,7 @@
     </div>
 </section>
 @include('guest.pages.landing.property')
-@if(auth()->user()->role !== 'host')
+@if(auth()->check() && auth()->user()->role !== 'host')
     <section class="py-5" style="background: linear-gradient(135deg, #1f2937, #111827); color: #fff;">
         <div class="container text-center py-5">
             <div class="mx-auto mb-4" style="max-width: 650px;">

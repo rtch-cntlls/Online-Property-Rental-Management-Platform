@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HostController;
+use App\Http\Controllers\Admin\PropertyController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Controllers\Guest\LandingPageController;
 use App\Http\Controllers\Guest\GuestSettingsController;
@@ -28,6 +30,12 @@ Route::prefix('admin')->group(function () {
         Route::get('hosts/rejected', [HostController::class, 'rejected'])->name('admin.hosts.rejected');
         Route::post('/hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
         Route::get('hosts/{id}', [HostController::class, 'show'])->name('admin.hosts.show');
+        Route::get('properties', [PropertyController::class, 'index'])->name('admin.properties.index');
+        Route::get('profile', [ProfileController::class, 'index'])->name('admin.profile.index');
+        Route::post('profile/update', [ProfileController::class, 'update'])->name('admin.profile.update');
+        Route::post('profile/update-image', [ProfileController::class, 'updateImage'])->name('admin.profile.updateImage');
+        Route::post('profile/update-password', [ProfileController::class, 'updatePassword'])->name('admin.profile.updatePassword');
+        
         Route::post('logout', [AdminLoginController::class, 'logout'])->name('admin.logout');
     });
 

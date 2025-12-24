@@ -17,7 +17,9 @@ class HostController extends Controller
         $hosts = User::withCount('properties')
             ->whereHas('hostProfile', function ($query) {
                 $query->where('status', 'pending');
-            })->get();
+            })
+            ->latest()
+            ->paginate(10);
 
         return view('admin.pages.hosts.pending', compact('hosts'));
     }
@@ -27,7 +29,9 @@ class HostController extends Controller
         $hosts = User::withCount('properties')
             ->whereHas('hostProfile', function ($query) {
                 $query->where('status', 'approved');
-            })->get();
+            })
+            ->latest()
+            ->paginate(10);
 
         return view('admin.pages.hosts.approved', compact('hosts'));
     }
@@ -37,7 +41,9 @@ class HostController extends Controller
         $hosts = User::withCount('properties')
             ->whereHas('hostProfile', function ($query) {
                 $query->where('status', 'rejected');
-            })->get();
+            })
+            ->latest()
+            ->paginate(10);
 
         return view('admin.pages.hosts.rejected', compact('hosts'));
     }
@@ -45,13 +51,15 @@ class HostController extends Controller
     public function show($id)
     {
         $host = User::with('hostProfile')
-                    ->withCount('properties')
-                    ->with('properties')
-                    ->findOrFail($id);
-    
-        return view('admin.pages.hosts.show', compact('host'));
+            ->withCount('properties')
+            ->findOrFail($id);
+
+        $properties = Property::where('user_id', $host->id)
+            ->latest()
+            ->paginate(5);
+
+        return view('admin.pages.hosts.show', compact('host', 'properties'));
     }
-    
 
     public function approve($id)
     {

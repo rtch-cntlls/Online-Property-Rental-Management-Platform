@@ -1,8 +1,13 @@
 body {
     font-family: sans-serif;
 }
-.logo{
+@font-face {
+    font-family: 'font';
+    src: url('/font/font.ttf');
+}
+.logo span{
     color: rgb(78, 148, 209);
+    font-family: 'font';
 }
 .navbar {
     border-bottom: 1px solid #e5e7eb;

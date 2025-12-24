@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'font';
+    src: url('/font/font.ttf');
+}
+.logo span{
+    color: rgb(78, 148, 209);
+    font-family: 'font';
+}
 .modern-link {
     position: relative;
     padding-bottom: 3px;

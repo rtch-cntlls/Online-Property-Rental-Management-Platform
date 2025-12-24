@@ -13,9 +13,9 @@
 <body class="bg-light text-dark">
     <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top py-2">
         <div class="container">
-            <a class="navbar-brand fw-bold text-primary fs-4 d-flex align-items-center" href="{{ url('/') }}">
+            <a class="navbar-brand fw-bold text-primary fs-4 d-flex align-items-center logo" href="{{ url('/') }}">
                 <img src="{{ asset('images/logo.png') }}" alt="E-Rent Logo" width="40">
-               <span class="logo">E</span><span class="text-danger">-rent</span>
+               <span>E</span><span class="text-danger">-rent</span>
             </a>
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav gap-3 align-items-center">

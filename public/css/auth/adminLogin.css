@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'font';
+    src: url('/font/font.ttf');
+}
+.logo{
+    color: rgb(78, 148, 209);
+    font-family: 'font';
+}
 .adminlogin h4{
     color: rgb(78, 148, 209);
 }

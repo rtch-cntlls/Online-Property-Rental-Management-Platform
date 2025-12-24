@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Dashboard')
 @section('content')
-<div class="container py-3">
+<div class="container-fluid py-4 px-5">
     <h3 class="mb-3 fw-bold">Overview Dashboard</h3>
     @include('admin.pages.dashboard.includes.cards')
     @include('admin.pages.dashboard.includes.recent-property')

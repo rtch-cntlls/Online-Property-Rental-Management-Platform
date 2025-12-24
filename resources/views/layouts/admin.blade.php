@@ -13,9 +13,9 @@
 <body>
     <nav class="navbar navbar-expand-lg p-5 sticky-top bg-white">
         <div class="container-fluid d-flex justify-content-between align-items-center">
-            <a class="navbar-brand d-flex align-items-center" href="#">
+            <a class="navbar-brand d-flex align-items-center logo" href="#">
                 <img src="{{ asset('images/logo.png') }}" alt="E-Rent Logo" width="40">
-               <span class="logo">E</span><span class="text-danger">-rent</span>
+               <span>E</span><span class="text-danger">-rent</span>
             </a>
             <ul class="navbar-nav mx-auto d-flex flex-row">
                 <li class="nav-item dropdown">
@@ -60,9 +60,9 @@
                             </a>
                         </li>                        
                     </ul>
-                </li>                            
+                </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Properties</a>
+                    <a class="nav-link" href="{{ route('admin.properties.index') }}">Properties</a>
                 </li>
                 <li class="nav-item dropdown">
                    <a class="text-dark nav-link d-flex align-items-center" href="#" id="dashboardDropdown" role="button"
@@ -70,10 +70,9 @@
                         Settings
                         <i class="ms-1 fas fa-chevron-down fa-xs"></i>
                     </a>
-                
                     <ul class="dropdown-menu dropdown-wide" aria-labelledby="settingsDropdown">
                         <li>
-                            <a class="dropdown-item d-flex align-items-center p-3" href="#">
+                            <a class="dropdown-item d-flex align-items-center p-3" href="{{ route('admin.profile.index') }}">
                                 <i class="fas fa-user-cog me-3"></i> Profile Settings
                             </a>
                         </li>
@@ -93,21 +92,25 @@
                             </a>
                         </li>
                     </ul>
-                </li>                
+                </li>
             </ul>
             <div class="d-flex align-items-center">
                 <div class="notification">
                     <i class="fas fa-bell fa-lg"></i>
                 </div>
-                <a class="d-flex align-items-center text-decoration-none" href="#">
-                    <i class="fas fa-user-circle fa-lg"></i>
+                <a class="d-flex align-items-center text-decoration-none" href="{{ route('admin.profile.index') }}">
+                    <img id="profilePreview" src="{{ Auth::guard('admin')->user()->profile_image ? 
+                    asset('admins/' . Auth::guard('admin')->user()->profile_image) : asset('images/admin-avatar.png') }}"
+                    alt="Profile Image"
+                    class="rounded-circle"
+                    width="30" height="30">
                 </a> 
             </div>
         </div>
     </nav>
-    <main class="bg-light">
+    <main class="bg-light min-vh-100">
         @yield('content')
-    </main>  
+    </main>      
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
