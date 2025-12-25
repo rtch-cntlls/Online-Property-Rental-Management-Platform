@@ -1,12 +1,14 @@
 <section id="about" class="py-5" style="background: #f9fafb;">
     <div class="container">
-
+        @php
+            $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
+        @endphp
         <div class="text-center mb-5" style="max-width: 700px; margin: auto;">
-            <h3 class="fw-bold mb-3">About E-Rent</h3>
+            <h3 class="fw-bold mb-3">About {{ $siteName }}</h3>
             <p class="text-muted" style="font-size: 15px;">
-                E-Rent is your trusted rental platform designed to make property searching and hosting
+                {{ $siteName }} is your trusted rental platform designed to make property searching and hosting
                 simple, secure, and convenient. Whether you’re looking for a place to stay or a way to earn,
-                E-Rent helps you make smart rental decisions with ease.
+                {{ $siteName }} helps you make smart rental decisions with ease.
             </p>
         </div>
         <div class="row g-4">

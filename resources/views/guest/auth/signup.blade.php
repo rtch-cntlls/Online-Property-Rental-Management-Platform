@@ -1,5 +1,5 @@
 @extends('layouts.guest')
-@section('title', 'Create Account • E-Rent')
+@section('title', 'Create Account')
 @section('content')
 @include('components.sweetAlert')
 <div class="min-vh-100 d-flex align-items-center justify-content-center bg-light page-fade">
@@ -7,7 +7,7 @@
         <div class="row justify-content-center shadow-sm overflow-hidden bg-white">
             <div class="col-lg-5 col-md-8 p-5">
                 <div class="text-center mb-3">
-                    <p class="text-muted mb-0">Join E-Rent and start your rental journey</p>
+                    <p class="text-muted mb-0">Join and start your rental journey</p>
                 </div>
                 <h5 class="text-center fw-semibold mb-4 text-dark">Create your account</h5>
                 <div class="mb-3">

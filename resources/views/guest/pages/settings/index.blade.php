@@ -1,17 +1,12 @@
 @extends('layouts.guest')
-@section('title', 'Settings • E-Rent')
-
+@section('title', 'Settings')
 @section('content')
 <div class="container my-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-
-            <!-- Page Header -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="text-primary fw-bold"><i class="fas fa-cog me-2"></i>Settings</h2>
             </div>
-
-            <!-- Profile Info Card -->
             <div class="card mb-4 shadow-sm border-0">
                 <div class="card-body">
                     <h5 class="fw-semibold mb-3"><i class="fas fa-user me-2"></i>Profile Information</h5>
@@ -50,8 +45,6 @@
                     </a>
                 </div>
             </div>
-
-            <!-- Account Settings Card -->
             <div class="card mb-4 shadow-sm border-0">
                 <div class="card-body">
                     <h5 class="fw-semibold mb-3"><i class="fas fa-lock me-2"></i>Account Settings</h5>
@@ -71,8 +64,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Upgrade to Property Owner Card -->
             <div class="card mb-4 shadow-sm border-primary">
                 <div class="card-header bg-primary text-white">
                     <h5 class="mb-0"><i class="fas fa-building me-2"></i>Become a Property Owner</h5>
@@ -84,8 +75,6 @@
                     </a>
                 </div>
             </div>
-
-            <!-- Help & Support Card -->
             <div class="card mb-4 shadow-sm border-0">
                 <div class="card-body">
                     <h5 class="fw-semibold mb-3"><i class="fas fa-question-circle me-2"></i>Help & Support</h5>

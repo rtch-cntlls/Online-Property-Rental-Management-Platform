@@ -1,5 +1,5 @@
 @extends('layouts.guest')
-@section('title', 'Login • E-Rent')
+@section('title', 'Login')
 @section('content')
 @include('components.sweetAlert')
 <div class="min-vh-100 d-flex align-items-center justify-content-center bg-light page-fade">

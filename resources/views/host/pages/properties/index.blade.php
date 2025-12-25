@@ -1,5 +1,5 @@
 @extends('layouts.host')
-@section('title', 'My Properties • E-Rent')
+@section('title', 'My Properties')
 @section('content')
 @include('components.sweetAlert')
 <div class="container">

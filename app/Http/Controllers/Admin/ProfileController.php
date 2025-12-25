@@ -16,6 +16,12 @@ class ProfileController extends Controller
         return view('admin.pages.profile.index', compact('admin'));
     }
 
+    public function password()
+    {
+        $admin = Auth::guard('admin')->user();
+        return view('admin.pages.profile.change-password', compact('admin'));
+    }
+
     public function update(Request $request)
     {
         $admin = Auth::guard('admin')->user();

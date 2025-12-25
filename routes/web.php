@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HostController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Controllers\Guest\LandingPageController;
 use App\Http\Controllers\Guest\GuestSettingsController;
@@ -34,8 +35,10 @@ Route::prefix('admin')->group(function () {
         Route::get('profile', [ProfileController::class, 'index'])->name('admin.profile.index');
         Route::post('profile/update', [ProfileController::class, 'update'])->name('admin.profile.update');
         Route::post('profile/update-image', [ProfileController::class, 'updateImage'])->name('admin.profile.updateImage');
+        Route::get('change-password', [ProfileController::class, 'password'])->name('admin.password');
         Route::post('profile/update-password', [ProfileController::class, 'updatePassword'])->name('admin.profile.updatePassword');
-        
+        Route::get('settings', [SettingsController::class, 'index'])->name('admin.settings.index');
+        Route::post('settings', [SettingsController::class, 'update'])->name('admin.settings.update');
         Route::post('logout', [AdminLoginController::class, 'logout'])->name('admin.logout');
     });
 

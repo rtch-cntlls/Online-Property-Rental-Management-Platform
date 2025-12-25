@@ -6,15 +6,28 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="{{ asset('css/auth/adminLogin.css') }}">
-    <title>E-Rent Admin Login</title>
+    <title>{{ $siteSettings->site_name ?? 'E-Rent' }} Admin Login</title>
 </head>
 <body class="adminlogin">
+    @php
+        $logoPath = $siteSettings && $siteSettings->site_logo 
+                    ? asset('settings/' . $siteSettings->site_logo) 
+                    : asset('images/logo.png');
+
+        $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
+
+        $nameLength = strlen($siteName);
+        $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
+        $redPart = substr($siteName, -5);
+    @endphp
     <div class="container vh-100 d-flex justify-content-center align-items-center">
         <div class="row w-100 shadow-lg rounded overflow-hidden bg-white" style="max-width: 900px;">
             <div class="col-md-7 d-none d-md-flex flex-column justify-content-center 
                 align-items-center text-dark p-4 bg-cover text-center">
-                <img src="{{ asset('images/logo.png') }}" alt="E-Rent Logo" width="100">
-                <h4 class="logo m-2">E<span class="text-danger">-Rent</span></h4>
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="80" class="mb-3">
+                <h4 class="fw-bold m-0 logo">
+                    <span>{{ $normalPart }}</span><span class="text-danger">{{ $redPart }}</span>
+                </h4>
                 <h3 class="fw-bold mt-3">Manage Properties With Ease</h3>
                 <p class="text-dark small mt-2" style="max-width: 80%;">
                     Streamline your rental management, secure, fast, and effortless admin control.
@@ -25,10 +38,12 @@
                     @csrf
                     <div class="mb-4">
                         <div class="text-center d-block d-md-none">
-                            <img src="{{ asset('images/logo.png') }}" alt="E-Rent Logo" width="80">
-                            <h4 class="fw-bold m-0">E<span class="text-danger">-Rent</span> Admin Login</h4>
-                            <small class="text-muted m-0" style="font-size:13px;">Please enter your credential to continue</small>
-                        </div>
+                            <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="70" class="mb-3">
+                            <h4 class="fw-bold m-0 logo">
+                                <span>{{ $normalPart }}</span><span class="text-danger">{{ $redPart }}</span>
+                            </h4>
+                            <small class="text-muted m-0" style="font-size:13px;">Please enter your credentials to continue</small>
+                        </div>                                     
                         <div class="mt-2 mb-0 d-none d-md-block">
                             <h3 class="fw-bold">Login</h3>
                             <small class="text-muted m-0" style="font-size:13px;">Please enter your credential to continue</small>

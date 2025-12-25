@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'E-rent') - Find Your Perfect Rental Home</title>
+    <title>@yield('title') - Find Your Perfect Rental Home</title>
     <meta name="description" content="Discover beautiful apartments, houses, and condos for rent. Modern living starts here.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -14,8 +14,19 @@
     <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top py-2">
         <div class="container">
             <a class="navbar-brand fw-bold text-primary fs-4 d-flex align-items-center logo" href="{{ url('/') }}">
-                <img src="{{ asset('images/logo.png') }}" alt="E-Rent Logo" width="40">
-               <span>E</span><span class="text-danger">-rent</span>
+                @php
+                    $logoPath = $siteSettings && $siteSettings->site_logo 
+                                ? asset('settings/' . $siteSettings->site_logo) 
+                                : asset('images/logo.png');
+            
+                    $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
+            
+                    $nameLength = strlen($siteName);
+                    $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
+                    $redPart = substr($siteName, -5);
+                @endphp
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="40">
+                <span>{{ $normalPart }}</span><span class="text-danger">{{ $redPart }}</span>
             </a>
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav gap-3 align-items-center">
@@ -102,17 +113,21 @@
     <footer id="contact" class="py-5 mt-5" style="background: #f9fafb;">
         <div class="container">
             <div class="row g-4">
+                @php
+                    $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
+                    $tagline = $siteSettings && $siteSettings->tagline ? $siteSettings->tagline : 'A simple and reliable platform for listing properties and booking stays with ease.';
+                @endphp
                 <div class="col-md-4">
-                    <h4 class="fw-bold mb-2">E-rent</h4>
+                    <h4 class="fw-bold mb-2">{{ $siteName }}</h4>
                     <p class="text-muted mb-3" style="max-width: 260px;">
-                        A simple and reliable platform for listing properties and booking stays with ease.
+                        {{ $tagline }}
                     </p>
                     <div class="d-flex gap-3 mt-3">
                         <i class="fab fa-facebook fa-lg text-muted"></i>
                         <i class="fab fa-instagram fa-lg text-muted"></i>
                         <i class="fab fa-twitter fa-lg text-muted"></i>
                     </div>
-                </div>
+                </div>            
                 <div class="col-md-2">
                     <h6 class="fw-semibold mb-3">Explore</h6>
                     <ul class="list-unstyled small">
