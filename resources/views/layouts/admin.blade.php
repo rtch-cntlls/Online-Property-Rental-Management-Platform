@@ -94,11 +94,6 @@
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item d-flex align-items-center p-3" href="#">
-                                <i class="fas fa-bell me-3"></i> Notifications
-                            </a>
-                        </li>
-                        <li>
                             <a class="dropdown-item d-flex align-items-center p-3" href="{{ route('admin.settings.index') }}">
                                 <i class="fas fa-cogs me-3"></i> Site Settings
                             </a>

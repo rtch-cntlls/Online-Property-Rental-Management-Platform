@@ -4,24 +4,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const labels = JSON.parse(canvas.dataset.labels);
     const dataCounts = JSON.parse(canvas.dataset.values);
+    const ctx = canvas.getContext('2d');
 
-    new Chart(canvas, {
+    new Chart(ctx, {
         type: 'radar',
         data: {
-            labels: labels,
+            labels: labels.map(label => label.toUpperCase()),
             datasets: [{
-                label: 'Number of Listings',
+                label: 'Listings',
                 data: dataCounts,
                 fill: true,
-                backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                borderColor: 'rgba(59, 130, 246, 1)',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                borderColor: '#3b82f6',
                 borderWidth: 2,
-                pointBackgroundColor: 'rgba(59, 130, 246, 1)',
-                pointRadius: 5,
-                pointHoverRadius: 7,
-                pointBorderColor: '#fff',
-                pointHoverBorderColor: 'rgba(59, 130, 246, 1)',
-                tension: 0.4
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#3b82f6',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.1
             }]
         },
         options: {
@@ -29,47 +30,46 @@ document.addEventListener("DOMContentLoaded", function () {
             maintainAspectRatio: false,
             scales: {
                 r: {
-                    angleLines: { color: 'rgba(0,0,0,0.05)' },
-                    grid: { color: 'rgba(0,0,0,0.03)' },
+                    angleLines: { 
+                        display: true,
+                        color: '#f3f4f6' 
+                    },
+                    grid: { 
+                        color: '#f3f4f6' 
+                    },
                     suggestedMin: 0,
-                    suggestedMax: Math.max(...dataCounts) + 5,
                     ticks: {
-                        stepSize: 1,
-                        backdropColor: 'transparent',
-                        color: '#6c757d',
-                        font: { size: 12 }
+                        display: false,
+                        stepSize: 1
                     },
                     pointLabels: {
-                        color: '#495057',
-                        font: { size: 13, weight: '500' }
+                        color: '#6b7280',
+                        font: { 
+                            size: 11, 
+                            weight: '600',
+                            family: "'Inter', sans-serif"
+                        },
+                        padding: 15
                     }
                 }
             },
             plugins: {
-                legend: {
-                    display: true,
-                    position: 'top',
-                    labels: {
-                        font: { size: 13 },
-                        usePointStyle: true,
-                        padding: 20
-                    }
-                },
+                legend: { display: false },
                 tooltip: {
-                    enabled: true,
-                    callbacks: {
-                        label: function(context) {
-                            return `${context.label}: ${context.raw} listings`;
-                        }
-                    },
-                    padding: 10,
+                    backgroundColor: '#1f2937',
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: { size: 13 },
                     bodyFont: { size: 13 },
-                    cornerRadius: 6
+                    displayColors: false,
+                    callbacks: {
+                        label: (context) => ` ${context.raw} Total Listings`
+                    }
                 }
             },
             animation: {
-                duration: 1000,
-                easing: 'easeOutQuart'
+                duration: 1500,
+                easing: 'easeOutElastic'
             }
         }
     });

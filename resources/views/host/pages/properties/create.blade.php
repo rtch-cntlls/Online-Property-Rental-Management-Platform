@@ -1,182 +1,189 @@
 @extends('layouts.host')
 @section('title', 'Add Property • E-Rent')
+
 @section('content')
 @include('components.sweetAlert')
-<div class="container create-property">
-    <div class="card shadow-sm border-0 p-4">
-        <form action="{{ route('host.properties.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <h4 class="fw-semibold text-primary">
-                    <i class="fas fa-plus-circle me-2"></i> Add New Property
-                </h4>
-                <div>
-                    <button type="submit" class="btn btn-primary btn-sm">
-                        <i class="fas fa-plus fa-sm me-2"></i><span class="text-uppercase fw-semibold small">Add Property</span>
-                    </button>
-                    <a href="{{ route('host.properties') }}" class="btn btn-outline-secondary btn-sm">
-                        <span class="text-uppercase fw-semibold small">Cancel</span>
-                    </a>
+
+<div class="container py-4">
+    <form action="{{ route('host.properties.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-1">
+                        <li class="breadcrumb-item"><a href="{{ route('host.properties') }}" class="text-decoration-none">Properties</a></li>
+                        <li class="breadcrumb-item active">New Listing</li>
+                    </ol>
+                </nav>
+                <h3 class="fw-bold text-dark m-0">Create New Listing</h3>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ route('host.properties') }}" class="btn btn-light border rounded-pill px-4">Cancel</a>
+                <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                    <i class="bi bi-cloud-arrow-up me-2"></i>Publish Property
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+                        <h6 class="fw-bold m-0"><i class="bi bi-info-circle me-2 text-primary"></i>Basic Information</h6>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold small text-secondary">Property Title</label>
+                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="e.g. Modern Minimalist Condo near IT Park">
+                            @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label fw-semibold small text-secondary">Description</label>
+                            <textarea name="description" rows="5" class="form-control @error('description') is-invalid @enderror" placeholder="Describe the atmosphere, neighborhood, and unique features...">{{ old('description') }}</textarea>
+                            @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+                        <h6 class="fw-bold m-0"><i class="bi bi-images me-2 text-primary"></i>Property Photos</h6>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="upload-zone border border-2 border-dashed rounded-4 p-5 text-center position-relative mb-3">
+                            <input type="file" name="images[]" id="images" class="position-absolute opacity-0 w-100 h-100 start-0 top-0" style="cursor:pointer" multiple accept="image/*">
+                            <i class="bi bi-cloud-upload fs-1 text-primary opacity-50"></i>
+                            <h6 class="mt-3 fw-bold">Click to upload photos</h6>
+                            <p class="text-muted small">High-quality JPG or PNG files (Max 10 images)</p>
+                        </div>
+                        <div id="image-preview-container" class="d-flex flex-wrap gap-2">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+                        <h6 class="fw-bold m-0"><i class="bi bi-stars me-2 text-primary"></i>Amenities</h6>
+                        <p class="text-muted small mb-0">Select amenities based on your property type.</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div id="amenities-container" class="d-flex flex-wrap gap-2">
+                            <div class="text-muted small py-3 italic">Please select a Property Type first to see available amenities.</div>
+                        </div>
+                        <input type="hidden" name="amenities" id="amenities-input" value="{{ old('amenities', '') }}">
+                    </div>
                 </div>
             </div>
-            <div class="row g-3">
-                <div class="col-md-12">
-                    <div>
-                        <label for="title" class="form-label fw-semibold small">Title</label>
-                        <input type="text" name="title" id="title" class="form-control @error('title') is-invalid @enderror"
-                               value="{{ old('title') }}" placeholder="Property Title">
-                        @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+
+            <div class="col-lg-4">
+                
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+                        <h6 class="fw-bold m-0"><i class="bi bi-currency-dollar me-2 text-primary"></i>Pricing (₱)</h6>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-secondary">Base Price per Night</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">₱</span>
+                                <input type="number" name="price_per_night" class="form-control border-start-0 ps-0" value="{{ old('price_per_night') }}" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold small text-secondary">Cleaning Fee</label>
+                                <input type="number" name="cleaning_fee" class="form-control" value="{{ old('cleaning_fee') }}" placeholder="0">
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold small text-secondary">Service Fee</label>
+                                <input type="number" name="service_fee" class="form-control" value="{{ old('service_fee') }}" placeholder="0">
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-12">
-                    <div>
-                        <label for="description" class="form-label fw-semibold small">Description</label>
-                        <textarea name="description" id="description" rows="4" class="form-control form-control-lg rounded-3 @error('description') is-invalid @enderror" placeholder="Write a brief description">{{ old('description') }}</textarea>
-                        @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+                        <h6 class="fw-bold m-0"><i class="bi bi-house-gear me-2 text-primary"></i>Logistics</h6>
                     </div>
-                </div>
-                <div class="col-md-6">
-                    <div>
-                        <label for="type" class="form-label fw-semibold small">Property Type</label>
-                        <select name="type" id="type" class="form-select rounded-3 @error('type') is-invalid @enderror">
-                            <option value="" selected disabled>Select a property type</option>
-                            @foreach($propertyTypes as $category => $types)
-                                <optgroup label="{{ ucfirst($category) }}">
-                                    @foreach($types as $type)
-                                        <option value="{{ $type }}" {{ old('type') == $type ? 'selected' : '' }}>{{ $type }}</option>
-                                    @endforeach
-                                </optgroup>
-                            @endforeach
-                        </select>
-                        @error('type')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div>
-                        <label for="full_address" class="form-label fw-semibold small">Full Address</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light"><i class="fas fa-map-marker-alt"></i></span>
-                            <input type="text" name="full_address" id="full_address" class="form-control rounded-end @error('full_address') is-invalid @enderror" value="{{ old('full_address') }}" placeholder="123 Street, City, Country">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-secondary">Property Type</label>
+                            <select name="type" id="type" class="form-select @error('type') is-invalid @enderror">
+                                <option value="" selected disabled>Select type...</option>
+                                @foreach($propertyTypes as $category => $types)
+                                    <optgroup label="{{ ucfirst($category) }}">
+                                        @foreach($types as $type)
+                                            <option value="{{ $type }}" {{ old('type') == $type ? 'selected' : '' }}>{{ $type }}</option>
+                                        @endforeach
+                                    </optgroup>
+                                @endforeach
+                            </select>
+                            @error('type')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-secondary">Location</label>
+                            <input type="text" name="full_address" class="form-control @error('full_address') is-invalid @enderror" value="{{ old('full_address') }}" placeholder="City, Region">
                             @error('full_address')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="price_per_night" class="form-label fw-semibold small">Price (₱)</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light">₱</span>
-                            <input type="number" step="0.01" name="price_per_night" id="price_per_night" class="form-control rounded-end @error('price_per_night') is-invalid @enderror" value="{{ old('price_per_night') }}">
-                            @error('price_per_night')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small text-secondary">Max Guests</label>
+                                <input type="number" name="max_guests" class="form-control @error('max_guests') is-invalid @enderror" value="{{ old('max_guests') }}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small text-secondary">Bedrooms</label>
+                                <input type="number" name="bedrooms" class="form-control @error('bedrooms') is-invalid @enderror" value="{{ old('bedrooms') }}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small text-secondary">Beds</label>
+                                <input type="number" name="beds" class="form-control @error('beds') is-invalid @enderror" value="{{ old('beds') }}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small text-secondary">Bathrooms</label>
+                                <input type="number" name="bathrooms" class="form-control @error('bathrooms') is-invalid @enderror" value="{{ old('bathrooms') }}">
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="cleaning_fee" class="form-label fw-semibold small">Cleaning Fee (₱)</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light">₱</span>
-                            <input type="number" step="0.01" name="cleaning_fee" id="cleaning_fee" class="form-control rounded-end @error('cleaning_fee') is-invalid @enderror" value="{{ old('cleaning_fee') }}">
-                            @error('cleaning_fee')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small text-secondary">Check-in</label>
+                                <input type="time" name="check_in_time" class="form-control" value="{{ old('check_in_time') }}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small text-secondary">Check-out</label>
+                                <input type="time" name="check_out_time" class="form-control" value="{{ old('check_out_time') }}">
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="service_fee" class="form-label fw-semibold small">Service Fee (₱)</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light">₱</span>
-                            <input type="number" step="0.01" name="service_fee" id="service_fee" class="form-control rounded-end @error('service_fee') is-invalid @enderror" value="{{ old('service_fee') }}">
-                            @error('service_fee')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                
+                        <div class="mb-0">
+                            <label class="form-label fw-semibold small text-secondary">Stay (Fixed Days)</label>
+                            <div class="input-group">
+                                <input type="number" name="fixed_days" class="form-control" value="{{ old('fixed_days') }}" placeholder="1">
+                                <span class="input-group-text bg-light text-muted small">Days</span>
+                            </div>
+                            <div class="form-text text-muted small">Leave as 1 if no minimum stay is required.</div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div>
-                        <label for="max_guests" class="form-label fw-semibold small">Max Guests</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light"><i class="fas fa-users"></i></span>
-                            <input type="number" name="max_guests" id="max_guests" class="form-control rounded-end @error('max_guests') is-invalid @enderror" value="{{ old('max_guests') }}">
-                            @error('max_guests')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div>
-                        <label for="bedrooms" class="form-label fw-semibold small">Bedrooms</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light"><i class="fas fa-bed"></i></span>
-                            <input type="number" name="bedrooms" id="bedrooms" class="form-control rounded-end @error('bedrooms') is-invalid @enderror" value="{{ old('bedrooms') }}">
-                            @error('bedrooms')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div>
-                        <label for="bathrooms" class="form-label fw-semibold small">Bathrooms</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light"><i class="fas fa-shower"></i></span>
-                            <input type="number" name="bathrooms" id="bathrooms" class="form-control rounded-end @error('bathrooms') is-invalid @enderror" value="{{ old('bathrooms') }}">
-                            @error('bathrooms')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div>
-                        <label for="beds" class="form-label fw-semibold small">Beds</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light"><i class="fas fa-bed-pulse"></i></span>
-                            <input type="number" name="beds" id="beds" class="form-control rounded-end @error('beds') is-invalid @enderror" value="{{ old('beds') }}">
-                            @error('beds')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="fixed_days" class="form-label fw-semibold small">Fixed Days (optional)</label>
-                        <div class="input-group rounded-3">
-                            <span class="input-group-text bg-light"><i class="fas fa-calendar-days"></i></span>
-                            <input type="number" name="fixed_days" id="fixed_days" class="form-control rounded-end @error('fixed_days') is-invalid @enderror" value="{{ old('fixed_days') }}">
-                            @error('fixed_days')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="check_in_time" class="form-label fw-semibold small">Check-in Time</label>
-                        <input type="time" name="check_in_time" id="check_in_time" class="form-control @error('check_in_time') is-invalid @enderror" value="{{ old('check_in_time') }}">
-                        @error('check_in_time')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div>
-                        <label for="check_out_time" class="form-label fw-semibold small">Check-out Time</label>
-                        <input type="time" name="check_out_time" id="check_out_time" class="form-control @error('check_out_time') is-invalid @enderror" value="{{ old('check_out_time') }}">
-                        @error('check_out_time')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div>
-                        <label for="images" class="form-label fw-semibold small">Property Images</label>
-                        <input type="file" name="images[]" id="images" class="form-control @error('images.*') is-invalid @enderror" multiple accept="image/*">
-                        <small class="text-muted">You can select multiple images</small>
-                        @error('images.*')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div>
-                        <label class="form-label fw-semibold small">Amenities</label>
-                        <div id="amenities-container" class="d-flex flex-wrap gap-2"></div>
-                        <input type="hidden" name="amenities" id="amenities-input" value="{{ old('amenities', '') }}">
-                        @error('amenities')<div class="text-danger small">{{ $message }}</div>@enderror
                     </div>
                 </div>
             </div>
-        </form>
-    </div>
+        </div>
+    </form>
 </div>
 
+<style>
+    .upload-zone { transition: all 0.2s ease; border-color: #dee2e6 !important; }
+    .upload-zone:hover { border-color: #3b82f6 !important; background-color: #f8fafc; }
+    .btn-amenity { transition: all 0.2s ease; }
+    .preview-img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+</style>
+
 <script>
+
     const amenitiesData = @json($propertyAmenities);
     const typeSelect = document.getElementById('type');
     const amenitiesContainer = document.getElementById('amenities-container');
@@ -184,39 +191,53 @@
 
     function renderAmenities(selectedType) {
         amenitiesContainer.innerHTML = '';
-        if (!amenitiesData[selectedType]) return;
+        if (!amenitiesData[selectedType]) {
+            amenitiesContainer.innerHTML = '<div class="text-muted small py-3 italic">Please select a Property Type first.</div>';
+            return;
+        }
 
         amenitiesData[selectedType].forEach(amenity => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'btn btn-outline-secondary btn-sm';
+            button.className = 'btn btn-outline-secondary btn-sm rounded-pill px-3 py-1 btn-amenity';
             button.textContent = amenity;
 
-            button.addEventListener('click', function() {
-                this.classList.toggle('btn-success');
-                this.classList.toggle('btn-outline-secondary');
-
-                const selected = Array.from(amenitiesContainer.querySelectorAll('.btn-success'))
+            const updateInput = () => {
+                const selected = Array.from(amenitiesContainer.querySelectorAll('.btn-primary'))
                     .map(btn => btn.textContent);
                 amenitiesInput.value = selected.join(',');
+            };
+
+            button.addEventListener('click', function() {
+                this.classList.toggle('btn-primary');
+                this.classList.toggle('btn-outline-secondary');
+                updateInput();
             });
 
-            const oldAmenities = amenitiesInput.value.split(',');
-            if (oldAmenities.includes(amenity)) {
-                button.classList.remove('btn-outline-secondary');
-                button.classList.add('btn-success');
+            if (amenitiesInput.value.split(',').includes(amenity)) {
+                button.classList.replace('btn-outline-secondary', 'btn-primary');
             }
 
             amenitiesContainer.appendChild(button);
         });
     }
 
-    typeSelect.addEventListener('change', function() {
-        renderAmenities(this.value);
-    });
+    typeSelect.addEventListener('change', function() { renderAmenities(this.value); });
+    if (typeSelect.value) renderAmenities(typeSelect.value);
 
-    if (typeSelect.value) {
-        renderAmenities(typeSelect.value);
-    }
+    document.getElementById('images').addEventListener('change', function(e) {
+        const container = document.getElementById('image-preview-container');
+        container.innerHTML = '';
+        Array.from(e.target.files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.className = 'preview-img shadow-sm';
+                container.appendChild(img);
+            }
+            reader.readAsDataURL(file);
+        });
+    });
 </script>
 @endsection

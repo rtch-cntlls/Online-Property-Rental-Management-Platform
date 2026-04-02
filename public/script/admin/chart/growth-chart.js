@@ -1,56 +1,85 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const ctx = document.getElementById('userGrowthChart').getContext('2d');
+    const canvas = document.getElementById('userGrowthChart');
+    if (!canvas) return;
 
-    const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-    gradient.addColorStop(0, 'rgba(54, 162, 235, 0.4)');
+    const ctx = canvas.getContext('2d');
+    const months = JSON.parse(canvas.dataset.months);
+    const counts = JSON.parse(canvas.dataset.counts);
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(54, 162, 235, 0.12)');
     gradient.addColorStop(1, 'rgba(54, 162, 235, 0)');
 
     new Chart(ctx, {
         type: 'line',
         data: {
-            labels: window.userGrowthData.months,
+            labels: months,
             datasets: [{
-                label: '',
-                data: window.userGrowthData.counts,
+                data: counts,
                 fill: true,
                 backgroundColor: gradient,
                 borderColor: '#36A2EB',
-                borderWidth: 2,
-                tension: 0.4,
-                pointBackgroundColor: '#36A2EB',
-                pointBorderColor: '#fff',
-                pointRadius: 5,
-                pointHoverRadius: 7,
+                borderWidth: 3,
+                tension: 0.45,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#36A2EB',
+                pointBorderWidth: 2,
+                pointRadius: 0,
+                pointHoverRadius: 6,
+                pointHitRadius: 20,
                 pointHoverBackgroundColor: '#36A2EB',
                 pointHoverBorderColor: '#fff',
+                pointHoverBorderWidth: 2,
             }]
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    enabled: true,
+                    mode: 'index',
+                    intersect: false,
                     backgroundColor: '#1f2937',
-                    titleColor: '#f3f4f6',
-                    bodyColor: '#f3f4f6',
-                    titleFont: { weight: 'bold' },
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: { size: 13, weight: 'bold' },
+                    bodyFont: { size: 13 },
                     callbacks: {
-                        title: (tooltipItems) => tooltipItems[0].label,
-                        label: (item) => `Users: ${item.formattedValue}`
+                        label: (item) => ` New Registrations: ${item.formattedValue}`
                     }
                 }
             },
             scales: {
                 x: {
                     grid: { display: false },
-                    ticks: { color: '#6b7280', font: { size: 13 } }
+                    offset: true, 
+                    ticks: { 
+                        color: '#9ca3af', 
+                        font: { size: 11, weight: '500' },
+                        padding: 10
+                    }
                 },
                 y: {
                     beginAtZero: true,
-                    grid: { color: 'rgba(0,0,0,0.05)' },
-                    ticks: { color: '#6b7280', stepSize: 1 }
+                    border: { display: false },
+                    grid: { 
+                        color: '#f3f4f6',
+                        drawTicks: false 
+                    },
+                    ticks: { 
+                        color: '#9ca3af', 
+                        font: { size: 11 },
+                        padding: 15,
+                        stepSize: 1,
+                        precision: 0
+                    }
                 }
+            },
+            interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
             }
         }
     });

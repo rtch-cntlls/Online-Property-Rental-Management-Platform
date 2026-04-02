@@ -284,16 +284,54 @@
                     </div>
                 </div>
             @else
-                <div class="card border-0 shadow-sm text-center p-4 mb-4" style="background-color: #f0f4f8;">
-                    <div class="mb-2">
-                        <i class="fas fa-info-circle fa-2x text-primary"></i>
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle" 
+                             style="width: 100px; height: 100px; background: #e8f0ff; color: #0d6efd;">
+                            <i class="fas fa-file-signature fa-3x"></i>
+                        </div>
                     </div>
-                    <h5 class="fw-bold mb-2">Request Already Submitted</h5>
-                    <p class="text-muted mb-0">
-                        You have already submitted a request to become a property owner. Our admin team is reviewing it. 
-                        You will be notified once your request is approved.
+        
+                    <h3 class="fw-bold text-dark mb-3">Request Under Review</h3>
+                    <p class="text-muted mx-auto mb-5" style="max-width: 500px;">
+                        We've received your application to become a property owner! Our team is currently verifying your identity and payout details. This usually takes <strong>24 to 48 hours</strong>.
                     </p>
+        
+                    <div class="row justify-content-center mb-5">
+                        <div class="col-md-10">
+                            <div class="d-flex justify-content-between position-relative">
+                                <div class="text-center w-100">
+                                    <div class="bg-success text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                        <i class="fas fa-check small"></i>
+                                    </div>
+                                    <span class="small fw-bold text-uppercase">Submitted</span>
+                                </div>
+                                <div class="text-center w-100">
+                                    <div class="bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                        <i class="fas fa-hourglass-half small"></i>
+                                    </div>
+                                    <span class="small fw-bold text-uppercase text-primary">Reviewing</span>
+                                </div>
+                                <div class="text-center w-100 opacity-50">
+                                    <div class="bg-light text-muted rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                        <i class="fas fa-flag-checkered small"></i>
+                                    </div>
+                                    <span class="small fw-bold text-uppercase">Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <hr class="my-4 opacity-25">
+        
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <a href="{{ route('guest.landing') }}" class="btn btn-dark btn-lg px-5 rounded-pill fw-bold">
+                            Return to Home
+                        </a>
+                    </div>
                 </div>
+            </div>
             @endif                        
         </div>
     </div>

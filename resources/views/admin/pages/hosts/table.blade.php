@@ -66,41 +66,61 @@
                                 </td>
                             </tr>
                             @if($host->hostProfile->status === 'pending')
-                                <div class="modal fade" id="approveModal{{ $host->id }}" tabindex="-1">
-                                    <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content border-0 shadow rounded-4">
-
-                                            <div class="modal-header border-0">
-                                                <h5 class="fw-bold text-primary mb-0">
-                                                    <i class="bi bi-check-circle me-2"></i> Approve Host
-                                                </h5>
-                                                <button class="btn-close" data-bs-dismiss="modal"></button>
+                            <div class="modal fade" id="approveModal{{ $host->id }}" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-sm-custom">
+                                    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                                        
+                                        <div style="height: 4px; background: linear-gradient(90deg, #28a745, #b4ec51);"></div>
+                            
+                                        <div class="modal-header border-0 pt-4 px-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-success bg-opacity-10 p-2 rounded-circle me-3">
+                                                    <i class="bi bi-person-check-fill text-success fs-5"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-0 text-dark">Approve Host</h5>
                                             </div>
-                                            <div class="modal-body">
-                                                <p class="text-muted small">
-                                                    Confirm approval of this host:
-                                                </p>
-                                                <div class="bg-light rounded-3 p-3 small">
-                                                    <p class="mb-1 fw-semibold">{{ $host->name }}</p>
-                                                    <p class="mb-1 text-muted"><i class="bi bi-envelope me-1"></i>{{ $host->email }}</p>
-                                                    <p class="mb-1 text-muted"><i class="bi bi-telephone me-1"></i>{{ $host->hostProfile->phone ?? '-' }}</p>
-                                                    <p class="mb-0 text-muted"><i class="bi bi-geo-alt me-1"></i>{{ $host->hostProfile->address ?? '-' }}</p>
+                                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                            
+                                        <div class="modal-body px-4 pb-0">
+                                            <p class="text-secondary mb-3">You are about to grant host privileges to this user. Please verify the details below:</p>
+                                            
+                                            <div class="p-3 rounded-4 border border-light-subtle bg-light">
+                                                <div class="d-flex flex-column gap-2">
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="badge bg-white text-dark border fw-medium rounded-pill px-3 py-2 shadow-sm w-100 text-start">
+                                                            <i class="bi bi-person me-2 text-success"></i> {{ $host->name }}
+                                                        </span>
+                                                    </div>
+                                                    
+                                                    <div class="small px-2 mt-1">
+                                                        <div class="text-muted mb-1 d-flex align-items-center">
+                                                            <i class="bi bi-envelope-at me-2"></i> {{ $host->email }}
+                                                        </div>
+                                                        <div class="text-muted mb-1 d-flex align-items-center">
+                                                            <i class="bi bi-telephone me-2"></i> {{ $host->hostProfile->phone ?? 'No phone provided' }}
+                                                        </div>
+                                                        <div class="text-muted d-flex align-items-center">
+                                                            <i class="bi bi-geo-alt me-2"></i> {{ $host->hostProfile->address ?? 'No address provided' }}
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="modal-footer border-0">
-                                                <button class="btn btn-sm btn-outline-secondary rounded-pill px-3"
-                                                    data-bs-dismiss="modal">Cancel</button>
-
-                                                <form action="{{ route('admin.hosts.approve', $host->id) }}" method="POST">
-                                                    @csrf
-                                                    <button class="btn btn-sm btn-primary rounded-pill px-3">
-                                                        <i class="bi bi-check-lg me-1"></i> Approve
-                                                    </button>
-                                                </form>
-                                            </div>
+                                        </div>
+                            
+                                        <div class="modal-footer border-0 p-4 pt-3">
+                                            <button type="button" class="btn btn-link text-decoration-none text-muted fw-semibold me-auto" data-bs-dismiss="modal">Discard</button>
+                                            
+                                            <form action="{{ route('admin.hosts.approve', $host->id) }}" method="POST" class="m-0">
+                                                @csrf
+                                                <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm transition-all hover-lift">
+                                                    Confirm Approval
+                                                </button>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
                             @endif
                         </tbody>
                     </table>

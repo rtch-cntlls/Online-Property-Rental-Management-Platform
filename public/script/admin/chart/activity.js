@@ -3,24 +3,26 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-
     const months = window.hostChartData?.months || [];
     const joinedTrend = window.hostChartData?.joinedTrend || [];
 
     const barGradient = ctx.createLinearGradient(0, 0, 0, 300);
-    barGradient.addColorStop(0, 'rgba(33, 150, 243, 0.7)');
-    barGradient.addColorStop(1, 'rgba(33, 150, 243, 0.2)');
+    barGradient.addColorStop(0, '#3b82f6');
+    barGradient.addColorStop(1, 'rgba(59, 130, 246, 0.1)');
 
     new Chart(ctx, {
         type: 'bar',
         data: {
             labels: months,
             datasets: [{
-                label: 'hosts Joined',
+                label: 'Hosts Joined',
                 data: joinedTrend,
                 backgroundColor: barGradient,
-                borderRadius: 8,
-                barThickness: 25
+                hoverBackgroundColor: '#2563eb',
+                borderRadius: 10,
+                borderSkipped: false,
+                barThickness: 'flex',
+                maxBarThickness: 30
             }]
         },
         options: {
@@ -29,27 +31,43 @@ document.addEventListener('DOMContentLoaded', function () {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    enabled: true,
-                    backgroundColor: '#111827',
-                    titleColor: '#fff',
-                    bodyColor: '#d1d5db',
-                    borderWidth: 0,
-                    cornerRadius: 6,
-                    padding: 10,
+                    backgroundColor: '#1f2937',
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: { weight: 'bold' },
+                    displayColors: false,
                     callbacks: {
-                        label: function(context) {
-                            return `${context.dataset.label}: ${context.raw}`;
-                        }
+                        label: (context) => ` New Hosts: ${context.raw}`
                     }
                 }
             },
             scales: {
                 y: {
                     beginAtZero: true,
-                    grid: { color: "rgba(0,0,0,0.05)", drawBorder: false },
-                    ticks: { stepSize: 2, font: { size: 13 } }
+                    border: { display: false, dash: [5, 5] },
+                    grid: {
+                        color: '#f3f4f6',
+                        drawTicks: false
+                    },
+                    ticks: {
+                        padding: 10,
+                        color: '#9ca3af',
+                        font: { size: 12, weight: '500' }
+                    }
                 },
-                x: { grid: { display: false }, ticks: { font: { size: 13 } } }
+                x: {
+                    border: { display: false },
+                    grid: { display: false },
+                    ticks: {
+                        padding: 10,
+                        color: '#9ca3af',
+                        font: { size: 12, weight: '500' }
+                    }
+                }
+            },
+            animation: {
+                duration: 2000,
+                easing: 'easeOutQuart'
             }
         }
     });

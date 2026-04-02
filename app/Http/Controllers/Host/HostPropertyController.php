@@ -23,9 +23,16 @@ class HostPropertyController extends Controller
         $property = Property::where('user_id', $host->id)
                             ->with('images')
                             ->findOrFail($id);
-    
-        return view('host.pages.properties.show', compact('property'));
-    }    
+
+        $typesPath = public_path('json/properties.json');
+        $propertyTypesData = json_decode(file_get_contents($typesPath), true);
+        $propertyTypes = $propertyTypesData['property_types'] ?? [];
+
+        $amenitiesPath = public_path('json/property_amenities.json');
+        $propertyAmenities = json_decode(file_get_contents($amenitiesPath), true);
+
+        return view('host.pages.properties.show', compact('property', 'propertyTypes', 'propertyAmenities'));
+    }
 
     public function create()
     {   
@@ -104,6 +111,7 @@ class HostPropertyController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
             'type' => 'required|string|max:255',
             'full_address' => 'required|string|max:255',
             'price_per_night' => 'required|numeric|min:0',
@@ -116,24 +124,46 @@ class HostPropertyController extends Controller
             'beds' => 'required|integer|min:0',
             'check_in_time' => 'nullable|date_format:H:i',
             'check_out_time' => 'nullable|date_format:H:i',
+            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,avif|max:5120', // Added
         ]);
     
-        $property->update([
-            'title' => $request->title,
-            'type' => $request->type,
-            'full_address' => $request->full_address,
-            'price_per_night' => $request->price_per_night,
-            'cleaning_fee' => $request->cleaning_fee,
-            'service_fee' => $request->service_fee,
-            'fixed_days' => $request->fixed_days,
-            'max_guests' => $request->max_guests,
-            'bedrooms' => $request->bedrooms,
-            'bathrooms' => $request->bathrooms,
-            'beds' => $request->beds,
-            'check_in_time' => $request->check_in_time,
-            'check_out_time' => $request->check_out_time,
-        ]);
+        try {
+            DB::transaction(function () use ($request, $property) {
+
+                $property->update([
+                    'title' => $request->title,
+                    'description' => $request->description,
+                    'type' => $request->type,
+                    'full_address' => $request->full_address,
+                    'price_per_night' => $request->price_per_night,
+                    'cleaning_fee' => $request->cleaning_fee,
+                    'service_fee' => $request->service_fee,
+                    'fixed_days' => $request->fixed_days,
+                    'max_guests' => $request->max_guests,
+                    'bedrooms' => $request->bedrooms,
+                    'bathrooms' => $request->bathrooms,
+                    'beds' => $request->beds,
+                    'check_in_time' => $request->check_in_time,
+                    'check_out_time' => $request->check_out_time,
+                ]);
+
+                if ($request->hasFile('images')) {
+                    foreach ($request->file('images') as $image) {
+                        $filename = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+                        $image->move(public_path('properties'), $filename);
     
-        return redirect()->back()->with('success', 'Property updated successfully!');
-    }    
+                        PropertyImage::create([
+                            'property_id' => $property->id,
+                            'image_path'  => 'properties/' . $filename,
+                        ]);
+                    }
+                }
+            });
+    
+            return redirect()->back()->with('success', 'Property updated successfully!');
+    
+        } catch (\Exception $e) {
+            return back()->withErrors(['error' => 'Failed to update property: ' . $e->getMessage()]);
+        }
+    }  
 }
