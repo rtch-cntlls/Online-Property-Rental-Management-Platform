@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Host;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Property;
-use App\Models\Booking;
+use App\Models\Reservation;
 
 class HostDashboardController extends Controller
 {
@@ -15,17 +15,19 @@ class HostDashboardController extends Controller
 
         $propertiesCount = $host->properties()->count();
 
-        $bookingsCount = Booking::whereHas('property', fn ($q) =>
-            $q->where('user_id', $host->id)
-        )->count();
+        $reservationsQuery = Reservation::whereHas('property', function ($q) use ($host) {
+            $q->where('user_id', $host->id);
+        });
 
-        $pendingRequests = Booking::whereHas('property', fn ($q) =>
-            $q->where('user_id', $host->id)
-        )->where('status', 'pending')->count();
+        $reservationsCount = $reservationsQuery->count();
 
-        $revenue = Booking::whereHas('property', fn ($q) =>
-            $q->where('user_id', $host->id)
-        )->where('status', 'approved')->sum('amount');
+        $pendingRequests = $reservationsQuery->where('status', 'pending')->count();
+
+        $revenue = Reservation::whereHas('property', function ($q) use ($host) {
+            $q->where('user_id', $host->id);
+        })
+        ->where('status', 'approved')
+        ->sum('total_price');
 
         $cards = [
             [
@@ -34,9 +36,9 @@ class HostDashboardController extends Controller
                 'value' => $propertiesCount
             ],
             [
-                'title' => 'Total Bookings',
+                'title' => 'Total Reservations',
                 'icon'  => 'bi bi-calendar-check',
-                'value' => $bookingsCount
+                'value' => $reservationsCount
             ],
             [
                 'title' => 'Pending Requests',

@@ -22,12 +22,6 @@ class SettingsController extends Controller
             'tagline' => 'nullable|string|max:255',
             'contact_email' => 'nullable|email|max:255',
             'contact_phone' => 'nullable|string|max:20',
-            'default_timezone' => 'required|string|max:100',
-            'default_currency' => 'required|string|max:10',
-            'enable_email_notifications' => 'nullable|boolean',
-            'enable_sms_notifications' => 'nullable|boolean',
-            'maintenance_mode' => 'nullable|boolean',
-            'maintenance_message' => 'nullable|string',
             'site_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'favicon' => 'nullable|image|mimes:png,ico|max:1024',
         ]);
@@ -45,10 +39,6 @@ class SettingsController extends Controller
             $favicon->move(public_path('settings'), $faviconName);
             $data['favicon'] = $faviconName;
         }
-
-        $data['enable_email_notifications'] = $request->has('enable_email_notifications');
-        $data['enable_sms_notifications'] = $request->has('enable_sms_notifications');
-        $data['maintenance_mode'] = $request->has('maintenance_mode');
 
         $settings = SiteSetting::first();
 

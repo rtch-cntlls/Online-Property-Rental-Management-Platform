@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Guest;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Property;
+use App\Models\Reservation;
 
 class LandingPageController extends Controller
 {
@@ -57,8 +58,19 @@ class LandingPageController extends Controller
         return view('guest.pages.properties.search', compact('allTypes', 'properties'));
     }
 
-    public function show(Property $property)
+    public function show($id)
     {
-        return view('guest.pages.landing.show', compact('property'));
+        $property = Property::with('images', 'user')->findOrFail($id);
+    
+        $existingReservation = null;
+    
+        if (auth()->check()) {
+            $existingReservation = Reservation::where('property_id', $id)
+                ->where('user_id', auth()->id())
+                ->where('status', 'pending')
+                ->first();
+        }
+    
+        return view('guest.pages.landing.show', compact('property', 'existingReservation'));
     }
 }

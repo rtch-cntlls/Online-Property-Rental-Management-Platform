@@ -19,12 +19,6 @@ return new class extends Migration
             $table->text('tagline')->nullable();
             $table->string('contact_email')->nullable();
             $table->string('contact_phone')->nullable();
-            $table->string('default_timezone')->default('Asia/Manila');
-            $table->string('default_currency')->default('PHP');
-            $table->boolean('enable_email_notifications')->default(true);
-            $table->boolean('enable_sms_notifications')->default(false);
-            $table->text('maintenance_message')->nullable();
-            $table->boolean('maintenance_mode')->default(false);
             $table->timestamps();
         });
     }

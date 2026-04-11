@@ -1,6 +1,7 @@
-@extends('layouts.guestShow')
+@extends('layouts.guest')
 @section('title', $property->title)
 @section('content')
+@include('components.sweetAlert')
 <div class="container py-4">
     <div class="mb-4">
         <h2 class="fw-bold mb-1">{{ $property->title }}</h2>
@@ -112,18 +113,14 @@
                     </div>
                 </div>
             </div>
-
             <hr class="my-5 opacity-10">
-
             <div class="mb-5">
                 <h5 class="fw-bold mb-3 text-uppercase tracking-tight" style="font-size: 14px;">About this space</h5>
                 <p class="text-secondary leading-relaxed" style="white-space: pre-line;">
                     {{ $property->description }}
                 </p>
             </div>
-
             <hr class="my-5 opacity-10">
-
             @if($property->amenities)
                 <div class="mb-5">
                     <h5 class="fw-bold mb-4">What this place offers</h5>
@@ -175,9 +172,18 @@
                     </div>
                 </div>
 
-                <button class="btn btn-primary w-100 py-3 rounded-3 fw-bold fs-5 mb-3 transition-all" style="background: linear-gradient(to right, #ff385c, #e61e4d); border: none;">
-                    Reserve Now
-                </button>
+                @if($existingReservation)
+                    <button class="btn btn-warning w-100 py-3 rounded-3 fw-bold fs-5 mb-3" disabled>
+                        Reserved (Waiting for Approval)
+                    </button>
+                @else
+                    <button class="btn btn-primary w-100 py-3 rounded-3 fw-bold fs-5 mb-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#reserveModal"
+                            style="background: linear-gradient(to right, #ff385c, #e61e4d); border: none;">
+                        Reserve Now
+                    </button>
+                @endif
 
                 <div class="pricing-details">
                     @if($property->cleaning_fee > 0)
@@ -202,4 +208,5 @@
         </div>
     </div>
 </div>
+@include('guest.pages.landing.reserve')
 @endsection

@@ -2,17 +2,15 @@
     <h5 class="fw-bold mb-0 text-dark">
         <i class="bi bi-building-add text-primary me-2"></i>Recent Properties Added
     </h5>
-    <a href="#" class="btn btn-sm btn-link text-decoration-none p-0 text-primary fw-semibold small">View All</a>
 </div>
-
 <div class="row g-4">
     @forelse($recentProperties as $property)
         <div class="col-xl-3 col-lg-4 col-md-6">
             <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-shadow-lg transition-all">
                 
                 <div class="bg-light d-flex align-items-center justify-content-center border-bottom" style="height: 140px;">
-                    @if($property->images && count($property->images) > 0)
-                        <img src="{{ asset($property->images[0]) }}" class="w-100 h-100 object-fit-cover">
+                    @if($property->images && count($property->images) > 1)
+                        <img src="{{ asset($property->images->first()->image_path) }}" class="w-100 h-100 object-fit-cover">
                     @else
                         <div class="text-center opacity-25">
                             <i class="bi bi-house-door fs-1 text-muted"></i>
@@ -20,7 +18,6 @@
                         </div>
                     @endif
                 </div>
-
                 <div class="card-body p-4 pt-3">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10 rounded-pill px-2 py-1 small">

@@ -86,6 +86,11 @@
                                 </a>
                             @endif
                             <li>
+                                <a class="dropdown-item fw-medium rounded" href="{{ route('guest.reservations') }}">
+                                    My Reservations
+                                </a>
+                            </li>
+                            <li>
                                 <a class="dropdown-item fw-semibold rounded py-2" href="{{ route('guest.settings') }}">
                                     Account Settings
                                 </a>

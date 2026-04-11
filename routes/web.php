@@ -12,12 +12,14 @@ use App\Http\Controllers\Guest\LandingPageController;
 use App\Http\Controllers\Guest\GuestSettingsController;
 use App\Http\Controllers\Guest\GuestAccountController;
 use App\Http\Controllers\Guest\GuestPropertyController;
+use App\Http\Controllers\Guest\ReservationController;
 use App\Http\Controllers\Auth\GuestLoginController;
 use App\Http\Controllers\Auth\GuestRegisterController;
 use App\Http\Controllers\Auth\GoogleController;
 
 use App\Http\Controllers\Host\HostDashboardController;
 use App\Http\Controllers\Host\HostPropertyController;
+use App\Http\Controllers\Host\HostReservationController;
 
 Route::prefix('admin')->group(function () {
 
@@ -61,7 +63,9 @@ Route::prefix('guest')->group(function () {
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::get('properties', [GuestPropertyController::class, 'index'])->name('guest.properties.index');
-    
+    Route::post('/reserve/{id}', [ReservationController::class, 'store'])->name('reserve.store');
+    Route::get('/my-reservations', [ReservationController::class, 'myReservations'])->name('guest.reservations');
+
     Route::get('settings', [GuestSettingsController::class, 'index'])->name('guest.settings');
     Route::get('/upgrade-to-host', [GuestAccountController::class, 'showUpgradeForm'])->name('guest.upgrade.form');
     Route::post('/upgrade-to-host', [GuestAccountController::class, 'submitUpgradeRequest'])->name('guest.upgrade.submit');
@@ -78,5 +82,9 @@ Route::prefix('host')->middleware(['auth'])->group(function () {
     Route::post('properties', [HostPropertyController::class, 'store'])->name('host.properties.store');
     Route::get('properties/{id}', [HostPropertyController::class, 'show'])->name('host.properties.show');
     Route::post('properties/{property}', [HostPropertyController::class, 'update'])->name('host.properties.update');
+
+    Route::get('reservations', [HostReservationController::class, 'index'])->name('host.reservations');
+    Route::patch('reservations/{id}/status', [HostReservationController::class, 'updateStatus'])->name('host.reservations.update');
+
     Route::get('bookings', [HostDashboardController::class, 'bookings'])->name('host.bookings');
 });

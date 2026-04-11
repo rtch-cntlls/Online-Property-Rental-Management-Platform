@@ -50,18 +50,10 @@ style="top: 10; left: 0; height: 100vh; overflow-y: auto; width: 300px;">
                     <i class="bi bi-sliders2 me-3 fs-5"></i> <span>Site Settings</span>
                 </a>
             </li>
-
-            <li class="nav-item mt-5">
-                <a class="nav-link d-flex align-items-center py-2 px-3 text-danger logout-link rounded-3" href="{{ route('admin.logout') }}">
-                    <i class="bi bi-box-arrow-left me-3 fs-5"></i> <span>Sign Out</span>
-                </a>
-            </li>
         </ul>
     </div>
 </div>
-
 <style>
-    /* Custom Sidebar Styling */
     .nav-link {
         transition: all 0.2s ease;
         font-weight: 500;
@@ -94,7 +86,6 @@ style="top: 10; left: 0; height: 100vh; overflow-y: auto; width: 300px;">
     document.getElementById('profileImage').addEventListener('change', function(){
         const [file] = this.files;
         if(file){
-            // Optional: Add a loading spinner here
             document.getElementById('profilePreview').src = URL.createObjectURL(file);
             this.form.submit();
         }

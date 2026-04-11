@@ -14,11 +14,5 @@ class SiteSetting extends Model
         'tagline',
         'contact_email',
         'contact_phone',
-        'default_timezone',
-        'default_currency',
-        'enable_email_notifications',
-        'enable_sms_notifications',
-        'maintenance_message',
-        'maintenance_mode'
     ];
 }
