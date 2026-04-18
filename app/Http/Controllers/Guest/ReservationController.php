@@ -23,25 +23,54 @@ class ReservationController extends Controller
     public function store(Request $request, $propertyId)
     {
         $property = Property::findOrFail($propertyId);
+    
+        $request->validate([
+            'booking_range' => 'required',
+            'guests' => 'required|integer|min:1|max:' . $property->max_guests,
+            'message' => 'nullable|string|max:500',
+        ]);
+   
+        $dates = explode(' to ', $request->booking_range);
+        
+        if (count($dates) !== 2) {
+            return back()->with('error', 'Please select a valid check-in and check-out date.');
+        }
+    
+        $checkIn = Carbon::parse($dates[0]);
+        $checkOut = Carbon::parse($dates[1]);
+        $nights = $checkIn->diffInDays($checkOut);
+    
+        if ($property->fixed_days && $nights < $property->fixed_days) {
+            return back()->with('error', "This property requires a minimum stay of {$property->fixed_days} nights.");
+        }
+ 
+        $exists = Reservation::where('property_id', $propertyId)
+            ->whereIn('status', ['approved', 'confirmed', 'pending'])
+            ->where(function ($query) use ($checkIn, $checkOut) {
+                $query->whereBetween('check_in', [$checkIn, $checkOut])
+                      ->orWhereBetween('check_out', [$checkIn, $checkOut]);
+            })->exists();
+    
+        if ($exists) {
+            return back()->with('error', 'Selected dates are already booked or pending approval.');
+        }
 
-        $days = $property->fixed_days ?? 1;
-
-        $checkIn = Carbon::today();
-        $checkOut = Carbon::today()->addDays($days);
-
-        $total = $property->price_per_night
-            + ($property->cleaning_fee ?? 0)
-            + ($property->service_fee ?? 0);
-
+        $baseTotal = $property->price_per_night * $nights;
+        $total = $baseTotal + ($property->cleaning_fee ?? 0) + ($property->service_fee ?? 0);
+        $hostEarnings = $total * 0.03; 
+    
         Reservation::create([
             'user_id' => auth()->id(),
             'property_id' => $property->id,
             'check_in' => $checkIn,
             'check_out' => $checkOut,
-            'guests' => 1,
+            'guests' => $request->guests,
+            'message' => $request->message,
             'total_price' => $total,
+            'host_earnings' => $hostEarnings,
+            'status' => 'pending',
         ]);
-
-        return back()->with('success', 'Reservation successful!');
+    
+        return back()->with('success', 'Your booking request has been sent to the host for approval!');
     }
 }

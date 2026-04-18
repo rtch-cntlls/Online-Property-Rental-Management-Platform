@@ -12,8 +12,15 @@ class Reservation extends Model
         'check_in',
         'check_out',
         'guests',
+        'message',
         'total_price',
+        'host_earnings',
         'status'
+    ];
+
+    protected $casts = [
+        'check_in' => 'date',
+        'check_out' => 'date',
     ];
 
     public function property()

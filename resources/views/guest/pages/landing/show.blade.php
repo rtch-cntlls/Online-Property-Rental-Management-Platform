@@ -146,6 +146,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
                         <span class="fs-3 fw-bold">₱{{ number_format($property->price_per_night) }}</span>
+                        <span class="text-muted fs-6 fw-normal">/ night</span>
                     </div>
                 </div>
 
@@ -173,19 +174,26 @@
                 </div>
 
                 @if($existingReservation)
-                    <button class="btn btn-warning w-100 py-3 rounded-3 fw-bold fs-5 mb-3" disabled>
-                        Reserved (Waiting for Approval)
+                    <button class="btn btn-light w-100 py-3 rounded-4 fw-bold mb-3 border text-secondary" disabled>
+                        <i class="bi bi-clock-history me-2"></i>Request Sent (Pending Approval)
                     </button>
+                    <p class="text-center small text-muted">The host is currently reviewing your request.</p>
                 @else
-                    <button class="btn btn-primary w-100 py-3 rounded-3 fw-bold fs-5 mb-3"
+                    <button class="btn btn-primary w-100 py-3 rounded-4 fw-bold fs-5 mb-3 shadow-sm"
                             data-bs-toggle="modal"
                             data-bs-target="#reserveModal"
                             style="background: linear-gradient(to right, #ff385c, #e61e4d); border: none;">
-                        Reserve Now
+                        Request to Book
                     </button>
+                    <p class="text-center small text-muted">You won't be charged yet</p>
                 @endif
-
                 <div class="pricing-details">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-decoration-underline text-muted">
+                            ₱{{ number_format($property->price_per_night) }} × <span class="selected-nights-count">1</span> night(s)
+                        </span>
+                        <span id="sidebar-subtotal">₱{{ number_format($property->price_per_night) }}</span>
+                    </div>
                     @if($property->cleaning_fee > 0)
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-decoration-underline text-muted">Cleaning fee</span>
@@ -201,7 +209,7 @@
                     <hr class="my-3">
                     <div class="d-flex justify-content-between fw-bold fs-5">
                         <span>Total</span>
-                        <span>₱{{ number_format($property->price_per_night + ($property->cleaning_fee ?? 0) + ($property->service_fee ?? 0)) }}</span>
+                        <span id="sidebar-total">₱{{ number_format($property->price_per_night + ($property->cleaning_fee ?? 0) + ($property->service_fee ?? 0)) }}</span>
                     </div>
                 </div>
             </div>

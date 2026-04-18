@@ -18,7 +18,9 @@ return new class extends Migration
             $table->date('check_in');
             $table->date('check_out');
             $table->integer('guests');
+            $table->text('message')->nullable();
             $table->decimal('total_price', 10, 2);
+            $table->decimal('host_earnings', 10, 2);
             $table->string('status')->default('pending');
             $table->timestamps();
         });
