@@ -3,212 +3,235 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div class="container my-5">
-    <a href="{{ route('guest.landing') }}" class="text-decoration-none text-dark d-flex align-items-center">
-        <i class="fas fa-arrow-left fa-lg me-2"></i>
-        <span class="small">Back to Home</span>
-    </a>    
-    <div class="row justify-content-center">
-        <h2 class="fw-bold text-center">Become a Property Owner</h2>
-        <p class="text-center text-muted mb-4">
-            Complete the steps below to upgrade your account and start listing your properties.
-        </p>
-        <div class="col-lg-7 col-md-9">
-            @if(!$hasPendingRequest)
-                {{-- Step Indicators --}}
-                <div class="d-flex justify-content-between mb-4">
-                    <div class="text-center step-indicator" data-step="1">
-                        <div class="border px-3 py-2 fw-bold mb-1 step-indicator-number">1</div>
-                        <small class="text-muted">Personal Info</small>
-                    </div>
-                    <div class="text-center step-indicator" data-step="2">
-                        <div class="border px-3 py-2 fw-bold mb-1 step-indicator-number">2</div>
-                        <small class="text-muted">Identity</small>
-                    </div>
-                    <div class="text-center step-indicator" data-step="3">
-                        <div class="border px-3 py-2 fw-bold mb-1 step-indicator-number">3</div>
-                        <small class="text-muted">Review & Submit</small>
-                    </div>
-                </div>
+<div class="main-page-bg py-5" style="
+    background: linear-gradient(rgba(248, 250, 252, 0.88), rgba(248, 250, 252, 0.88)), 
+                url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+">
 
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-3 p-md-5">
-                        <form class="upgrade" action="{{ route('guest.upgrade.submit') }}" method="POST" enctype="multipart/form-data">
-                            @csrf
+    <div class="container" style="max-width: 800px;">
+
+        <div class="mb-4">
+            <a href="{{ route('guest.landing') }}" class="text-decoration-none text-secondary d-inline-flex align-items-center back-link fw-medium small">
+                <i class="fas fa-arrow-left me-2 text-muted"></i>
+                <span>Back to Home</span>
+            </a>    
+        </div>
+
+        <div class="text-center mb-3">
+            <h4 class="fw-bold text-dark mb-2" style="letter-spacing: -0.5px;">Become a Property Owner</h4>
+            <p class="text-muted mx-auto" style="max-width: 520px; font-size: 13px;">
+                Complete the secure, automated steps below to upgrade your account and open your hosting dashboard.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12">
+                @if(!$hasPendingRequest)
+
+                    <div class="position-relative d-flex justify-content-between mx-auto mb-5 px-md-4 stepper-container" style="max-width: 600px;">
+                        <div class="step-progress-line"></div>
+                        
+                        <div class="text-center step-indicator position-relative z-1" data-step="1">
+                            <div class="step-circle mx-auto mb-2 fw-bold d-flex align-items-center justify-content-center">1</div>
+                            <span class="step-text small text-muted fw-medium d-block">Personal Info</span>
+                        </div>
+                        <div class="text-center step-indicator position-relative z-1" data-step="2">
+                            <div class="step-circle mx-auto mb-2 fw-bold d-flex align-items-center justify-content-center">2</div>
+                            <span class="step-text small text-muted fw-medium d-block">Identity Check</span>
+                        </div>
+                        <div class="text-center step-indicator position-relative z-1" data-step="3">
+                            <div class="step-circle mx-auto mb-2 fw-bold d-flex align-items-center justify-content-center">3</div>
+                            <span class="step-text small text-muted fw-medium d-block">Review</span>
+                        </div>
+                    </div>
+
+
+                    <div class="card shadow-sm border-0 border-top-ui p-2 p-md-4">
+                        <div class="card-body p-3 p-md-4">
+                            <form class="upgrade" action="{{ route('guest.upgrade.submit') }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+
+                                <div class="upgrade-step animated-step" data-step="1">
+                                    <h4 class="fw-bold text-dark mb-1" style="font-size: 1.2rem;">Personal Information</h4>
+                                    <p class="text-muted small mb-4">Please register using details identical to your state legal documents.</p>
+                                    
+                                    <div class="mb-4">
+                                        <label for="full_name" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Full Legal Name</label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <span class="input-group-text bg-transparent border-0 text-muted pe-1"><i class="fas fa-user style-icon"></i></span>
+                                            <input type="text" class="form-control bg-transparent border-0 py-2.5 shadow-none text-dark fw-medium" id="full_name" name="full_name" value="{{ old('full_name', auth()->user()->name) }}" required style="font-size: 0.9rem;">
+                                        </div>
+                                        @error('full_name')<span class="invalid-feedback d-block mt-1">{{ $message }}</span>@enderror
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="phone" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Phone Number</label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <span class="input-group-text bg-transparent border-0 text-muted pe-1"><i class="fas fa-phone style-icon"></i></span>
+                                            <input type="text" class="form-control bg-transparent border-0 py-2.5 shadow-none text-dark fw-medium" id="phone" name="phone" value="{{ old('phone') }}" required placeholder="+63 900 000 0000" style="font-size: 0.9rem;">
+                                        </div>
+                                        @error('phone')<span class="invalid-feedback d-block mt-1">{{ $message }}</span>@enderror
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <label for="birthday" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Date of Birth</label>
+                                            <div class="input-group custom-input rounded-3 border px-2">
+                                                <input type="date" class="form-control bg-transparent border-0 py-2.5 shadow-none text-dark fw-medium" id="birthday" name="birthday" value="{{ old('birthday') }}" required style="font-size: 0.9rem;">
+                                            </div>
+                                            <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Must be 18 years or older.</small>
+                                            @error('birthday')<span class="invalid-feedback d-block mt-1">{{ $message }}</span>@enderror
+                                        </div>
+                                        <div class="col-md-6 mb-4">
+                                            <label for="nationality" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Nationality <span class="text-lowercase text-muted">(optional)</span></label>
+                                            <div class="input-group custom-input rounded-3 border px-2">
+                                                <span class="input-group-text bg-transparent border-0 text-muted pe-1"><i class="fas fa-globe style-icon"></i></span>
+                                                <input type="text" class="form-control bg-transparent border-0 py-2.5 shadow-none text-dark fw-medium" id="nationality" name="nationality" value="{{ old('nationality') }}" placeholder="e.g. Filipino" style="font-size: 0.9rem;">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="full_address" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Full Residential Address</label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <textarea class="form-control bg-transparent border-0 py-2 shadow-none text-dark fw-medium" id="full_address" name="full_address" rows="2" required placeholder="Street name, City, Province, ZIP code..." style="font-size: 0.9rem;">{{ old('full_address') }}</textarea>
+                                        </div>
+                                        @error('full_address')<span class="invalid-feedback d-block mt-1">{{ $message }}</span>@enderror
+                                    </div>
+
+                                    <div class="d-flex justify-content-end pt-2 border-top mt-4">
+                                        <button type="button" class="btn btn-orange fw-semibold px-4 py-2.5 btn-next-step d-flex align-items-center gap-2 style-btn">
+                                            <span>Continue</span>
+                                            <i class="fas fa-chevron-right small opacity-75"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="upgrade-step animated-step d-none" data-step="2">
+                                    <h4 class="fw-bold text-dark mb-1" style="font-size: 1.2rem;">Identity Verification</h4>
+                                    <p class="text-muted small mb-4">Upload clean scans or captures of legal identification criteria.</p>
+                                    
+                                    <div class="mb-4">
+                                        <label for="id_type" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Issuing Government Document Type</label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <span class="input-group-text bg-transparent border-0 text-muted pe-1"><i class="fas fa-id-card style-icon"></i></span>
+                                            <select class="form-select bg-transparent border-0 py-2.5 shadow-none text-dark fw-medium" id="id_type" name="id_type" required style="font-size: 0.9rem;">
+                                                <option value="" disabled selected>Choose documented type</option>
+                                                <option value="national_id">Philippine National ID</option>
+                                                <option value="passport">Passport</option>
+                                                <option value="driver_license">Driver’s License</option>
+                                                <option value="umid">UMID</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="id_number" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Unique ID Reference Number</label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <span class="input-group-text bg-transparent border-0 text-muted pe-1"><i class="fas fa-hashtag style-icon"></i></span>
+                                            <input type="text" class="form-control bg-transparent border-0 py-2.5 shadow-none text-dark fw-medium" id="id_number" name="id_number" required placeholder="Enter reference string" style="font-size: 0.9rem;">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="id_document" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">File attachment drop</label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <input type="file" class="form-control bg-transparent border-0 py-2.5 shadow-none text-muted" id="id_document" name="id_document" required style="font-size: 0.9rem;">
+                                        </div>
+                                        <small class="text-muted d-block mt-1.5" style="font-size: 0.75rem;">Supports High-Res JPEGs, PNGs, or PDF formats up to 5MB.</small>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between pt-2 border-top mt-4">
+                                        <button type="button" class="btn btn-light border text-secondary fw-semibold px-4 py-2.5 btn-prev-step style-btn">
+                                            Back
+                                        </button>
+                                        <button type="button" class="btn btn-orange fw-semibold px-4 py-2.5 btn-next-step d-flex align-items-center gap-2 style-btn">
+                                            <span>Continue</span>
+                                            <i class="fas fa-chevron-right small opacity-75"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="upgrade-step animated-step d-none" data-step="3">
+                                    <h4 class="fw-bold text-dark mb-1" style="font-size: 1.2rem;">Final Confirmation</h4>
+                                    <p class="text-muted small mb-4">Add a brief note for profile configuration prior to sending authorization.</p>
+                                    
+                                    <div class="mb-4">
+                                        <label for="host_bio" class="form-label text-uppercase fw-bold text-muted mb-1.5" style="font-size: 0.65rem; letter-spacing: 0.5px;">Public Host Biography <span class="text-lowercase text-muted">(optional)</span></label>
+                                        <div class="input-group custom-input rounded-3 border px-2">
+                                            <textarea class="form-control bg-transparent border-0 py-2 shadow-none text-dark fw-medium" id="host_bio" name="host_bio" rows="3" placeholder="Tell guests about your background, property styles, or response policies..." style="font-size: 0.9rem;">{{ old('host_bio') }}</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4 p-3 bg-light rounded-3 border border-dashed">
+                                        <div class="form-check d-flex align-items-start gap-3 m-0">
+                                            <input type="checkbox" class="form-check-input flex-shrink-0 mt-1 shadow-none" id="agreement" name="agreement" required style="cursor: pointer;">
+                                            <label class="form-check-label small text-secondary lh-base" for="agreement" style="cursor: pointer; user-select: none;">
+                                                I explicitly guarantee all provided data updates match authenticated true legal status and accept the legal <a href="#" class="text-dark fw-semibold text-decoration-underline">Terms of Marketplace Operations</a>.
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between pt-2 border-top mt-4">
+                                        <button type="button" class="btn btn-light border text-secondary fw-semibold px-4 py-2.5 btn-prev-step style-btn">
+                                            Back
+                                        </button>
+                                        <button type="submit" class="btn btn-orange fw-semibold px-4 py-2.5 d-flex align-items-center gap-2 style-btn">
+                                            <span>Submit Application</span>
+                                            <i class="fas fa-paper-plane small opacity-75"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                @else
+
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mx-auto" style="max-width: 620px;">
+                        <div class="card-body p-5 text-center">
+                            <div class="mb-4 position-relative d-inline-block">
+                                <div class="d-inline-flex align-items-center justify-content-center rounded-circle border shadow-sm" 
+                                     style="width: 88px; height: 88px; background: #f8fafc; color: #df512e;">
+                                    <i class="fas fa-shield-alt fa-2x opacity-85"></i>
+                                </div>
+                            </div>
+                            <h5 class="fw-bold text-dark mb-2" style="letter-spacing: -0.5px;">Verification Processing</h5>
+                            <p class="text-muted mx-auto mb-4" style="max-width: 440px; font-size: 0.92rem; line-height: 1.6;">
+                                Your profile documents were recorded successfully. Verification protocols routinely complete within <strong class="text-dark">24 to 48 hours</strong>.
+                            </p>
                             
-                            {{-- Step 1: Personal Information --}}
-                            <div class="upgrade-step" data-step="1">
-                                <h5 class="fw-bold mb-3">Step 1: Personal Information</h5>
-                                <div class="mb-3">
-                                    <label for="full_name" class="form-label fw-semibold small">Full Name</label>
-                                    <input type="text" 
-                                           class="form-control @error('full_name') is-invalid @enderror"
-                                           id="full_name" 
-                                           name="full_name" 
-                                           value="{{ old('full_name', auth()->user()->name) }}" 
-                                           required>
-                                    <small class="text-muted">Use your legal full name as it appears on your ID.</small>
-                                    @error('full_name')
-                                        <span class="invalid-feedback">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                                <div class="mb-3">
-                                    <label for="phone" class="form-label fw-semibold small">Phone Number</label>
-                                    <input type="text" 
-                                           class="form-control @error('phone') is-invalid @enderror"
-                                           id="phone" 
-                                           name="phone" 
-                                           value="{{ old('phone') }}" 
-                                           required>
-                                    @error('phone')
-                                        <span class="invalid-feedback">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="birthday" class="form-label fw-semibold small">Birthday</label>
-                                        <input type="date" 
-                                               class="form-control @error('birthday') is-invalid @enderror"
-                                               id="birthday" 
-                                               name="birthday" 
-                                               value="{{ old('birthday') }}" required>                                 
-                                        @error('birthday')
-                                            <span class="invalid-feedback">{{ $message }}</span>
-                                        @enderror
+                            <div class="mx-auto bg-light rounded-4 p-4 border mb-4" style="max-width: 460px;">
+                                <div class="d-flex justify-content-between position-relative container-progress">
+                                    <div class="step-line-status"></div>
+                                    <div class="text-center position-relative z-1 flex-fill">
+                                        <div class="status-badge bg-success text-white mx-auto mb-1.5"><i class="fas fa-check small"></i></div>
+                                        <span class="d-block fw-bold text-dark text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.5px;">Sent</span>
                                     </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="nationality" class="form-label fw-semibold small">Nationality (optional)</label>
-                                        <input type="text" 
-                                               class="form-control @error('nationality') is-invalid @enderror"
-                                               id="nationality" 
-                                               name="nationality" 
-                                               value="{{ old('nationality') }}">
+                                    <div class="text-center position-relative z-1 flex-fill">
+                                        <div class="status-badge bg-primary text-white mx-auto mb-1.5"><i class="fas fa-spinner fa-spin small"></i></div>
+                                        <span class="d-block fw-bold text-primary text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.5px;">In Review</span>
                                     </div>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="full_address" class="form-label fw-semibold small">Full Address</label>
-                                    <textarea class="form-control @error('full_address') is-invalid @enderror" 
-                                              id="full_address" 
-                                              name="full_address" 
-                                              rows="2" 
-                                              required>{{ old('full_address') }}</textarea>
-                                    @error('full_address')
-                                        <span class="invalid-feedback">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                                <div class="d-flex justify-content-end mt-3">
-                                    <button type="button" class="btn btn-danger btn-sm fw-semibold btn-next-step">
-                                        Next &nbsp; <i class="fas fa-arrow-right"></i>
-                                    </button>
+                                    <div class="text-center position-relative z-1 flex-fill opacity-45">
+                                        <div class="status-badge bg-secondary text-white mx-auto mb-1.5"><i class="fas fa-check-double small"></i></div>
+                                        <span class="d-block fw-bold text-dark text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.5px;">Active</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            {{-- Step 2: Identity Verification --}}
-                            <div class="upgrade-step d-none" data-step="2">
-                                <h5 class="fw-bold mb-3">Step 2: Identity Verification</h5>
-                                <div class="mb-3">
-                                    <label for="id_type" class="form-label fw-semibold small">ID Type</label>
-                                    <select class="form-select @error('id_type') is-invalid @enderror" id="id_type" name="id_type" required>
-                                        <option value="" disabled selected>Select an ID type</option>
-                                        <option value="national_id">Philippine National ID</option>
-                                        <option value="passport">Passport</option>
-                                        <option value="driver_license">Driver’s License</option>
-                                        <option value="umid">UMID</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="id_number" class="form-label fw-semibold small">ID Number</label>
-                                    <input type="text" class="form-control @error('id_number') is-invalid @enderror" id="id_number" name="id_number" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="id_document" class="form-label fw-semibold small">Upload Valid ID</label>
-                                    <input type="file" class="form-control @error('id_document') is-invalid @enderror" id="id_document" name="id_document" required>
-                                </div>
-                                <div class="d-flex justify-content-between mt-3">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-prev-step">
-                                        <i class="fas fa-arrow-left"></i> &nbsp; Back
-                                    </button>
-                                    <button type="button" class="btn btn-danger btn-sm fw-semibold btn-next-step">
-                                        Next &nbsp; <i class="fas fa-arrow-right"></i>
-                                    </button>
-                                </div>
+                            <div class="pt-2">
+                                <a href="{{ route('guest.landing') }}" class="btn btn-orange fw-semibold px-4 py-2.5 rounded-3 style-btn w-100" style="max-width: 280px;">
+                                    Return to Dashboard
+                                </a>
                             </div>
-
-                            {{-- Step 3: Review & Submit --}}
-                            <div class="upgrade-step d-none" data-step="3">
-                                <h5 class="fw-bold mb-3">Step 3: Review & Submit</h5>
-                                <div class="mb-3">
-                                    <label for="host_bio" class="form-label fw-semibold small">Host Bio (optional)</label>
-                                    <textarea class="form-control @error('host_bio') is-invalid @enderror" id="host_bio" name="host_bio" rows="3">{{ old('host_bio') }}</textarea>
-                                </div>
-                                <div class="mb-3 form-check">
-                                    <input type="checkbox" class="form-check-input @error('agreement') is-invalid @enderror" id="agreement" name="agreement" required>
-                                    <label class="form-check-label small" for="agreement">
-                                        I confirm that the provided information is accurate and I agree to the <a href="#" class="text-decoration-underline">terms & policies</a>.
-                                    </label>
-                                </div>
-                                <div class="d-flex justify-content-between mt-3">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-prev-step">
-                                        <i class="fas fa-arrow-left"></i> &nbsp; Back
-                                    </button>
-                                    <button type="submit" class="btn btn-danger btn-sm fw-semibold">
-                                        Submit Request
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            @else
-                {{-- Pending Review UI --}}
-                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-                    <div class="card-body p-5 text-center">
-                        <div class="mb-4">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle" 
-                                 style="width: 100px; height: 100px; background: #e8f0ff; color: #0d6efd;">
-                                <i class="fas fa-file-signature fa-3x"></i>
-                            </div>
-                        </div>
-                        <h3 class="fw-bold text-dark mb-3">Request Under Review</h3>
-                        <p class="text-muted mx-auto mb-5" style="max-width: 500px;">
-                            We've received your application to become a property owner! Our team is currently verifying your identity. This usually takes <strong>24 to 48 hours</strong>.
-                        </p>
-                        <div class="row justify-content-center mb-5">
-                            <div class="col-md-10">
-                                <div class="d-flex justify-content-between position-relative">
-                                    <div class="text-center w-100">
-                                        <div class="bg-success text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
-                                            <i class="fas fa-check small"></i>
-                                        </div>
-                                        <span class="small fw-bold text-uppercase">Submitted</span>
-                                    </div>
-                                    <div class="text-center w-100">
-                                        <div class="bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
-                                            <i class="fas fa-hourglass-half small"></i>
-                                        </div>
-                                        <span class="small fw-bold text-uppercase text-primary">Reviewing</span>
-                                    </div>
-                                    <div class="text-center w-100 opacity-50">
-                                        <div class="bg-light text-muted rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
-                                            <i class="fas fa-flag-checkered small"></i>
-                                        </div>
-                                        <span class="small fw-bold text-uppercase">Verified</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <hr class="my-4 opacity-25">
-                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-                            <a href="{{ route('guest.landing') }}" class="btn btn-dark btn-lg px-5 rounded-pill fw-bold">
-                                Return to Home
-                            </a>
                         </div>
                     </div>
-                </div>
-            @endif                        
+                @endif                     
+            </div>
         </div>
     </div>
-</div>
+</div> 
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -224,17 +247,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         stepIndicators.forEach(indicator => {
             const stepNum = parseInt(indicator.dataset.step);
-            indicator.classList.remove('text-primary', 'fw-bold');
-            const circle = indicator.querySelector('.step-indicator-number');
-            circle.classList.remove('bg-danger', 'text-white');
+            indicator.classList.remove('active', 'completed');
+            const circle = indicator.querySelector('.step-circle');
+            circle.innerHTML = stepNum; 
 
             if (stepNum === step) {
-                indicator.classList.add('text-primary', 'fw-bold');
-                circle.classList.add('bg-danger', 'text-white');
+                indicator.classList.add('active');
+            } else if (stepNum < step) {
+                indicator.classList.add('completed');
+                circle.innerHTML = '<i class="fas fa-check small"></i>';
             }
         });
 
         currentStep = step;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function validateStep(step) {
@@ -242,10 +268,14 @@ document.addEventListener('DOMContentLoaded', function () {
         const fields = document.querySelectorAll(`.upgrade-step[data-step="${step}"] [required]`);
 
         fields.forEach(field => {
+            const group = field.closest('.custom-input');
+            if (group) group.style.borderColor = '#e2e8f0';
             field.classList.remove('is-invalid');
-            if (!field.value || field.value.trim() === "") {
+
+            if (!field.value || field.value.trim() === "" || (field.type === 'checkbox' && !field.checked)) {
                 valid = false;
                 field.classList.add('is-invalid');
+                if (group) group.style.setProperty('border-color', '#ef4444', 'important');
             }
         });
         
@@ -261,6 +291,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (age < 18) {
                     valid = false;
                     birthdayField.classList.add('is-invalid');
+                    const group = birthdayField.closest('.custom-input');
+                    if (group) group.style.setProperty('border-color', '#ef4444', 'important');
                 }
             }
         }

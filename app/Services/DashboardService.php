@@ -11,47 +11,68 @@ class DashboardService
 {
     public function getDashboardData()
     {
+        $currentMonth = Carbon::now()->startOfMonth();
+        $lastMonth = Carbon::now()->subMonth()->startOfMonth();
+
+        $totalHostsCount = User::where('role', 'host')->count();
+        $totalPropertiesCount = Property::count();
+        $totalUsersCount = User::where('role', 'user')->count();
+
+        $hostsGrowth = $this->calculateGrowthMetrics(
+            User::where('role', 'host')->where('created_at', '>=', $currentMonth)->count(),
+            User::where('role', 'host')->whereBetween('created_at', [$lastMonth, $currentMonth])->count()
+        );
+
+        $propertiesGrowth = $this->calculateGrowthMetrics(
+            Property::where('created_at', '>=', $currentMonth)->count(),
+            Property::whereBetween('created_at', [$lastMonth, $currentMonth])->count()
+        );
+
+        $usersGrowth = $this->calculateGrowthMetrics(
+            User::where('role', 'user')->where('created_at', '>=', $currentMonth)->count(),
+            User::where('role', 'user')->whereBetween('created_at', [$lastMonth, $currentMonth])->count()
+        );
+
         $cards = [
             [
                 'title' => 'Total Hosts',
                 'icon'  => 'bi bi-person-badge',
-                'value' => User::where('role', 'host')->count(),
+                'value' => number_format($totalHostsCount),
+                'trend' => $hostsGrowth['string'],
+                'trend_is_up' => $hostsGrowth['is_up'],
+                'subtext' => 'vs last month'
             ],
             [
                 'title' => 'Properties',
                 'icon'  => 'bi bi-building',
-                'value' => Property::count(),
+                'value' => number_format($totalPropertiesCount),
+                'trend' => $propertiesGrowth['string'],
+                'trend_is_up' => $propertiesGrowth['is_up'],
+                'subtext' => 'vs last month'
             ],
             [
-                'title' => 'Users',
+                'title' => 'Active Users',
                 'icon'  => 'bi bi-people',
-                'value' => User::where('role', 'user')->count(),
-            ],
+                'value' => number_format($totalUsersCount),
+                'trend' => $usersGrowth['string'],
+                'trend_is_up' => $usersGrowth['is_up'],
+                'subtext' => 'vs last month'
+            ]
         ];
 
-        $recentProperties = Property::with('user')
-            ->orderBy('created_at', 'desc')
-            ->take(4)
-            ->get();
+        $recentProperties = Property::with('user')->orderBy('created_at', 'desc')->take(4)->get();
+        $recenthosts = User::where('role', 'host')->orderBy('created_at', 'desc')->take(5)->get();
+        $commonProperties = Property::select('type', DB::raw('COUNT(*) as count'))->groupBy('type')->orderByDesc('count')->take(5)->get();
+        
+        $verifiedhosts = User::where('role', 'host')
+            ->whereHas('hostProfile', function($q) { $q->where('status', 'approved'); })
+            ->count();
+            
+        $unverifiedhosts = User::where('role', 'host')
+            ->whereHas('hostProfile', function($q) { $q->where('status', 'pending'); })
+            ->count();
 
-        $recenthosts = User::where('role', 'host')
-            ->orderBy('created_at', 'desc')
-            ->take(5)
-            ->get();
-
-        $commonProperties = Property::select('type', DB::raw('COUNT(*) as count'))
-            ->groupBy('type')
-            ->orderByDesc('count')
-            ->take(5)
-            ->get();
-
-        $verifiedhosts   = User::where('role', 'host')->where('is_verified', 1)->count();
-        $unverifiedhosts = User::where('role', 'host')->where('is_verified', 0)->count();
-
-        $monthlyUsers = User::select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('COUNT(*) as count')
-            )
+        $monthlyUsers = User::select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(*) as count'))
             ->where('role', 'user')
             ->whereYear('created_at', Carbon::now()->year)
             ->groupBy('month')
@@ -65,11 +86,7 @@ class DashboardService
             $userCounts[] = $monthlyUsers->firstWhere('month', $i)->count ?? 0;
         }
 
-        $propertyTypeData = Property::select('type', DB::raw('COUNT(*) as count'))
-            ->groupBy('type')
-            ->orderByDesc('count')
-            ->get();
-        
+        $propertyTypeData = Property::select('type', DB::raw('COUNT(*) as count'))->groupBy('type')->orderByDesc('count')->get();
         $propertyTypes = $propertyTypeData->pluck('type');
         $propertyTypeCounts = $propertyTypeData->pluck('count');
 
@@ -87,18 +104,37 @@ class DashboardService
         ];
     }
 
+    private function calculateGrowthMetrics($currentCount, $previousCount)
+    {
+        if ($previousCount === 0) {
+            return [
+                'string' => $currentCount > 0 ? '+100%' : '0%',
+                'is_up' => $currentCount >= 0
+            ];
+        }
+
+        $percentageChange = (($currentCount - $previousCount) / $previousCount) * 100;
+        $isUp = $percentageChange >= 0;
+        
+        return [
+            'string' => ($isUp ? '+' : '') . round($percentageChange, 1) . '%',
+            'is_up' => $isUp
+        ];
+    }
+
     public function gethostAnalytics()
     {
-        $verified = User::where('role', 'host')->where('is_verified', 1)->count();
-        $unverified = User::where('role', 'host')->where('is_verified', 0)->count();
+        $verified = User::where('role', 'host')->whereHas('hostProfile', function($q) { $q->where('status', 'approved'); })->count();
+        $unverified = User::where('role', 'host')->whereHas('hostProfile', function($q) { $q->where('status', 'pending'); })->count();
 
         $monthlyVerification = User::select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('SUM(CASE WHEN is_verified = 1 THEN 1 ELSE 0 END) as verified_count'),
-                DB::raw('SUM(CASE WHEN is_verified = 0 THEN 1 ELSE 0 END) as unverified_count')
+                DB::raw('MONTH(users.created_at) as month'),
+                DB::raw("SUM(CASE WHEN host_profiles.status = 'approved' THEN 1 ELSE 0 END) as verified_count"),
+                DB::raw("SUM(CASE WHEN host_profiles.status = 'pending' THEN 1 ELSE 0 END) as unverified_count")
             )
-            ->where('role', 'host')
-            ->whereYear('created_at', Carbon::now()->year)
+            ->join('host_profiles', 'users.id', '=', 'host_profiles.user_id')
+            ->where('users.role', 'host')
+            ->whereYear('users.created_at', Carbon::now()->year)
             ->groupBy('month')
             ->orderBy('month')
             ->get();
@@ -114,10 +150,7 @@ class DashboardService
             $unverifiedTrend[] = $data->unverified_count ?? 0;
         }
 
-        $activityData = User::select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('COUNT(*) as count')
-            )
+        $activityData = User::select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(*) as count'))
             ->where('role', 'host')
             ->whereYear('created_at', Carbon::now()->year)
             ->groupBy('month')

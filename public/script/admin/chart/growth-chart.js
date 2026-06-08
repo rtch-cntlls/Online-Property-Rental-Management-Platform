@@ -2,85 +2,98 @@ document.addEventListener("DOMContentLoaded", () => {
     const canvas = document.getElementById('userGrowthChart');
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
-    const months = JSON.parse(canvas.dataset.months);
-    const counts = JSON.parse(canvas.dataset.counts);
+    try {
+        const ctx = canvas.getContext('2d');
+        const months = JSON.parse(canvas.dataset.months || '[]');
+        const counts = JSON.parse(canvas.dataset.counts || '[]');
 
-    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-    gradient.addColorStop(0, 'rgba(54, 162, 235, 0.12)');
-    gradient.addColorStop(1, 'rgba(54, 162, 235, 0)');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+        gradient.addColorStop(0, 'rgba(78, 148, 209, 0.08)');
+        gradient.addColorStop(1, 'rgba(78, 148, 209, 0)');
 
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: months,
-            datasets: [{
-                data: counts,
-                fill: true,
-                backgroundColor: gradient,
-                borderColor: '#36A2EB',
-                borderWidth: 3,
-                tension: 0.45,
-                pointBackgroundColor: '#fff',
-                pointBorderColor: '#36A2EB',
-                pointBorderWidth: 2,
-                pointRadius: 0,
-                pointHoverRadius: 6,
-                pointHitRadius: 20,
-                pointHoverBackgroundColor: '#36A2EB',
-                pointHoverBorderColor: '#fff',
-                pointHoverBorderWidth: 2,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    mode: 'index',
-                    intersect: false,
-                    backgroundColor: '#1f2937',
-                    padding: 12,
-                    cornerRadius: 8,
-                    titleFont: { size: 13, weight: 'bold' },
-                    bodyFont: { size: 13 },
-                    callbacks: {
-                        label: (item) => ` New Registrations: ${item.formattedValue}`
-                    }
-                }
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    data: counts,
+                    fill: true,
+                    backgroundColor: gradient,
+                    borderColor: '#000000',
+                    borderWidth: 2,
+                    tension: 0.38,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#000000',
+                    pointBorderWidth: 1.5,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    pointHitRadius: 16,
+                    pointHoverBackgroundColor: '#000000',
+                    pointHoverBorderColor: '#ffffff',
+                    pointHoverBorderWidth: 1.5,
+                }]
             },
-            scales: {
-                x: {
-                    grid: { display: false },
-                    offset: true, 
-                    ticks: { 
-                        color: '#9ca3af', 
-                        font: { size: 11, weight: '500' },
-                        padding: 10
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: {
+                    padding: {
+                        top: 15,
+                        bottom: 4,
+                        left: 12,
+                        right: 16
                     }
                 },
-                y: {
-                    beginAtZero: true,
-                    border: { display: false },
-                    grid: { 
-                        color: '#f3f4f6',
-                        drawTicks: false 
-                    },
-                    ticks: { 
-                        color: '#9ca3af', 
-                        font: { size: 11 },
-                        padding: 15,
-                        stepSize: 1,
-                        precision: 0
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: '#1f2937',
+                        padding: 10,
+                        cornerRadius: 6,
+                        titleFont: { size: 12, family: 'sans-serif', weight: '600' },
+                        bodyFont: { size: 12, family: 'sans-serif' },
+                        displayColors: false,
+                        callbacks: {
+                            label: (item) => ` New Registrations: ${item.formattedValue}`
+                        }
                     }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        border: { display: false },
+                        ticks: { 
+                            color: '#9ca3af', 
+                            font: { size: 10, family: 'sans-serif', weight: '500' },
+                            padding: 8
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        border: { display: false },
+                        grid: { 
+                            color: '#f3f4f6',
+                            drawTicks: false 
+                        },
+                        ticks: { 
+                            color: '#9ca3af', 
+                            font: { size: 10, family: 'sans-serif' },
+                            padding: 10,
+                            stepSize: 1,
+                            precision: 0
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
                 }
-            },
-            interaction: {
-                mode: 'nearest',
-                axis: 'x',
-                intersect: false
             }
-        }
-    });
+        });
+    } catch (e) {
+        console.error("Could not initialize User Growth Line Chart:", e);
+    }
 });
