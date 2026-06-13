@@ -23,21 +23,33 @@
         </div>
     </div>
 
-    @include('admin.pages.dashboard.includes.cards')
-
-    <div class="row g-4 mb-4">
-        
-        <div class="col-12 col-xl-7 d-flex flex-column gap-4">
-            @include('admin.pages.dashboard.includes.recent-property')
-            @include('admin.pages.dashboard.includes.recent-hosts')
-            @include('admin.pages.dashboard.includes.property-distribution')
+   
+    <div class="row g-4">
+        <div class="col-4 mb-2">
+            @include('admin.pages.dashboard.includes.cards')
         </div>
-
-        <div class="col-12 col-xl-5 d-flex flex-column gap-4">
-            @include('admin.pages.dashboard.chart.propertyTypes')
+        <div class="col-8 mb-2">
+            @include('admin.pages.dashboard.includes.recent-property')
+        </div>
+        
+    </div>
+    <div class="row g-4 mb-4">
+        <div class="col-12">
             @include('admin.pages.dashboard.chart.growth')
         </div>
-
+    </div>
+    <div class="row g-4 mb-4">
+        
+        
+        <div class="col-6">
+            @include('admin.pages.dashboard.includes.property-distribution')
+        </div>
+        <div class="col-6">
+            @include('admin.pages.dashboard.chart.propertyTypes')
+        </div>
+        <div class="col-12">
+            @include('admin.pages.dashboard.includes.recent-hosts')
+        </div>
     </div>
 
 </div>

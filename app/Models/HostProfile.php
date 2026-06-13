@@ -23,9 +23,9 @@ class HostProfile extends Model
         'host_bio',
 
         'payout_method',
-        'bank_name',
-        'bank_account_number',
         'gcash_number',
+        'maya_number',
+        'payout_qr_image',
 
         'status',
         'review_notes',

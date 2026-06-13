@@ -1,5 +1,5 @@
-<div class="card border-0 w-100" style="border: 1px solid #e5e7eb !important; border-radius: 12px; background-color: #ffffff;">
-    <div class="card-header bg-white border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
+<div class="card border-0 w-100 rounded-0"  style="border: 1px solid #e5e7eb !important; background-color: #ffffff;">
+    <div class="card-header bg-white border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center" >
         <div>
             <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: sans-serif;">
                 Top Property Types
@@ -25,7 +25,7 @@
     </div>
 
     <div class="card-body py-4 px-4">
-        <div class="position-relative" style="height: 260px; width: 100%;">
+        <div class="position-relative" style="height: 220px; width: 100%;">
             <canvas id="propertyTypesChart"
                     data-labels='@json($propertyTypes)'
                     data-values='@json($propertyTypeCounts)'></canvas>

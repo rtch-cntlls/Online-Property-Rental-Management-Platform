@@ -2,66 +2,72 @@
 @section('title', $property->title)
 @section('content')
 @include('components.sweetAlert')
-<div class="container py-4">
+
+<div class="container py-4" style="max-width: 1140px;">
+
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">{{ $property->title }}</h2>
-        <div class="d-flex align-items-center gap-2 text-muted">
-            <i class="bi bi-geo-alt"></i>
-            <span class="text-decoration-underline small fw-medium">{{ $property->full_address }}</span>
-            <span class="mx-1">·</span>
-            <span class="small">{{ ucfirst($property->type) }}</span>
+        <h3 class="fw-bold text-dark letter-spacing-tight mb-2" style="font-size: 1rem;">{{ $property->title }}</h3>
+        <div class="d-flex align-items-center gap-3 text-muted small">
+            <div class="d-flex align-items-center gap-1">
+                <i class="bi bi-geo-alt fs-7"></i>
+                <span class="text-decoration-underline fw-medium fs-7">{{ $property->full_address }}</span>
+            </div>
+            <span class="text-neutral-300">•</span>
+            <span class="badge bg-light text-secondary border px-2 py-1 fs-8 fw-semibold text-uppercase">{{ $property->type }}</span>
         </div>
     </div>
+
     @if($property->images->isNotEmpty())
-        <div class="position-relative mb-5">
-            <div class="row g-2 overflow-hidden rounded-4 shadow-sm" style="height: 450px;">
+        <div class="position-relative mb-4">
+            <div class="row g-2 overflow-hidden rounded-3 shadow-sm" style="height: 380px;">
                 <div class="col-md-6 h-100">
                     <img src="{{ asset($property->images[0]->image_path) }}" 
-                        class="w-100 h-100 object-fit-cover hover-brightness cursor-pointer" 
-                        data-bs-toggle="modal" data-bs-target="#allPhotosModal" alt="Main Photo">
+                        class="w-100 h-100 object-fit-cover hover-subtle cursor-pointer" 
+                        data-bs-toggle="modal" data-bs-target="#allPhotosModal" alt="Main View">
                 </div>
                 
                 <div class="col-md-6 h-100 d-none d-md-block">
                     <div class="row g-2 h-100">
                         @foreach($property->images->slice(1, 4) as $image)
-                            <div class="col-6" style="height: 221px;">
+                            <div class="col-6" style="height: 186px;">
                                 <img src="{{ asset($image->image_path) }}" 
-                                    class="w-100 h-100 object-fit-cover hover-brightness cursor-pointer" 
-                                    data-bs-toggle="modal" data-bs-target="#allPhotosModal" alt="Gallery Photo">
+                                    class="w-100 h-100 object-fit-cover hover-subtle cursor-pointer" 
+                                    data-bs-toggle="modal" data-bs-target="#allPhotosModal" alt="Gallery View">
                             </div>
                         @endforeach
                         
                         @for ($i = $property->images->count(); $i < 5; $i++)
-                            <div class="col-6 bg-light d-flex align-items-center justify-content-center text-muted" style="height: 221px;">
-                                <i class="bi bi-image"></i>
+                            <div class="col-6 bg-light d-flex align-items-center justify-content-center text-muted border border-light" style="height: 186px;">
+                                <i class="bi bi-image fs-5 text-black-50"></i>
                             </div>
                         @endfor
                     </div>
                 </div>
             </div>
 
-            <button class="btn btn-white btn-sm position-absolute bottom-0 end-0 m-3 rounded-3 border shadow-sm fw-semibold px-3 py-2 bg-white hover-shadow" 
+            <button class="btn btn-white btn-sm position-absolute bottom-0 end-0 m-3 rounded-2 border border-light-subtle shadow-sm fw-semibold px-2 py-1 bg-white text-dark hover-subtle fs-7" 
                     data-bs-toggle="modal" data-bs-target="#allPhotosModal" 
                     style="z-index: 5;">
-                <i class="bi bi-grid-3x3-gap-fill me-2"></i> Show all photos
+                <i class="bi bi-grid-1x2 me-1"></i> Show All Photos
             </button>
         </div>
     @endif
+
     <div class="modal fade" id="allPhotosModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
-                <div class="modal-header border-0 sticky-top bg-white rounded-top-4 p-4 pb-0">
-                    <h5 class="modal-title fw-bold">Photos of {{ $property->title }}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content border-0 rounded-3 shadow-lg">
+                <div class="modal-header border-bottom border-light-subtle p-3 bg-white">
+                    <h6 class="modal-title fw-bold text-dark fs-6">Photo Gallery — {{ $property->title }}</h6>
+                    <button type="button" class="btn-close fs-7" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <div class="row g-3">
+                <div class="modal-body p-3 bg-light">
+                    <div class="row g-2">
                         @foreach($property->images as $image)
-                            <div class="col-md-6 col-lg-4">
-                                <div class="rounded-3 overflow-hidden shadow-sm h-100">
+                            <div class="col-md-4 col-sm-6">
+                                <div class="rounded-2 overflow-hidden border border-light-subtle bg-white h-100 p-1">
                                     <img src="{{ asset($image->image_path) }}" 
-                                        class="w-100 object-fit-cover" 
-                                        style="min-height: 250px; cursor: zoom-in;" 
+                                        class="w-100 object-fit-cover rounded-1" 
+                                        style="height: 200px; cursor: zoom-in;" 
                                         alt="Property Photo"
                                         onclick="window.open(this.src, '_blank')">
                                 </div>
@@ -72,149 +78,225 @@
             </div>
         </div>
     </div>
-    <div class="row g-5">
+
+    <div class="row g-4 mt-1">
+
         <div class="col-lg-8">
-            <div class="d-flex justify-content-between align-items-center border-bottom pb-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-light-subtle">
                 <div>
-                    <h4 class="fw-bold mb-1">Hosted by {{ $property->user->name ?? 'Host' }}</h4>
-                    <p class="text-muted mb-0">
-                        {{ $property->max_guests }} guests · {{ $property->bedrooms }} bedrooms · {{ $property->beds }} beds · {{ $property->bathrooms }} bathrooms
+                    <h6 class="fw-bold text-dark mb-1 fs-6">Hosted by {{ $property->user->name ?? 'Host' }}</h6>
+                    <p class="text-muted mb-0 fs-7 d-flex align-items-center gap-1">
+                        <span>Up to {{ $property->max_guests }} guests</span> · 
+                        <span>{{ $property->bedrooms }} bedroom(s)</span> · 
+                        <span>{{ $property->beds }} bed(s)</span> · 
+                        <span>{{ $property->bathrooms }} bathroom(s)</span>
                     </p>
                 </div>
-                <img src="https://ui-avatars.com/api/?name={{ urlencode($property->user->name ?? 'H') }}&background=random" 
-                     class="rounded-circle shadow-sm" width="56" height="56" alt="Host">
+                <img src="https://ui-avatars.com/api/?name={{ urlencode($property->user->name ?? 'H') }}&background=df512e&color=fff&size=42" 
+                     class="rounded-circle border" width="42" height="42" alt="Host Profile">
             </div>
 
-            <div class="mb-5">
-                <div class="d-flex align-items-start gap-3 mb-4">
-                    <i class="bi bi-clock fs-4"></i>
+            <div class="mb-4 py-2">
+                <div class="d-flex align-items-start gap-3 mb-3">
+                    <div class="p-2 bg-light border rounded text-secondary"><i class="bi bi-clock-history fs-7 text-orange"></i></div>
                     <div>
-                        <h6 class="fw-bold mb-0">Check-in / Check-out</h6>
-                        <p class="text-muted small">
-                            Check-in: <strong>{{ \Carbon\Carbon::parse($property->check_in_time)->format('h:i A') }}</strong> · 
-                            Check-out: <strong>{{ \Carbon\Carbon::parse($property->check_out_time)->format('h:i A') }}</strong>
+                        <span class="d-block fw-bold text-dark fs-7 mb-0">Check-in & Check-out Times</span>
+                        <p class="text-muted fs-7 mb-0">
+                            Check-in after: <span class="text-dark fw-medium">{{ \Carbon\Carbon::parse($property->check_in_time)->format('h:i A') }}</span> · 
+                            Check-out before: <span class="text-dark fw-medium">{{ \Carbon\Carbon::parse($property->check_out_time)->format('h:i A') }}</span>
                         </p>
                     </div>
                 </div>
+
                 @if($property->fixed_days)
-                <div class="d-flex align-items-start gap-3 mb-4">
-                    <i class="bi bi-calendar-range fs-4"></i>
+                <div class="d-flex align-items-start gap-3 mb-3">
+                    <div class="p-2 bg-light border rounded text-secondary"><i class="bi bi-calendar-check fs-7 text-orange"></i></div>
                     <div>
-                        <h6 class="fw-bold mb-0">Stay Requirement</h6>
-                        <p class="text-muted small">This host requires a minimum stay of <strong>{{ $property->fixed_days }} days</strong>.</p>
+                        <span class="d-block fw-bold text-dark fs-7 mb-0">Minimum Stay Requirement</span>
+                        <p class="text-muted fs-7 mb-0">This place requires a minimum stay of <span class="text-dark fw-bold">{{ $property->fixed_days }} night(s)</span>.</p>
                     </div>
                 </div>
                 @endif
+
                 <div class="d-flex align-items-start gap-3">
-                    <i class="bi bi-shield-check fs-4"></i>
+                    <div class="p-2 bg-light border rounded text-secondary"><i class="bi bi-key-fill fs-7 text-orange"></i></div>
                     <div>
-                        <h6 class="fw-bold mb-0">Self check-in</h6>
-                        <p class="text-muted small">Check yourself in with the keypad or lockbox.</p>
+                        <span class="d-block fw-bold text-dark fs-7 mb-0">Self Check-In</span>
+                        <p class="text-muted fs-7 mb-0">You can easily check yourself in using a digital keypad or lockbox setup.</p>
                     </div>
                 </div>
             </div>
-            <hr class="my-5 opacity-10">
-            <div class="mb-5">
-                <h5 class="fw-bold mb-3 text-uppercase tracking-tight" style="font-size: 14px;">About this space</h5>
-                <p class="text-secondary leading-relaxed" style="white-space: pre-line;">
+
+            <hr class="my-4 border-light-subtle" style="opacity: 0.6;">
+
+            <div class="mb-4">
+                <h6 class="fw-bold text-dark mb-2 text-uppercase letter-spacing-wide fs-8 text-secondary">About this place</h6>
+                <p class="text-secondary leading-normal fs-7" style="white-space: pre-line; text-align: justify; color: #4b4b4f !important;">
                     {{ $property->description }}
                 </p>
             </div>
-            <hr class="my-5 opacity-10">
+
+            <hr class="my-4 border-light-subtle" style="opacity: 0.6;">
+
             @if($property->amenities)
-                <div class="mb-5">
-                    <h5 class="fw-bold mb-4">What this place offers</h5>
-                    <div class="row g-3">
+                <div class="mb-4">
+                    <h6 class="fw-bold text-dark mb-3 text-uppercase letter-spacing-wide fs-8 text-secondary">What this place offers</h6>
+                    <div class="row g-2">
                         @php
                             $amenityList = is_string($property->amenities) ? explode(',', $property->amenities) : $property->amenities;
                         @endphp
                         @foreach($amenityList as $amenity)
                             <div class="col-md-6">
-                                <div class="d-flex align-items-center gap-3">
-                                    <i class="bi bi-check2-circle text-success"></i>
-                                    <span class="text-secondary">{{ trim($amenity) }}</span>
+                                <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-2 border border-light">
+                                    <i class="bi bi-check-circle-fill text-orange fs-7"></i>
+                                    <span class="text-dark fs-7 fw-medium">{{ trim($amenity) }}</span>
                                 </div>
                             </div>
                         @endforeach
                     </div>
                 </div>
             @endif
+
+            <hr class="my-4 border-light-subtle" style="opacity: 0.6;">
+
+            <div class="mb-4">
+                <h6 class="fw-bold text-dark mb-3 text-uppercase letter-spacing-wide fs-8 text-secondary">Host Contact & Information</h6>
+                <div class="card border-0 rounded-3 bg-white p-3">
+                    <div class="row align-items-center g-3">
+                        <div class="col-sm-8">
+                            
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex align-items-center gap-2 text-secondary fs-7">
+                                    <i class="bi bi-envelope text-orange style-width-15 text-center"></i>
+                                    <span>{{ $property->user->email }}</span>
+                                </div>
+                                @if(!empty($property->user->hostProfile->phone))
+                                    <div class="d-flex align-items-center gap-2 text-secondary fs-7">
+                                        <i class="bi bi-telephone text-orange style-width-15 text-center"></i>
+                                        <span>{{ $property->user->hostProfile->phone }}</span>
+                                    </div>
+                                @endif
+                                @if(!empty($property->user->hostProfile->nationality))
+                                    <div class="d-flex align-items-center gap-2 text-secondary fs-7">
+                                        <i class="bi bi-globe text-orange style-width-15 text-center"></i>
+                                        <span>{{ $property->user->hostProfile->nationality }}</span>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="col-lg-4">
-            <div class="card border rounded-4 shadow-sm p-4 sticky-top" style="top: 100px; z-index: 10;">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="card border border-light-subtle rounded-3 shadow-sm p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-baseline mb-3">
                     <div>
-                        <span class="fs-3 fw-bold">₱{{ number_format($property->price_per_night) }}</span>
-                        <span class="text-muted fs-6 fw-normal">/ night</span>
+                        <span class="fs-5 fw-bold text-dark letter-spacing-tight">₱{{ number_format($property->price_per_night) }}</span>
+                        <span class="text-muted fs-7"> / night</span>
                     </div>
                 </div>
 
-                <div class="border rounded-3 mb-3">
-                    <div class="p-2 px-3 border-bottom">
-                        <label class="d-block small fw-bold text-uppercase" style="font-size: 10px;">Max Capacity</label>
-                        <span class="small text-muted">{{ $property->max_guests }} guests allowed</span>
+                <div class="border border-light-subtle rounded-2 bg-light mb-3 overflow-hidden">
+                    <div class="p-2 border-bottom border-light-subtle bg-white">
+                        <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-0">Guest Limit</label>
+                        <span class="fs-7 fw-medium text-dark">Up to {{ $property->max_guests }} people maximum</span>
                     </div>
                     
-                    <div class="p-2 px-3 border-bottom">
-                        <label class="d-block small fw-bold text-uppercase" style="font-size: 10px;">Property Layout</label>
-                        <div class="d-flex gap-2">
-                            <span class="small text-muted">{{ $property->bedrooms }} Bedrooms</span>
-                            <span class="small text-muted">•</span>
-                            <span class="small text-muted">{{ $property->beds }} Bed(s)</span>
-                            <span class="small text-muted">•</span>
-                            <span class="small text-muted">{{ $property->bathrooms }} Bath</span>
+                    <div class="p-2 border-bottom border-light-subtle bg-white">
+                        <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-0">Space Layout</label>
+                        <div class="d-flex gap-1 text-dark fs-7 fw-medium">
+                            <span>{{ $property->bedrooms }} BedR</span> •
+                            <span>{{ $property->beds }} Bed</span> •
+                            <span>{{ $property->bathrooms }} Bath</span>
                         </div>
                     </div>
                     
-                    <div class="p-2 px-3">
-                        <label class="d-block small fw-bold text-uppercase" style="font-size: 10px;">Minimum Stay</label>
-                        <span class="small text-muted">{{ $property->fixed_days ?? 1 }} night(s)</span>
+                    <div class="p-2 bg-white">
+                        <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-0">Minimum Stay</label>
+                        <span class="fs-7 fw-medium text-dark">{{ $property->fixed_days ?? 1 }} night(s) required</span>
                     </div>
                 </div>
 
                 @if($existingReservation)
-                    <button class="btn btn-light w-100 py-3 rounded-4 fw-bold mb-3 border text-secondary" disabled>
-                        <i class="bi bi-clock-history me-2"></i>Request Sent (Pending Approval)
+                    <button class="btn btn-light w-100 py-2 rounded-2 fw-semibold mb-2 border border-light-subtle text-muted fs-7" disabled>
+                        <i class="bi bi-shield-shaded me-1"></i>Booking Pending
                     </button>
-                    <p class="text-center small text-muted">The host is currently reviewing your request.</p>
+                    <p class="text-center text-muted fs-8 mb-3">Your request has been sent and is waiting for the host's approval.</p>
                 @else
-                    <button class="btn btn-primary w-100 py-3 rounded-4 fw-bold fs-5 mb-3 shadow-sm"
+                    <button class="btn btn-orange w-100 py-2 rounded-2 fw-semibold fs-7 mb-2 shadow-sm border-0"
                             data-bs-toggle="modal"
                             data-bs-target="#reserveModal"
-                            style="background: linear-gradient(to right, #ff385c, #e61e4d); border: none;">
+                            style="background-color: #18181b; color: #fff;">
                         Request to Book
                     </button>
-                    <p class="text-center small text-muted">You won't be charged yet</p>
+                    <p class="text-center text-muted fs-8 mb-3">You won't be charged right away.</p>
                 @endif
-                <div class="pricing-details">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-decoration-underline text-muted">
-                            ₱{{ number_format($property->price_per_night) }} × <span class="selected-nights-count">1</span> night(s)
-                        </span>
-                        <span id="sidebar-subtotal">₱{{ number_format($property->price_per_night) }}</span>
+
+                <div class="pricing-details bg-light p-2 rounded-2 border border-light-subtle">
+                    <div class="d-flex justify-content-between mb-1 fs-7">
+                        <span class="text-muted">Stay price (₱{{ number_format($property->price_per_night) }} × <span class="selected-nights-count fw-bold">1</span>)</span>
+                        <span id="sidebar-subtotal" class="fw-medium text-dark">₱{{ number_format($property->price_per_night) }}</span>
                     </div>
                     @if($property->cleaning_fee > 0)
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-decoration-underline text-muted">Cleaning fee</span>
-                            <span>₱{{ number_format($property->cleaning_fee) }}</span>
+                        <div class="d-flex justify-content-between mb-1 fs-7">
+                            <span class="text-muted">Cleaning fee</span>
+                            <span class="fw-medium text-dark">₱{{ number_format($property->cleaning_fee) }}</span>
                         </div>
                     @endif
                     @if($property->service_fee > 0)
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-decoration-underline text-muted">Service fee</span>
-                            <span>₱{{ number_format($property->service_fee) }}</span>
+                        <div class="d-flex justify-content-between mb-1 fs-7">
+                            <span class="text-muted">Service fee</span>
+                            <span class="fw-medium text-dark">₱{{ number_format($property->service_fee) }}</span>
                         </div>
                     @endif
-                    <hr class="my-3">
-                    <div class="d-flex justify-content-between fw-bold fs-5">
+                    <hr class="my-2 border-light-subtle">
+                    <div class="d-flex justify-content-between fw-bold text-dark fs-6">
                         <span>Total</span>
                         <span id="sidebar-total">₱{{ number_format($property->price_per_night + ($property->cleaning_fee ?? 0) + ($property->service_fee ?? 0)) }}</span>
                     </div>
                 </div>
             </div>
+
+            <div class="card border border-light-subtle rounded-3 shadow-sm p-3 bg-white">
+                <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-2">Property Availability Calendar</label>
+                <div id="inline-availability-calendar"></div>
+                <div class="d-flex align-items-center gap-2 mt-2 px-1">
+                    <span class="text-muted fs-8">Highlighted date represents already booked dates</span>
+                </div>
+            </div>
+            
         </div>
     </div>
 </div>
+
 @include('guest.pages.landing.reserve')
+
+<style>
+    .style-width-15 { width: 15px; }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const confirmedBookings = @json($bookedDates ?? []);
+
+        const disableRanges = confirmedBookings.map(booking => {
+            return {
+                from: booking.start,
+                to: booking.end
+            };
+        });
+
+        flatpickr("#inline-availability-calendar", {
+            inline: true,
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            disable: disableRanges,
+            locale: {
+                firstDayOfWeek: 1
+            }
+        });
+    });
+</script>
 @endsection

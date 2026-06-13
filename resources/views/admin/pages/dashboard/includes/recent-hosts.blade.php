@@ -5,10 +5,6 @@
         </h6>
         <p class="text-muted mb-0 fs-8" style="font-family: sans-serif;">Newly joined platform managers pending approval.</p>
     </div>
-    <button type="button" class="btn btn-sm fw-semibold" 
-            style="border: 1px solid #e5e7eb; background-color: #ffffff; color: #374151; font-size: 0.72rem; padding: 0.4rem 0.75rem; border-radius: 6px;">
-        View All
-    </button>
 </div>
 
 <div class="card border-0 overflow-hidden" style="border: 1px solid #e5e7eb !important; border-radius: 12px; background-color: #ffffff;">

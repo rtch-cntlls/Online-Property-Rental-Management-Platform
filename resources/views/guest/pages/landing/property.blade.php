@@ -45,7 +45,7 @@
                                 <div class="card-body p-0 pt-1">
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h6 class="text-dark fw-bold mb-0 text-truncate flex-grow-1" style="font-size: 0.9rem;" title="{{ $property->address ?? 'Cebu City' }}">
-                                            {{ $property->address ?? 'Cebu City' }}
+                                            {{ $property->full_address ?? 'Cebu City' }}
                                         </h6>
                                         <div class="small d-flex align-items-center flex-shrink-0 text-dark fw-medium" style="font-size: 0.8rem;">
                                             <i class="fas fa-star text-warning me-1" style="font-size: 0.7rem;"></i> 

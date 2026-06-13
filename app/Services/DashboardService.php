@@ -60,7 +60,7 @@ class DashboardService
             ]
         ];
 
-        $recentProperties = Property::with('user')->orderBy('created_at', 'desc')->take(4)->get();
+        $recentProperties = Property::with('user')->orderBy('created_at', 'desc')->take(3)->get();
         $recenthosts = User::where('role', 'host')->orderBy('created_at', 'desc')->take(5)->get();
         $commonProperties = Property::select('type', DB::raw('COUNT(*) as count'))->groupBy('type')->orderByDesc('count')->take(5)->get();
         

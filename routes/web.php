@@ -21,70 +21,82 @@ use App\Http\Controllers\Host\HostDashboardController;
 use App\Http\Controllers\Host\HostPropertyController;
 use App\Http\Controllers\Host\HostReservationController;
 
-Route::prefix('admin')->group(function () {
-
-    Route::get('login', [AdminLoginController::class, 'index'])->name('admin.login');
-    Route::post('login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
-
-    Route::middleware([AdminAuth::class])->group(function () {
-        Route::get('Overview', [DashboardController::class, 'index'])->name('admin.dashboard');
-        Route::get('Hosts', [DashboardController::class, 'hostAnalytics'])->name('admin.host');
-        Route::get('hosts/pending', [HostController::class, 'pending'])->name('admin.hosts.pending');
-        Route::get('hosts/approved', [HostController::class, 'approved'])->name('admin.hosts.approved');
-        Route::get('hosts/rejected', [HostController::class, 'rejected'])->name('admin.hosts.rejected');
-        Route::post('/hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
-        Route::get('hosts/{id}', [HostController::class, 'show'])->name('admin.hosts.show');
-        Route::get('properties', [PropertyController::class, 'index'])->name('admin.properties.index');
-        Route::get('profile', [ProfileController::class, 'index'])->name('admin.profile.index');
-        Route::post('profile/update', [ProfileController::class, 'update'])->name('admin.profile.update');
-        Route::post('profile/update-image', [ProfileController::class, 'updateImage'])->name('admin.profile.updateImage');
-        Route::get('change-password', [ProfileController::class, 'password'])->name('admin.password');
-        Route::post('profile/update-password', [ProfileController::class, 'updatePassword'])->name('admin.profile.updatePassword');
-        Route::get('settings', [SettingsController::class, 'index'])->name('admin.settings.index');
-        Route::post('settings', [SettingsController::class, 'update'])->name('admin.settings.update');
-        Route::post('logout', [AdminLoginController::class, 'logout'])->name('admin.logout');
-    });
-
-});
-
 
 Route::get('/', [LandingPageController::class, 'index'])->name('guest.landing');
 Route::get('search-properties', [LandingPageController::class, 'search'])->name('guest.properties.search');
 Route::get('login/google', [GoogleController::class, 'redirectToGoogle'])->name('login.google');
 Route::get('login/google/callback', [GoogleController::class, 'handleGoogleCallback']);
 
+
 Route::prefix('guest')->group(function () {
+
     Route::get('login', [GuestLoginController::class, 'index'])->name('guest.login');
     Route::post('login', [GuestLoginController::class, 'login'])->name('guest.login.submit');
     Route::get('register', [GuestRegisterController::class, 'index'])->name('guest.register');
     Route::post('register', [GuestRegisterController::class, 'store'])->name('guest.register.submit');
     Route::post('logout', [GuestLoginController::class, 'logout'])->name('guest.logout');
-    
+
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
-
-    Route::get('properties', [GuestPropertyController::class, 'index'])->name('guest.properties.index');
-    Route::post('/reserve/{id}', [ReservationController::class, 'store'])->name('reserve.store');
-    Route::get('/my-reservations', [ReservationController::class, 'myReservations'])->name('guest.reservations');
-
     Route::get('settings', [GuestSettingsController::class, 'index'])->name('guest.settings');
     Route::get('/upgrade-to-host', [GuestAccountController::class, 'showUpgradeForm'])->name('guest.upgrade.form');
     Route::post('/upgrade-to-host', [GuestAccountController::class, 'submitUpgradeRequest'])->name('guest.upgrade.submit');
 
+    Route::get('properties', [GuestPropertyController::class, 'index'])->name('guest.properties.index');
     Route::get('properties/{property}', [LandingPageController::class, 'show'])->name('guest.property.show');
 
+    Route::post('/reserve/{id}', [ReservationController::class, 'store'])->name('reserve.store');
+    Route::get('/my-reservations', [ReservationController::class, 'myReservations'])->name('guest.reservations');
+    Route::post('/reservations/{reservation}/pay', [ReservationController::class, 'processPayment'])->name('reservations.pay');
 });
+
 
 Route::prefix('host')->middleware(['auth'])->group(function () {
     Route::get('dashboard', [HostDashboardController::class, 'index'])->name('host.dashboard');
-    Route::get('properties', [HostPropertyController::class, 'index'])->name('host.properties');
+    Route::get('bookings', [HostDashboardController::class, 'bookings'])->name('host.bookings');
 
+    Route::get('properties', [HostPropertyController::class, 'index'])->name('host.properties');
     Route::get('properties/create', [HostPropertyController::class, 'create'])->name('host.properties.create');
     Route::post('properties', [HostPropertyController::class, 'store'])->name('host.properties.store');
     Route::get('properties/{id}', [HostPropertyController::class, 'show'])->name('host.properties.show');
     Route::post('properties/{property}', [HostPropertyController::class, 'update'])->name('host.properties.update');
+    Route::delete('/host/properties/{id}', [HostPropertyController::class, 'destroy'])->name('host.properties.destroy');
 
     Route::get('reservations', [HostReservationController::class, 'index'])->name('host.reservations');
     Route::patch('reservations/{id}/status', [HostReservationController::class, 'updateStatus'])->name('host.reservations.update');
 
-    Route::get('bookings', [HostDashboardController::class, 'bookings'])->name('host.bookings');
+    Route::get('billing', [App\Http\Controllers\Host\HostBillingController::class, 'index'])->name('host.billing.index');
+    Route::post('/billing/reservations/{id}/cancel', [HostBillingController::class, 'cancelReservation'])->name('host.billing.cancel');
+    Route::post('/billing/reservations/{id}/complete-cash', [HostBillingController::class, 'completeCashPayment'])->name('host.billing.complete-cash');
+    
+    Route::get('/payout-setup', [App\Http\Controllers\Host\PayoutSetupController::class, 'index'])->name('payout.setup');
+    Route::post('/payout-setup', [App\Http\Controllers\Host\PayoutSetupController::class, 'update'])->name('payout.update');
+});
+
+
+Route::prefix('admin')->group(function () {
+    Route::get('login', [AdminLoginController::class, 'index'])->name('admin.login');
+    Route::post('login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
+
+    Route::middleware([AdminAuth::class])->group(function () {
+        Route::get('Overview', [DashboardController::class, 'index'])->name('admin.dashboard');
+        Route::get('Hosts', [DashboardController::class, 'hostAnalytics'])->name('admin.host');
+        
+        Route::get('hosts/pending', [HostController::class, 'pending'])->name('admin.hosts.pending');
+        Route::get('hosts/approved', [HostController::class, 'approved'])->name('admin.hosts.approved');
+        Route::get('hosts/rejected', [HostController::class, 'rejected'])->name('admin.hosts.rejected');
+        Route::post('/hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
+        Route::get('hosts/{id}', [HostController::class, 'show'])->name('admin.hosts.show');
+
+        Route::get('properties', [PropertyController::class, 'index'])->name('admin.properties.index');
+
+        Route::get('profile', [ProfileController::class, 'index'])->name('admin.profile.index');
+        Route::post('profile/update', [ProfileController::class, 'update'])->name('admin.profile.update');
+        Route::post('profile/update-image', [ProfileController::class, 'updateImage'])->name('admin.profile.updateImage');
+        Route::get('change-password', [ProfileController::class, 'password'])->name('admin.password');
+        Route::post('profile/update-password', [ProfileController::class, 'updatePassword'])->name('admin.profile.updatePassword');
+        
+        Route::get('settings', [SettingsController::class, 'index'])->name('admin.settings.index');
+        Route::post('settings', [SettingsController::class, 'update'])->name('admin.settings.update');
+        Route::post('logout', [AdminLoginController::class, 'logout'])->name('admin.logout');
+    });
 });

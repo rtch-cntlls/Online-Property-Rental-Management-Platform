@@ -200,3 +200,33 @@
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+.fs-7 { font-size: 0.8rem !important; }
+.fs-8 { font-size: 0.71rem !important; }
+.letter-spacing-tight { letter-spacing: -0.02em; }
+.letter-spacing-wide { letter-spacing: 0.05em; }
+.hover-subtle:hover { opacity: 0.9; transform: translateY(-1px); transition: all 0.2s ease; }
+.saas-border { border: 1px solid #f0f0f2 !important; }
+.saas-bg-light { background-color: #f8f9fa; }
+.flatpickr-calendar.inline {
+    border: 1px solid #f0f0f2 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+}
+.flatpickr-months, .flatpickr-weekdays {
+    background: #ffffff !important;
+}
+.flatpickr-day.flatpickr-disabled, 
+.flatpickr-day.flatpickr-disabled:hover,
+.flatpickr-day.prevMonthDay.flatpickr-disabled,
+.flatpickr-day.nextMonthDay.flatpickr-disabled {
+    background: transparent !important;
+    color: #df512e !important;
+    border-color: transparent !important;
+    text-decoration: line-through;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    cursor: not-allowed !important;
+}

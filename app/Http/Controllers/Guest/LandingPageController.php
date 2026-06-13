@@ -61,16 +61,25 @@ class LandingPageController extends Controller
     public function show($id)
     {
         $property = Property::with('images', 'user')->findOrFail($id);
-    
+
         $existingReservation = null;
-    
         if (auth()->check()) {
             $existingReservation = Reservation::where('property_id', $id)
                 ->where('user_id', auth()->id())
                 ->where('status', 'pending')
                 ->first();
         }
-    
-        return view('guest.pages.landing.show', compact('property', 'existingReservation'));
+
+        $bookedDates = Reservation::where('property_id', $id)
+            ->where('status', 'confirmed')
+            ->get(['check_in', 'check_out'])
+            ->map(function($reservation) {
+                return [
+                    'start' => $reservation->check_in->format('Y-m-m'),
+                    'end' => $reservation->check_out->format('Y-m-d')
+                ];
+            });
+
+        return view('guest.pages.landing.show', compact('property', 'existingReservation', 'bookedDates'));
     }
 }

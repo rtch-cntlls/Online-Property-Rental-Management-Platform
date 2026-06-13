@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Reservation extends Model
 {
     protected $fillable = [
-        'user_id',
+       'user_id',
         'property_id',
         'check_in',
         'check_out',
@@ -15,12 +15,16 @@ class Reservation extends Model
         'message',
         'total_price',
         'host_earnings',
-        'status'
+        'status',
+        'transaction_reference',
+        'paid_at',
+        'payment_method'
     ];
 
     protected $casts = [
         'check_in' => 'date',
         'check_out' => 'date',
+        'paid_at' => 'datetime',
     ];
 
     public function property()

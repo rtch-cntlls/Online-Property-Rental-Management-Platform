@@ -25,10 +25,11 @@ return new class extends Migration
 
             $table->text('host_bio')->nullable();
 
-            $table->enum('payout_method', ['bank', 'gcash'])->default('gcash');
-            $table->string('bank_name')->nullable();
-            $table->string('bank_account_number')->nullable();
+            $table->enum('payout_method', ['gcash', 'maya'])->default('gcash');
             $table->string('gcash_number')->nullable();
+            $table->string('maya_number')->nullable();
+
+            $table->string('payout_qr_image')->nullable();
 
             $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
             $table->text('review_notes')->nullable();

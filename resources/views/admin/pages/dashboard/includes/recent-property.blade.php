@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center justify-content-between mt-2 px-1">
+<div class="d-flex align-items-center justify-content-between mt-2 px-1 mb-3">
     <div>
         <h6 class="fw-bold text-dark mb-1" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: sans-serif;">
             Recent Properties Added
@@ -9,8 +9,8 @@
 
 <div class="row g-3">
     @forelse($recentProperties as $property)
-        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-            <div class="card border-0 h-100" style="border: 1px solid #e5e7eb !important; border-radius: 10px; background-color: #ffffff; overflow: hidden;">
+        <div class="col-4">
+            <div class="card border-0 h-100 rounded-0 mb-1" style="border: 1px solid #e5e7eb !important; background-color: #ffffff;">
                 
                 <div class="bg-light d-flex align-items-center justify-content-center border-bottom" style="height: 130px; position: relative; border-color: #f3f4f6 !important;">
                     @if($property->images && $property->images->count() >= 1)
@@ -26,9 +26,7 @@
                 <div class="card-body p-3 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="fw-semibold fs-8 px-2 py-0.5 rounded" style="background-color: #f3f4f6; color: #374151; font-family: sans-serif;">
-                                {{ ucfirst($property->type) }}
-                            </span>
+                          
                             <span class="text-muted fs-8" style="font-size: 0.72rem !important; font-family: sans-serif;">
                                 {{ $property->created_at->diffForHumans() }}
                             </span>

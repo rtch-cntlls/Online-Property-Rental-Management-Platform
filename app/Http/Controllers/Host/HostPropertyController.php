@@ -13,7 +13,11 @@ class HostPropertyController extends Controller
     public function index()
     {
         $host = auth()->user();
-        $properties = Property::where('user_id', $host->id)->orderBy('created_at', 'desc')->get();
+
+        $properties = Property::where('user_id', $host->id)
+                              ->orderBy('created_at', 'desc')
+                              ->paginate(6); 
+                              
         return view('host.pages.properties.index', compact('properties'));
     }
 
@@ -166,4 +170,32 @@ class HostPropertyController extends Controller
             return back()->withErrors(['error' => 'Failed to update property: ' . $e->getMessage()]);
         }
     }  
+
+    public function destroy($id)
+    {
+        $host = auth()->user();
+
+        $property = Property::where('user_id', $host->id)->findOrFail($id);
+
+        try {
+            DB::transaction(function () use ($property) {
+
+                foreach ($property->images as $image) {
+                    $absolutePath = public_path($image->image_path);
+                    if (file_exists($absolutePath)) {
+                        @unlink($absolutePath);
+                    }
+                }
+
+                $property->delete();
+            });
+
+            return redirect()
+            ->route('host.properties')
+            ->with('success', 'Property listing has been permanently removed.');
+
+        } catch (\Exception $e) {
+            return back()->withErrors(['error' => 'Failed to delete property: ' . $e->getMessage()]);
+        }
+    }
 }

@@ -1,32 +1,29 @@
-<div class="row g-4">
+<div class="row g-4 mb-4">
     @foreach($cards as $card)
-        @php
-            $themeColor = $card['color'] ?? 'primary'; 
-        @endphp
-        <div class="col-lg-3 col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 stat-card h-100 transition-all hover-lift">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-4">
-                        <div class="icon-wrapper rounded-4 d-flex align-items-center justify-content-center bg-{{ $themeColor }} bg-opacity-10 text-{{ $themeColor }}" 
-                             style="width: 52px; height: 52px; transition: transform 0.3s ease;">
-                            <i class="{{ $card['icon'] }} fs-4"></i>
-                        </div>
-                        
-                        @if(isset($card['trend']))
-                            <span class="badge {{ $card['trend'] >= 0 ? 'bg-success' : 'bg-danger' }} bg-opacity-10 {{ $card['trend'] >= 0 ? 'text-success' : 'text-danger' }} border-0 rounded-pill px-2 py-1" style="font-size: 0.75rem; font-weight: 600;">
-                                <i class="bi {{ $card['trend'] >= 0 ? 'bi-graph-up-arrow' : 'bi-graph-down-arrow' }} me-1"></i>
-                                {{ abs($card['trend']) }}%
+        <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-0 bg-white p-3 h-100 transition-hover shadow-xs">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="text-secondary fw-semibold small text-uppercase tracking-wider" style="font-size: 10px; letter-spacing: 0.05em;">
+                        {{ $card['title'] }}
+                    </span>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center gap-4">
+                    <h5 class="fw-bold text-dark mb-0 tracking-tight">
+                        {{ $card['value'] }}
+                    </h5>
+                    
+                    <div style="font-size: 0.8rem;">
+                        @if($card['is_positive'])
+                            <span class="text-success fw-semibold me-1.5 d-inline-flex align-items-center">
+                                <i class="bi bi-arrow-up-right me-1"></i>+{{ $card['growth'] }}%
+                            </span>
+                        @else
+                            <span class="text-danger fw-semibold me-1 d-inline-flex align-items-center">
+                                <i class="bi bi-arrow-down-left me-1"></i>{{ $card['growth'] }}%
                             </span>
                         @endif
-                    </div>
-                    
-                    <div>
-                        <p class="text-muted mb-1 fw-semibold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.05rem;">
-                            {{ $card['title'] }}
-                        </p>
-                        <h3 class="fw-bold mb-0 text-dark tracking-tight">
-                            {{ is_numeric($card['value']) ? number_format($card['value']) : $card['value'] }}
-                        </h3>
+                        <span class="text-muted ms-1">vs last month</span>
                     </div>
                 </div>
             </div>

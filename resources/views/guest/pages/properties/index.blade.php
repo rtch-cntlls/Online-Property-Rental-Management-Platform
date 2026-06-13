@@ -39,7 +39,7 @@
 
                                     <div class="card-body p-0">
                                         <div class="d-flex justify-content-between mb-1">
-                                            <h6 class="text-dark fw-bold mb-0 text-truncate">{{ $property->address ?? 'Cebu City' }}</h6>
+                                            <h6 class="text-dark fw-bold mb-0 text-truncate">{{ $property->full_address ?? 'Cebu City' }}</h6>
                                             <span class="small"><i class="bi bi-star-fill text-warning me-1"></i> New</span>
                                         </div>
                                         
