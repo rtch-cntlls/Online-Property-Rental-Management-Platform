@@ -100,7 +100,7 @@
                 <span class="topbar-view-heading fs-6">@yield('page_heading', 'Admin Dashboard Workspace')</span>
             </div>
             
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3"> 
                 <a class="d-flex align-items-center text-decoration-none gap-2 ps-3 border-start" href="{{ route('admin.profile.index') }}" style="border-color: var(--panel-border-color) !important;">
                     <div class="text-end d-none d-sm-block">
                         <span class="d-block text-dark fw-semibold fs-7" style="line-height: 1.1;">{{ Auth::guard('admin')->user()->name ?? 'System Admin' }}</span>
