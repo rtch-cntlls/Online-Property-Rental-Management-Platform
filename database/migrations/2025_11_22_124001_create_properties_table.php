@@ -36,7 +36,8 @@ return new class extends Migration
 
             $table->json('amenities')->nullable();
 
-            $table->enum('status', ['available', 'occupied'])->default('available');
+            $table->enum('status', ['available', 'occupied', 'suspended'])->default('available');
+            $table->text('suspension_note')->nullable();
 
             $table->timestamps();
         });

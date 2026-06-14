@@ -3,6 +3,18 @@
     src: url('/font/font.ttf');
     font-display: swap;
 }
+.btn-orange{
+    background-color:  #df512e;
+    color: white;
+}
+.btn-orange:hover{
+    background-color:  #000000;
+    color: rgb(255, 255, 255);
+}
+
+.text-orange{
+    color: #df512e;
+}
 
 body {
     font-family: sans-serif;

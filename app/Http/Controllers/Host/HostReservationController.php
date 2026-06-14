@@ -116,18 +116,30 @@ class HostReservationController extends Controller
 
     public function updateStatus(Request $request, $id)
     {
-        $reservation = Reservation::findOrFail($id);
-
+        $reservation = Reservation::with('property')->findOrFail($id);
+    
         $request->validate([
             'status' => 'required|in:pending,approved,rejected'
         ]);
-
+    
         $statusValue = $request->status === 'approved' ? 'confirmed' : $request->status;
-
+ 
         $reservation->update([
             'status' => $statusValue
         ]);
-
+    
+        if ($statusValue === 'confirmed' && $reservation->property) {
+            $today = Carbon::today();
+            $checkIn = Carbon::parse($reservation->check_in)->startOfDay();
+            $checkOut = Carbon::parse($reservation->check_out)->endOfDay();
+  
+            if ($today->betweenIncluded($checkIn, $checkOut)) {
+                $reservation->property->update([
+                    'status' => 'occupied'
+                ]);
+            }
+        }
+    
         return back()->with('success', 'Reservation status adjusted successfully!');
     }
 }

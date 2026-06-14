@@ -97,22 +97,17 @@
         
         <header class="app-topbar d-flex align-items-center justify-content-between">
             <div>
-                <span class="topbar-view-heading fs-6">@yield('page_heading', 'Dashboard Workspace')</span>
+                <span class="topbar-view-heading fs-6">@yield('page_heading', 'Admin Dashboard Workspace')</span>
             </div>
             
             <div class="d-flex align-items-center gap-3">
-                <button type="button" class="utility-icon-btn" style="padding: 0.35rem;">
-                    <i class="bi bi-bell fs-6"></i>
-                    <span class="notification-indicator-dot" style="top: 4px; right: 4px; width: 5px; height: 5px;"></span>
-                </button>
-                
                 <a class="d-flex align-items-center text-decoration-none gap-2 ps-3 border-start" href="{{ route('admin.profile.index') }}" style="border-color: var(--panel-border-color) !important;">
                     <div class="text-end d-none d-sm-block">
                         <span class="d-block text-dark fw-semibold fs-7" style="line-height: 1.1;">{{ Auth::guard('admin')->user()->name ?? 'System Admin' }}</span>
                         <span class="text-muted fs-8">Administrator</span>
                     </div>
                     <img id="profilePreview" src="{{ Auth::guard('admin')->user()->profile_image ? 
-                        asset('admins/' . Auth::guard('admin')->user()->profile_image) : asset('images/admin-avatar.png') }}"
+                        asset('admins/' . Auth::guard('admin')->user()->profile_image) : asset('images/profile.jpg') }}"
                         alt="User Avatar"
                         class="rounded-circle border"
                         width="32" height="32" style="object-fit: cover;">

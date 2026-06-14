@@ -26,6 +26,7 @@ class LandingPageController extends Controller
         $allTypes = $this->getPropertyTypes();
 
         $properties = Property::with('images')
+            ->whereIn('status', ['available', 'occupied'])
             ->orderBy('created_at', 'desc')
             ->take(10)
             ->get();
@@ -36,7 +37,7 @@ class LandingPageController extends Controller
     public function search(Request $request)
     {
         $allTypes = $this->getPropertyTypes();
-        $query = Property::with('images');
+        $query = Property::with('images')->whereIn('status', ['available', 'occupied']);
 
         if ($request->filled('search')) {
             $query->where(function($q) use ($request) {
@@ -60,7 +61,9 @@ class LandingPageController extends Controller
 
     public function show($id)
     {
-        $property = Property::with('images', 'user')->findOrFail($id);
+        $property = Property::with('images', 'user')
+            ->whereIn('status', ['available', 'occupied'])
+            ->findOrFail($id);
 
         $existingReservation = null;
         if (auth()->check()) {
@@ -75,7 +78,7 @@ class LandingPageController extends Controller
             ->get(['check_in', 'check_out'])
             ->map(function($reservation) {
                 return [
-                    'start' => $reservation->check_in->format('Y-m-m'),
+                    'start' => $reservation->check_in->format('Y-m-d'),
                     'end' => $reservation->check_out->format('Y-m-d')
                 ];
             });

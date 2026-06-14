@@ -88,6 +88,7 @@ Route::prefix('admin')->group(function () {
         Route::get('hosts/{id}', [HostController::class, 'show'])->name('admin.hosts.show');
 
         Route::get('properties', [PropertyController::class, 'index'])->name('admin.properties.index');
+        Route::patch('properties/{id}/toggle-status', [PropertyController::class, 'toggleStatus'])->name('admin.properties.toggleStatus');
 
         Route::get('profile', [ProfileController::class, 'index'])->name('admin.profile.index');
         Route::post('profile/update', [ProfileController::class, 'update'])->name('admin.profile.update');

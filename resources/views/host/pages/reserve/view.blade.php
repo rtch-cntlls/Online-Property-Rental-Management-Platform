@@ -45,18 +45,27 @@
                     </div>
                 </div>
 
-                <div class="row g-2 pt-1">
+                <div class="row g-2 mb-3">
                     <div class="col-6">
-                        <div class="border rounded-2 p-2">
+                        <div class="border rounded-2 p-2 h-100">
                             <span class="text-muted d-block" style="font-size: 0.68rem;">Guest Profile</span>
                             <span class="text-dark fw-semibold" style="font-size: 0.78rem;">{{ $res->user->name ?? 'Not specified' }}</span>
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="border rounded-2 p-2">
+                        <div class="border rounded-2 p-2 h-100">
                             <span class="text-muted d-block" style="font-size: 0.68rem;">Total Payout Earnings</span>
                             <span class="text-dark fw-bold" style="font-size: 0.78rem;">₱{{ number_format($res->total_price, 2) }}</span>
                         </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-uppercase text-muted fw-bold tracking-wider d-block mb-1" style="font-size: 0.65rem; letter-spacing: 0.05em;">Message From Guest</span>
+                    <div class="border rounded-2 p-2 bg-light-subtle">
+                        <p class="text-dark mb-0 lh-sm {{ empty($res->message) ? 'text-muted fst-italic' : '' }}" style="font-size: 0.76rem; white-space: normal; word-break: break-word;">
+                            {{ $res->message ?? 'No note left by the guest.' }}
+                        </p>
                     </div>
                 </div>
 

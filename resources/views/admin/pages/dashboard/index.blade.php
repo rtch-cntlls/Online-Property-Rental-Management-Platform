@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Workspace')
+@section('title', 'Admin Dashboard Workspace')
 
 @section('content')
 <div class="container-fluid px-0">

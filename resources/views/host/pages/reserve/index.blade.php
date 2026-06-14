@@ -2,6 +2,7 @@
 @section('title', 'Reservations')
 
 @section('content')
+@include('components.sweetAlert')
 <div class="container-fluid px-0">
    
     <div class="d-flex justify-content-between align-items-center mb-3">
