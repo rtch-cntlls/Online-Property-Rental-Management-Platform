@@ -114,7 +114,7 @@
                 </a> 
             </div>
         </header>
-
+ 
         <main class="app-content-body">
             @yield('content')
         </main> 
