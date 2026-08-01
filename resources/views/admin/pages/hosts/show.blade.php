@@ -29,7 +29,7 @@
             <div class="card border-light-subtle shadow-sm mb-4" style="border-radius: 8px; background: #ffffff;">
                 <div class="card-body text-center pt-5 px-4">
                     <div class="position-relative d-inline-block mb-3">
-                        <img src="{{ $host->avatar ? asset($host->avatar) : ($host->hostProfile->selfie_with_id ? asset($host->hostProfile->selfie_with_id) : asset('images/default.png')) }}" 
+                        <img src="{{ $host->avatar ? asset($host->avatar) : ($host->hostProfile->selfie_with_id ? asset($host->hostProfile->selfie_with_id) : asset('images/NewLogo.png')) }}" 
                              class="rounded-circle border border-light-subtle p-1 shadow-sm"
                              style="width: 110px; height: 110px; object-fit: cover;">
                         @if(($host->hostProfile->status ?? '') === 'approved')

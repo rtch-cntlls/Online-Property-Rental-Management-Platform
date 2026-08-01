@@ -65,8 +65,8 @@ Route::prefix('host')->middleware(['auth'])->group(function () {
     Route::patch('reservations/{id}/status', [HostReservationController::class, 'updateStatus'])->name('host.reservations.update');
 
     Route::get('billing', [App\Http\Controllers\Host\HostBillingController::class, 'index'])->name('host.billing.index');
-    Route::post('/billing/reservations/{id}/cancel', [HostBillingController::class, 'cancelReservation'])->name('host.billing.cancel');
-    Route::post('/billing/reservations/{id}/complete-cash', [HostBillingController::class, 'completeCashPayment'])->name('host.billing.complete-cash');
+    Route::post('/billing/reservations/{id}/cancel', [App\Http\Controllers\Host\HostBillingController::class, 'cancelReservation'])->name('host.billing.cancel');
+    Route::post('/billing/reservations/{id}/complete-cash', [App\Http\Controllers\Host\HostBillingController::class, 'completeCashPayment'])->name('host.billing.complete-cash');
     
     Route::get('/payout-setup', [App\Http\Controllers\Host\PayoutSetupController::class, 'index'])->name('payout.setup');
     Route::post('/payout-setup', [App\Http\Controllers\Host\PayoutSetupController::class, 'update'])->name('payout.update');
