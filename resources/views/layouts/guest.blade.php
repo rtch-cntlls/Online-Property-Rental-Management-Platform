@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="{{ asset('css/guest/layout.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/guest/landing.css')}}">
     <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body class="bg-white text-dark" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
