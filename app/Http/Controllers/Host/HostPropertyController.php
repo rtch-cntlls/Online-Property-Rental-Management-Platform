@@ -7,17 +7,31 @@ use Illuminate\Http\Request;
 use App\Models\Property;
 use App\Models\PropertyImage;
 use Illuminate\Support\Facades\DB;
+use App\Models\Reservation;
+use Carbon\Carbon;
 
 class HostPropertyController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $host = auth()->user();
+        $hostId = auth()->id();
+        
+        $expiredReservations = Reservation::where('status', 'confirmed')
+            ->whereDate('check_out', '<', Carbon::today())
+            ->whereHas('property', function($q) use ($hostId) {
+                $q->where('user_id', $hostId);
+            })->get();
 
-        $properties = Property::where('user_id', $host->id)
-                              ->orderBy('created_at', 'desc')
-                              ->paginate(6); 
-                              
+        foreach ($expiredReservations as $reservation) {
+            $reservation->update(['status' => 'completed']);
+
+            if ($reservation->property && $reservation->property->status === 'occupied') {
+                $reservation->property->update(['status' => 'available']);
+            }
+        }
+
+        $properties = Property::where('user_id', $hostId)->paginate(9);
+
         return view('host.pages.properties.index', compact('properties'));
     }
 

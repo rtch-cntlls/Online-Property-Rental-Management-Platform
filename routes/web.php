@@ -70,6 +70,9 @@ Route::prefix('host')->middleware(['auth'])->group(function () {
     
     Route::get('/payout-setup', [App\Http\Controllers\Host\PayoutSetupController::class, 'index'])->name('payout.setup');
     Route::post('/payout-setup', [App\Http\Controllers\Host\PayoutSetupController::class, 'update'])->name('payout.update');
+
+
+    Route::get('/calendar', [App\Http\Controllers\Host\HostCalendarController::class, 'index'])->name('host.calendar');
 });
 
 

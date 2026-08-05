@@ -4,7 +4,7 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div class="">
+<div class="container">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <nav aria-label="breadcrumb" style="font-size: 0.8rem;">

@@ -1,4 +1,4 @@
-<div class="card border-0 rounded-0 bg-white mb-2">
+<div class="card border-0 rounded-4 shadow-sm bg-white mb-2 p-3">
     <div class="card-header bg-transparent border-0 pt-3 px-3 pb-1 d-flex align-items-center justify-content-between">
         <div>
             <span class="text-uppercase tracking-wider d-block mb-0" style="font-size: 12px; font-weight: 600; color: #64748b; letter-spacing: 0.05em;">Reservation Logs</span>

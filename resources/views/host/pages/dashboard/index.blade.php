@@ -4,10 +4,9 @@
 
 @section('content')
 <div class="">
-    
     <div class="row g-4">
         <div class="col-8">
-            <div class="bg-white mb-4 border-0 rounded-0 shadow-xs p-2">
+            <div class="bg-light mb-4 border-0 rounded-0 shadow-xs p-2">
                 <h5 class="fw-bold text-dark tracking-tight mb-1">
                     @php
                         $hour = date('H');
@@ -35,10 +34,10 @@
     <div class="row g-4">
         <div class="col-12">
             @include('host.pages.dashboard.includes.recent')
-        </div>
+        </div><hr>
         <div class="col-12">
             @include('host.pages.dashboard.analytics.revenue')
-        </div>
+        </div><hr>
         <div class="col-6">
             @include('host.pages.dashboard.analytics.status')
         </div>

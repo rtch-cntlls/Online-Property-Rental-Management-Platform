@@ -34,7 +34,7 @@
         <div class="row g-3">
             @foreach($properties as $property)
                 <div class="col-xl-4 col-md-6">
-                    <div class="card h-100 border bg-white rounded-0 overflow-hidden shadow-sm transition-all hover-lift" style="border-color: #e2e8f0 !important;">
+                    <div class="card h-100 border rounded-3 bg-white overflow-hidden shadow-sm transition-all hover-lift" style="border-color: #e2e8f0 !important;">
                         
                         <div class="position-relative overflow-hidden ratio ratio-16x9 bg-light">
                             <a href="{{ route('host.properties.show', $property->id) }}">
@@ -68,34 +68,6 @@
                                         {{ $property->title }}
                                     </a>
                                 </h6>
-                                
-                                <div class="dropdown">
-                                    <button class="btn btn-link text-muted p-0 border-0 lh-1" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="bi bi-three-dots fs-6"></i>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3 py-1" style="min-width: 140px; border: 1px solid #e2e8f0 !important;">
-                                        <li>
-                                            <a class="dropdown-item py-1" href="{{ route('host.properties.show', $property->id) }}" style="font-size: 0.8rem;">
-                                                <i class="bi bi-eye text-muted me-2"></i>View details
-                                            </a>
-                                        </li>
-                                        <li><hr class="dropdown-divider my-1" style="border-color: #f1f5f9;"></li>
-                                        <li>
-                                            <a class="dropdown-item py-1 text-danger delete-property-btn" 
-                                               href="#" 
-                                               style="font-size: 0.8rem;" 
-                                               data-id="{{ $property->id }}"
-                                               data-title="{{ $property->title }}">
-                                                <i class="bi bi-trash me-2"></i>Delete listing
-                                            </a>
-                                            
-                                            <form id="delete-form-{{ $property->id }}" action="{{ route('host.properties.destroy', $property->id) }}" method="POST" class="d-none">
-                                                @csrf
-                                                @method('DELETE')
-                                            </form>
-                                        </li>
-                                    </ul>
-                                </div>
                             </div>
 
                             <div class="d-flex align-items-center text-muted mb-3" style="font-size: 0.775rem;">
@@ -128,6 +100,18 @@
                                     <a href="{{ route('host.properties.show', $property->id) }}" class="btn btn-dark btn-sm px-2" style="font-size: 12px;">
                                         Manage
                                     </a>
+                                    <a class="btn btn-danger btn-sm px-2 m-0 delete-property-btn" 
+                                        href="#" 
+                                        style="font-size: 0.8rem;" 
+                                        data-id="{{ $property->id }}"
+                                        data-title="{{ $property->title }}">
+                                        Delete
+                                    </a>
+                                 
+                                 <form id="delete-form-{{ $property->id }}" action="{{ route('host.properties.destroy', $property->id) }}" method="POST" class="d-none">
+                                     @csrf
+                                     @method('DELETE')
+                                 </form>
                                 </div>
                             </div>
                         </div>
