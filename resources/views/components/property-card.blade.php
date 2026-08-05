@@ -1,4 +1,4 @@
-<a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none group">
+{{-- <a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none group">
     <div class="card h-100 border-0 bg-transparent">
         <div class="position-relative overflow-hidden rounded-4 mb-2 shadow-sm" style="aspect-ratio: 1/1;">
             @if($property->images && $property->images->isNotEmpty())
@@ -43,4 +43,4 @@
             @endif
         </div>
     </div>
-</a>
+</a> --}}

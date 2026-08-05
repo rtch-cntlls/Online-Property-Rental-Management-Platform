@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Reservation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str; // <-- Added missing Str import
 use Carbon\Carbon;
 
 class HostBillingController extends Controller
@@ -25,7 +26,7 @@ class HostBillingController extends Controller
             $query->where(function($q) use ($keyword) {
                 $q->whereHas('user', function($userQuery) use ($keyword) {
                     $userQuery->where('name', 'like', "%{$keyword}%")
-                              ->orWhere('email', 'like', "%{$keyword}%");
+                            ->orWhere('email', 'like', "%{$keyword}%");
                 })->orWhereHas('property', function($propQuery) use ($keyword) {
                     $propQuery->where('title', 'like', "%{$keyword}%");
                 });
@@ -136,7 +137,7 @@ class HostBillingController extends Controller
             })->firstOrFail();
 
         $reservation->update([
-            'status' => 'confirmed',
+            'status' => 'approved',
             'payment_method' => 'Cash',
             'transaction_reference' => 'CASH-' . strtoupper(Str::random(10)),
             'paid_at' => now()

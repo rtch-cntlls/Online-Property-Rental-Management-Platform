@@ -33,7 +33,7 @@ class HostCalendarController extends Controller
         }
 
         $reservationsQuery = Reservation::with(['property', 'user'])
-            ->where('status', 'confirmed')
+            ->where('status', 'approved')
             ->whereHas('property', function ($q) use ($host) {
                 $q->where('user_id', $host->id);
             });

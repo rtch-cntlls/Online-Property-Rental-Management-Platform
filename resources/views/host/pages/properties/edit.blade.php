@@ -168,18 +168,3 @@
         </div>
     </div>
 </div>
-
-<style>
-    .object-fit-cover { object-fit: cover; }
-    .upload-zone { border: 1px dashed #cbd5e1 !important; transition: all 0.2s ease-in-out; }
-    .upload-zone:hover { border-color: #64748b !important; background-color: #f8fafc !important; }
-
-    .form-control:focus, .form-select:focus {
-        border-color: #94a3b8 !important;
-        box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.15) !important;
-    }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-        opacity: 0.5;
-    }
-</style>
