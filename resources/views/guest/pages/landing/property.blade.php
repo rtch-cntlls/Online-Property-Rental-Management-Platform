@@ -19,7 +19,7 @@
         @else
         <div class="row g-4">
             @foreach($properties->take(8) as $property)
-                <div class="col-6 col-md-3"> <!-- Added col-6 for smaller screens -->
+                <div class="col-6 col-md-3">
                     <a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none property-card-wrapper d-block h-100">
                         <div class="card h-100 border-0 bg-transparent">
                             

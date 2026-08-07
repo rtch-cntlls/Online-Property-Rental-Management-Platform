@@ -42,4 +42,9 @@ class User extends Authenticatable
     }
 
     protected $with = ['hostProfile'];
+
+    public function reviews() 
+    {
+        return $this->hasMany(Review::class);
+    }
 }

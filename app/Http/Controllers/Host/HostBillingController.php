@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Reservation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str; // <-- Added missing Str import
+use Illuminate\Support\Str;
 use Carbon\Carbon;
 
 class HostBillingController extends Controller
@@ -59,7 +59,7 @@ class HostBillingController extends Controller
         $earningsQuery = Reservation::whereHas('property', function ($q) use ($userId) {
                 $q->where('user_id', $userId);
             })
-            ->where('status', 'confirmed');
+            ->where('status', 'approved');
 
         $currentMonthReceivables = (clone $earningsQuery)
             ->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
@@ -131,7 +131,7 @@ class HostBillingController extends Controller
 
     public function completeCashPayment($id)
     {
-        $reservation = Reservation::where('id', $id)
+        $reservation = Reservation::with('property')->where('id', $id)
             ->whereHas('property', function ($q) {
                 $q->where('user_id', auth()->id());
             })->firstOrFail();
@@ -142,6 +142,18 @@ class HostBillingController extends Controller
             'transaction_reference' => 'CASH-' . strtoupper(Str::random(10)),
             'paid_at' => now()
         ]);
+
+        if ($reservation->property) {
+            $today = Carbon::today();
+            $checkIn = Carbon::parse($reservation->check_in)->startOfDay();
+            $checkOut = Carbon::parse($reservation->check_out)->endOfDay();
+
+            if ($today->betweenIncluded($checkIn, $checkOut)) {
+                $reservation->property->update([
+                    'status' => 'occupied'
+                ]);
+            }
+        }
 
         return back()->with('success', 'Cash transaction settled and reservation confirmed!');
     }

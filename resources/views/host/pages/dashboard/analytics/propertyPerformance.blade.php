@@ -16,7 +16,7 @@
 
     <div class="card-body px-2 pb-2 pt-3">
         <div class="d-flex align-items-center justify-content-center">
-            <div class="position-relative" style="height: 180px; width: 180px; flex-shrink: 0;">
+            <div class="position-relative" style="height: 182px; width: 180px; flex-shrink: 0;">
                 <canvas id="propertyPerformanceDoughnutChart"></canvas>
             </div>
         </div>

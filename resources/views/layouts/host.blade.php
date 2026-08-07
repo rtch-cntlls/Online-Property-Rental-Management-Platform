@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{{ asset('css/host/index.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/calendar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/properties.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/host/reservation.css') }}">
 </head>
 <body>
     <div class="offcanvas-backdrop fade d-lg-none" id="sidebarBackdrop" style="display:none; z-index: 1055;"></div>
@@ -76,7 +77,7 @@
                     <i class="bi bi-chat-dots"></i> <span>Guest Inbox</span>
                     <span class="badge bg-danger ms-auto rounded-pill" style="font-size: 9px;">3</span>
                 </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('host.reviews*') ? 'active' : '' }}" href="#">
+                <a class="sidebar-nav-link {{ request()->routeIs('host.reviews*') ? 'active' : '' }}" href="{{ route('host.reviews') }}">
                     <i class="bi bi-star"></i> <span>Reviews & Ratings</span>
                 </a>
             </div>

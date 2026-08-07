@@ -56,8 +56,8 @@ class HostDashboardController extends Controller
         $lastPendingCount = (clone $lastMonthRes)->where('status', 'pending')->count();
         $pendingGrowth = $calculateGrowth($currentPendingCount, $lastPendingCount);
 
-        $currentRevenue = (clone $currentMonthRes)->whereIn('status', ['approved', 'confirmed'])->sum('total_price');
-        $lastRevenue = (clone $lastMonthRes)->whereIn('status', ['approved', 'confirmed'])->sum('total_price');
+        $currentRevenue = (clone $currentMonthRes)->where('status', 'approved')->sum('total_price');
+        $lastRevenue = (clone $lastMonthRes)->where('status', 'approved')->sum('total_price');
         $revenueGrowth = $calculateGrowth($currentRevenue, $lastRevenue);
 
         $cards = [
@@ -114,7 +114,7 @@ class HostDashboardController extends Controller
 
     private function compilePreloadedChartMetrics($baseResQuery)
     {
-        $revenueQuery = (clone $baseResQuery)->whereIn('status', ['approved', 'confirmed']);
+        $revenueQuery = (clone $baseResQuery)->where('status', 'approved');
         
         $currentYear = Carbon::now()->year;
         $lastYear = Carbon::now()->subYear()->year;
@@ -154,12 +154,12 @@ class HostDashboardController extends Controller
             $monthLabel = Carbon::create()->month($m)->format('M');
             $pack['this_year']['labels'][] = $monthLabel;
             $pack['this_year']['earnings'][] = $thisYearData[$m] ?? 0;
-            $pack['this_year']['confirmed'][] = $thisYearCounts->where('month', $m)->whereIn('status', ['confirmed', 'approved'])->sum('count');
+            $pack['this_year']['confirmed'][] = $thisYearCounts->where('month', $m)->where('status', 'approved')->sum('count');
             $pack['this_year']['pending'][] = $thisYearCounts->where('month', $m)->where('status', 'pending')->sum('count');
 
             $pack['last_year']['labels'][] = $monthLabel;
             $pack['last_year']['earnings'][] = $lastYearData[$m] ?? 0;
-            $pack['last_year']['confirmed'][] = $lastYearCounts->where('month', $m)->whereIn('status', ['confirmed', 'approved'])->sum('count');
+            $pack['last_year']['confirmed'][] = $lastYearCounts->where('month', $m)->where('status', 'approved')->sum('count');
             $pack['last_year']['pending'][] = $lastYearCounts->where('month', $m)->where('status', 'pending')->sum('count');
         }
 
@@ -168,7 +168,7 @@ class HostDashboardController extends Controller
             $dateStr = $dayObject->format('Y-m-d');
             $pack['thirty_days']['labels'][] = $dayObject->format('M d');
             $pack['thirty_days']['earnings'][] = $thirtyDaysData[$dateStr] ?? 0;
-            $pack['thirty_days']['confirmed'][] = $thirtyDaysCounts->where('date', $dateStr)->whereIn('status', ['confirmed', 'approved'])->sum('count');
+            $pack['thirty_days']['confirmed'][] = $thirtyDaysCounts->where('date', $dateStr)->where('status', 'approved')->sum('count');
             $pack['thirty_days']['pending'][] = $thirtyDaysCounts->where('date', $dateStr)->where('status', 'pending')->sum('count');
         }
 
@@ -198,7 +198,7 @@ class HostDashboardController extends Controller
                 ->pluck('aggregate', 'status')
                 ->toArray();
 
-            $confirmedCount = ($monthlyCounts['confirmed'] ?? 0) + ($monthlyCounts['approved'] ?? 0);
+            $confirmedCount = $monthlyCounts['approved'] ?? 0;
             $pendingCount   = $monthlyCounts['pending'] ?? 0;
             $cancelledCount = ($monthlyCounts['cancelled'] ?? 0) + ($monthlyCounts['declined'] ?? 0) + ($monthlyCounts['rejected'] ?? 0);
 
@@ -214,7 +214,7 @@ class HostDashboardController extends Controller
     {
         $performanceData = Property::where('user_id', $host->id)
             ->withSum(['reservations as revenue' => function ($query) {
-                $query->whereIn('status', ['approved', 'confirmed']);
+                $query->where('status', 'approved');
             }], 'total_price')
             ->orderByDesc('revenue')
             ->get();
@@ -248,7 +248,7 @@ class HostDashboardController extends Controller
 
         $properties = Property::where('user_id', $host->id)
             ->with(['reservations' => function ($query) use ($startOf30DaysAgo, $endOfToday) {
-                $query->whereIn('status', ['approved', 'confirmed'])
+                $query->where('status', 'approved')
                       ->where(function ($q) use ($startOf30DaysAgo, $endOfToday) {
                           $q->whereBetween('check_in', [$startOf30DaysAgo, $endOfToday])
                             ->orWhereBetween('check_out', [$startOf30DaysAgo, $endOfToday])

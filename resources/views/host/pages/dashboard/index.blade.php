@@ -5,7 +5,7 @@
 @section('content')
 <div class="">
     <div class="row g-4">
-        <div class="col-8">
+        <div class="col-12 col-lg-8">
             <div class="bg-light mb-4 border-0 rounded-0 shadow-xs p-2">
                 <h5 class="fw-bold text-dark tracking-tight mb-1">
                     @php
@@ -26,26 +26,34 @@
             </div>
             @include('host.pages.dashboard.includes.cards')
         </div>
-        <div class="col-4">
+        
+        <div class="col-12 col-lg-4">
             @include('host.pages.dashboard.analytics.propertyPerformance')
         </div>
     </div>
-    <hr>
+    
+    <hr class="my-4">
+    
     <div class="row g-4">
         <div class="col-12">
             @include('host.pages.dashboard.includes.recent')
-        </div><hr>
+        </div>
+        
+        <hr class="my-4">
+        
         <div class="col-12">
             @include('host.pages.dashboard.analytics.revenue')
-        </div><hr>
-        <div class="col-6">
+        </div>
+        
+        <hr class="my-4">
+        
+        <div class="col-12 col-lg-6">
             @include('host.pages.dashboard.analytics.status')
         </div>
-        <div class="col-6">
+        <div class="col-12 col-lg-6">
             @include('host.pages.dashboard.analytics.propertyOccupancy')
         </div>
     </div>
     
 </div>
 @endsection
-

@@ -21,11 +21,9 @@
     @include('host.pages.billing.card')
 
     @include('host.pages.billing.filter')
-
-    <!-- Added overflow: visible to card wrapper to prevent dropdown clipping -->
-    <div class="card border border-light-subtle rounded-3 bg-white shadow-sm mb-4" style="overflow: visible !important;">
-        <div class="card-body p-0" style="overflow: visible !important;">
-            <div class="table-responsive" style="overflow: visible !important;">
+    <div class="card border border-light-subtle rounded-3 overflow-hidden bg-white shadow-sm mb-4" style="overflow: visible !important;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0" style="white-space: nowrap; font-size: 0.84rem;">
                     <thead class="bg-light text-uppercase text-secondary fw-bold border-bottom border-light-subtle" style="font-size: 0.7rem; letter-spacing: 0.06em;">
                         <tr>

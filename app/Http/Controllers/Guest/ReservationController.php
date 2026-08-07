@@ -90,7 +90,7 @@ class ReservationController extends Controller
 
     public function processPayment(Request $request, $id)
     {
-        $reservation = Reservation::where('id', $id)
+        $reservation = Reservation::with('property')->where('id', $id)
             ->where('user_id', auth()->id())
             ->where('status', 'confirmed')
             ->firstOrFail();
@@ -101,12 +101,56 @@ class ReservationController extends Controller
         ]);
     
         $reservation->update([
+            'status' => 'approved',
             'payment_method' => $request->payment_method,
             'transaction_reference' => $request->transaction_reference, 
             'paid_at' => now(),
         ]);
+
+        if ($reservation->property) {
+            $today = Carbon::today();
+            $checkIn = Carbon::parse($reservation->check_in)->startOfDay();
+            $checkOut = Carbon::parse($reservation->check_out)->endOfDay();
+
+            if ($today->betweenIncluded($checkIn, $checkOut)) {
+                $reservation->property->update([
+                    'status' => 'occupied'
+                ]);
+            }
+        }
     
         return redirect()->route('guest.reservations')
             ->with('success', 'Payment successful! Your stay is now officially secured.');
+    }
+
+    public function storeReview(Request $request, $id)
+    {
+        $reservation = Reservation::where('id', $id)
+            ->where('user_id', auth()->id())
+            ->whereNotNull('paid_at')
+            ->firstOrFail();
+
+        if (now()->lt(Carbon::parse($reservation->check_out))) {
+            return back()->with('error', 'You can only leave a review after your stay has been completed.');
+        }
+
+        $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'required|string|max:500',
+        ]);
+
+        \App\Models\Review::updateOrCreate(
+            [
+                'reservation_id' => $reservation->id,
+                'user_id' => auth()->id(),
+            ],
+            [
+                'property_id' => $reservation->property_id,
+                'rating' => $request->rating,
+                'comment' => $request->comment,
+            ]
+        );
+
+        return back()->with('success', 'Thank you! Your review has been submitted successfully.');
     }
 }

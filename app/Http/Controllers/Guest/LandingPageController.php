@@ -61,10 +61,10 @@ class LandingPageController extends Controller
 
     public function show($id)
     {
-        $property = Property::with('images', 'user')
+        $property = Property::with(['images', 'user', 'reviews.user'])
             ->whereIn('status', ['available', 'occupied'])
             ->findOrFail($id);
-
+    
         $existingReservation = null;
         if (auth()->check()) {
             $existingReservation = Reservation::where('property_id', $id)
@@ -72,7 +72,7 @@ class LandingPageController extends Controller
                 ->where('status', 'pending')
                 ->first();
         }
-
+    
         $bookedDates = Reservation::where('property_id', $id)
             ->where('status', 'confirmed')
             ->get(['check_in', 'check_out'])
@@ -82,7 +82,7 @@ class LandingPageController extends Controller
                     'end' => $reservation->check_out->format('Y-m-d')
                 ];
             });
-
+    
         return view('guest.pages.landing.show', compact('property', 'existingReservation', 'bookedDates'));
     }
 }

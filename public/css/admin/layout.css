@@ -205,6 +205,12 @@ body {
     flex-grow: 1;
 }
 
+@media (max-width: 767.98px) {
+    .app-content-body{
+        padding: 1.0rem;
+    }
+}
+
 .utility-icon-btn {
     background: none;
     border: none;

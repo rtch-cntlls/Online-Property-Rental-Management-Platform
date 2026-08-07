@@ -2,7 +2,7 @@
 @section('title', 'My Reservations')
 
 @section('content')
-<div class="container py-3" style="max-width: 1100px;">
+<div class="container py-3 min-vh-100">
     @if(session('success'))
         <div class="alert alert-success border-0 shadow-sm rounded-2 py-2 px-3 mb-3 fs-8 text-success bg-success-subtle d-flex align-items-center" role="alert">
             <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
@@ -39,7 +39,6 @@
                         
                         <div class="position-absolute top-0 end-0 m-2">
                             @php
-                                // Dynamic badge computation driven by payment status
                                 if (!empty($res->paid_at)) {
                                     $currentStyle = 'bg-success text-white';
                                     $currentText = 'Confirmed Stay';
@@ -114,10 +113,18 @@
 
                         <div>
                             @if(!empty($res->paid_at))
-                                <button class="btn btn-white text-success w-100 rounded-2 py-1 border d-flex align-items-center justify-content-center gap-1 bg-light fs-8" disabled style="border-color: #bbf7d0 !important;">
-                                    <i class="bi bi-patch-check-fill"></i>
-                                    <span class="fw-semibold">Booking Fully Secured</span>
-                                </button>
+                                @if(now()->gt(\Carbon\Carbon::parse($res->check_out)))
+                                    <button type="button" class="btn btn-outline-dark w-100 rounded-2 fw-semibold py-1 fs-8 shadow-sm d-flex align-items-center justify-content-center gap-1"
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#reviewModal{{ $res->id }}">
+                                        <i class="bi bi-star-fill text-warning"></i> Leave a Review
+                                    </button>
+                                @else
+                                    <button class="btn btn-white text-success w-100 rounded-2 py-1 border d-flex align-items-center justify-content-center gap-1 bg-light fs-8" disabled style="border-color: #bbf7d0 !important;">
+                                        <i class="bi bi-patch-check-fill"></i>
+                                        <span class="fw-semibold">Booking Fully Secured</span>
+                                    </button>
+                                @endif
                             @elseif($res->status === 'rejected' || $res->status === 'cancelled')
                                 <button class="btn btn-white text-danger w-100 rounded-2 py-1 border d-flex align-items-center justify-content-center gap-1 bg-light fs-8" disabled style="border-color: #fecaca !important;">
                                     <i class="bi bi-x-circle"></i>
@@ -143,6 +150,45 @@
 
             @if(empty($res->paid_at) && $res->status === 'confirmed')
                 @include('guest.pages.reservations.payment')
+            @endif
+
+            @if(!empty($res->paid_at) && now()->gt(\Carbon\Carbon::parse($res->check_out)))
+                <div class="modal fade" id="reviewModal{{ $res->id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow-lg rounded-3">
+                            <form action="{{ route('guest.reservations.review', $res->id) }}" method="POST">
+                                @csrf
+                                <div class="modal-header border-bottom py-3">
+                                    <h6 class="modal-title fw-bold text-dark">Rate Your Stay</h6>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body p-4">
+                                    <p class="text-muted small mb-3">How was your experience at <strong>{{ $res->property->title }}</strong>?</p>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold small text-dark">Rating (1 to 5 Stars)</label>
+                                        <select name="rating" class="form-select form-select-sm shadow-none" required>
+                                            <option value="5">⭐⭐⭐⭐⭐ (5 - Exceptional)</option>
+                                            <option value="4">⭐⭐⭐⭐ (4 - Great)</option>
+                                            <option value="3">⭐⭐⭐ (3 - Average)</option>
+                                            <option value="2">⭐⭐ (2 - Below Expectations)</option>
+                                            <option value="1">⭐ (1 - Poor)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="form-label fw-semibold small text-dark">Your Review Comments</label>
+                                        <textarea name="comment" rows="4" class="form-control form-control-sm shadow-none" placeholder="Share details of your stay..." required maxlength="500"></textarea>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-top py-2 bg-light">
+                                    <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-sm btn-dark px-3 fw-semibold">Submit Review</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             @endif
 
         @empty

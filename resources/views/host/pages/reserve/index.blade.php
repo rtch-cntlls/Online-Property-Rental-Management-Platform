@@ -10,11 +10,6 @@
             <h4 class="fw-bold mb-1" style="font-size: 1.25rem; color: #0f172a; letter-spacing: -0.02em;">Reservations Directory</h4>
             <p class="text-muted mb-0" style="font-size: 0.85rem;">Monitor guest arrivals, review pending stay requests, and oversee financial payouts.</p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-white border border-light-subtle shadow-sm px-3 py-2 d-flex align-items-center gap-2 text-dark fw-semibold rounded-2" style="font-size: 0.78rem;">
-                <i class="bi bi-download text-secondary"></i> Export Report
-            </button>
-        </div>
     </div>
     @include('host.pages.reserve.card')
     @include('host.pages.reserve.filter')

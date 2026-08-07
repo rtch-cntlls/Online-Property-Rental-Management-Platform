@@ -38,14 +38,14 @@
                 <option value="last_30_days" {{ request('date_range') == 'last_30_days' ? 'selected' : '' }}>Past 30 days</option>
             </select>
         </div>
-
-        <button type="submit" class="btn btn-sm btn-dark d-md-none px-3 font-medium shadow-none" style="font-size: 0.8rem; height: 36px; border-radius: 6px; font-weight: 600;">
-            Apply
+        
+        <button type="submit" class="btn btn-sm btn-dark d-md-none px-3 shadow-none" style="font-size: 0.8rem; height: 36px; border-radius: 6px; font-weight: 600;">
+            Apply Filters
         </button>
 
         @if(request()->hasAny(['keyword', 'status', 'date_range']) && (request('keyword') != '' || (request('status') != '' && request('status') != 'all') || request('date_range') != ''))
             <a href="{{ url()->current() }}" 
-               class="btn btn-sm btn-link text-decoration-none text-muted fw-medium d-inline-flex align-items-center gap-1 px-2" 
+               class="btn btn-sm btn-link text-decoration-none text-muted fw-medium d-inline-flex align-items-center justify-content-center gap-1 px-2" 
                style="font-size: 0.78rem; height: 36px;">
                 <i class="bi bi-x-circle" style="font-size: 0.85rem;"></i> Clear filters
             </a>

@@ -33,8 +33,12 @@
                 <span class="fw-extrabold text-dark">{{ $normalPart }}<span>{{ $redPart }}</span></span>
             </a>
 
-            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                <ul class="navbar-nav gap-4 align-items-center">
+            <button class="navbar-toggler border-0 shadow-none px-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="width: 24px; height: 24px;"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+                <ul class="navbar-nav gap-2 gap-lg-4 align-items-lg-center mx-auto my-3 my-lg-0">
                     <li class="nav-item">
                         <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ url('/') }}">
                             <img src="{{ asset('images/home.png') }}" alt="Home" width="22" height="22">
@@ -48,76 +52,118 @@
                         </a>
                     </li>
                 </ul>
-            </div>
 
-            <div class="d-none d-lg-flex align-items-center gap-3">
-                @auth
-                    <div class="dropdown bg-light pe-2 rounded-pill">
-                        <div class="d-flex align-items-center gap-2 cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
-                            <div class="position-relative">
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 pt-3 pt-lg-0 border-top border-light-subtle border-top-lg-0">
+                    @auth
+                        <div class="d-lg-none p-3 mb-2 rounded-3 bg-light">
+                            <div class="d-flex align-items-center gap-3">
                                 <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
-                                     alt="Profile" width="34" height="34" class="rounded-circle border border-dark">
-                            </div>
-                            <i class="bi bi-chevron-down text-muted small" style="font-size: 0.75rem;"></i>
-                        </div>
-                        <ul class="dropdown-menu dropdown-menu-end p-3 mt-3 shadow-lg border border-light-subtle" aria-labelledby="userDropdown" style="min-width: 290px; border-radius: 12px;">
-                            <li class="p-2 mb-2 rounded-3 bg-light">
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
-                                         alt="Profile Picture" width="48" height="48" class="rounded-circle border border-white shadow-sm">
-                                    <div class="overflow-hidden">
-                                        <p class="m-0 fw-bold text-dark text-truncate small">{{ auth()->user()->name }}</p>
-                                        <p class="m-0 text-orange fw-medium" style="font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase;">
-                                            {{ auth()->user()->role === 'host' ? 'Host Portfolio' : 'Personal Account' }}
-                                        </p>
-                                        <p class="m-0 text-muted text-truncate" style="font-size: 11px;">{{ auth()->user()->email }}</p>
-                                    </div>
+                                     alt="Profile Picture" width="44" height="44" class="rounded-circle border border-white shadow-sm">
+                                <div class="overflow-hidden">
+                                    <p class="m-0 fw-bold text-dark text-truncate small">{{ auth()->user()->name }}</p>
+                                    <p class="m-0 text-orange fw-medium" style="font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase;">
+                                        {{ auth()->user()->role === 'host' ? 'Host Portfolio' : 'Personal Account' }}
+                                    </p>
+                                    <p class="m-0 text-muted text-truncate" style="font-size: 11px;">{{ auth()->user()->email }}</p>
                                 </div>
-                            </li> 
-                            @if(auth()->user()->role !== 'host')
+                            </div>
+                        </div>
+
+                        <div class="dropdown bg-light pe-2 rounded-pill d-none d-lg-block">
+                            <div class="d-flex align-items-center gap-2 cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                                <div class="position-relative">
+                                    <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
+                                         alt="Profile" width="34" height="34" class="rounded-circle border border-dark">
+                                </div>
+                                <i class="bi bi-chevron-down text-muted small" style="font-size: 0.75rem;"></i>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end p-3 mt-3 shadow-lg border border-light-subtle" aria-labelledby="userDropdown" style="min-width: 290px; border-radius: 12px;">
+                                <li class="p-2 mb-2 rounded-3 bg-light">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
+                                             alt="Profile Picture" width="48" height="48" class="rounded-circle border border-white shadow-sm">
+                                        <div class="overflow-hidden">
+                                            <p class="m-0 fw-bold text-dark text-truncate small">{{ auth()->user()->name }}</p>
+                                            <p class="m-0 text-orange fw-medium" style="font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase;">
+                                                {{ auth()->user()->role === 'host' ? 'Host Portfolio' : 'Personal Account' }}
+                                            </p>
+                                            <p class="m-0 text-muted text-truncate" style="font-size: 11px;">{{ auth()->user()->email }}</p>
+                                        </div>
+                                    </div>
+                                </li> 
+                                @if(auth()->user()->role !== 'host')
+                                    <li>
+                                        <a class="dropdown-item fw-medium rounded py-2 small d-flex align-items-center text-orange" href="{{ route('guest.upgrade.form') }}">
+                                            <i class="bi bi-arrow-up-circle me-2"></i> Convert to host account
+                                        </a>
+                                    </li>
+                                    <hr class="my-2 opacity-50">
+                                @endif
+                                @if(auth()->user()->role === 'host')
+                                    <li>
+                                        <a class="dropdown-item fw-medium rounded py-2 small" href="{{ route('host.dashboard') }}">
+                                            <i class="bi bi-speedometer2 me-2 text-muted"></i> Host Dashboard
+                                        </a>
+                                    </li>
+                                @endif
                                 <li>
-                                    <a class="dropdown-item fw-medium rounded py-2 small d-flex align-items-center text-orange" href="{{ route('guest.upgrade.form') }}">
-                                        <i class="bi bi-arrow-up-circle me-2"></i> Convert to host account
+                                    <a class="dropdown-item fw-medium rounded py-2 small" href="{{ route('guest.reservations') }}">
+                                        <i class="bi bi-calendar-check me-2 text-muted"></i> My Reservations
                                     </a>
                                 </li>
-                                <hr class="my-2 opacity-50">
+                                <li>
+                                    <a class="dropdown-item fw-medium rounded py-2 small" href="{{ route('guest.settings') }}">
+                                        <i class="bi bi-gear me-2 text-muted"></i> Account Settings
+                                    </a>
+                                </li>                
+                                <li><hr class="dropdown-divider opacity-50"></li>
+                                <li>
+                                    <form action="{{ route('guest.logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item fw-semibold text-danger py-2 rounded small d-flex align-items-center">
+                                            <i class="bi bi-box-arrow-right me-2"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>                
+                            </ul>
+                        </div>
+
+                        <div class="d-lg-none d-flex flex-column gap-1 w-150">
+                            @if(auth()->user()->role !== 'host')
+                                <a class="btn btn-light text-start fw-medium rounded py-2 small d-flex align-items-center text-orange" href="{{ route('guest.upgrade.form') }}">
+                                    <i class="bi bi-arrow-up-circle me-2"></i> Convert to host account
+                                </a>
                             @endif
                             @if(auth()->user()->role === 'host')
-                                <li>
-                                    <a class="dropdown-item fw-medium rounded py-2 small" href="{{ route('host.dashboard') }}">
-                                        <i class="bi bi-speedometer2 me-2 text-muted"></i> Host Dashboard
-                                    </a>
-                                </li>
+                                <a class="btn btn-light text-start fw-medium rounded py-2 small" href="{{ route('host.dashboard') }}">
+                                    <i class="bi bi-speedometer2 me-2 text-muted"></i> Host Dashboard
+                                </a>
                             @endif
-                            <li>
-                                <a class="dropdown-item fw-medium rounded py-2 small" href="{{ route('guest.reservations') }}">
-                                    <i class="bi bi-calendar-check me-2 text-muted"></i> My Reservations
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item fw-medium rounded py-2 small" href="{{ route('guest.settings') }}">
-                                    <i class="bi bi-gear me-2 text-muted"></i> Account Settings
-                                </a>
-                            </li>                
-                            <li><hr class="dropdown-divider opacity-50"></li>
-                            <li>
-                                <form action="{{ route('guest.logout') }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item fw-semibold text-danger py-2 rounded small d-flex align-items-center">
-                                        <i class="bi bi-box-arrow-right me-2"></i> Logout
-                                    </button>
-                                </form>
-                            </li>                            
-                        </ul>
-                    </div>
-                @endauth
-                @guest
-                    <a href="{{ route('guest.login') }}" class="btn btn-link text-decoration-none text-secondary btn-sm px-3">Login</a>
-                    <a href="{{ route('guest.register') }}" class="btn btn-orange btn-sm rounded-0">
-                        Sign Up
-                    </a>
-                @endguest
-            </div>            
+                            <a class="btn btn-light text-start fw-medium rounded py-2 small" href="{{ route('guest.reservations') }}">
+                                <i class="bi bi-calendar-check me-2 text-muted"></i> My Reservations
+                            </a>
+                            <a class="btn btn-light text-start fw-medium rounded py-2 small" href="{{ route('guest.settings') }}">
+                                <i class="bi bi-gear me-2 text-muted"></i> Account Settings
+                            </a>
+                            <form action="{{ route('guest.logout') }}" method="POST" class="mt-1">
+                                @csrf
+                                <button type="submit" class="btn btn-danger text-start fw-semibold py-2 rounded small d-flex align-items-center w-100">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Logout
+                                </button>
+                            </form>
+                        </div>
+                    @endauth
+
+                    @guest
+                        <div class="d-flex flex-column flex-lg-row gap-2 w-100">
+                            <a href="{{ route('guest.login') }}" class="btn btn-link text-decoration-none text-secondary btn-sm px-3 text-start text-lg-center">Login</a>
+                            <a href="{{ route('guest.register') }}" class="btn btn-orange btn-sm rounded-0 text-center">
+                                Sign Up
+                            </a>
+                        </div>
+                    @endguest
+                </div>            
+            </div>
         </div>
     </nav>
 
@@ -157,9 +203,9 @@
                 <div class="col-6 col-md-3 col-lg-2">
                     <h6 class="fw-bold text-uppercase mb-4" style="color: #f5f5f5; font-size: 0.72rem; letter-spacing: 1px;">Platform</h6>
                     <ul class="list-unstyled">
-                        <li class="mb-2.5"><a href="#" class="footer-link small">About Us</a></li>
-                        <li class="mb-2.5"><a href="#" class="footer-link small">List Property</a></li>
-                        <li class="mb-2.5"><a href="#" class="footer-link small">How It Works</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">List Property</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">How It Works</a></li>
                         <li><a href="#" class="footer-link small">FAQ</a></li>
                     </ul>
                 </div>
@@ -167,8 +213,8 @@
                 <div class="col-6 col-md-3 col-lg-2">
                     <h6 class="fw-bold text-uppercase mb-4" style="color: #f5f5f5; font-size: 0.72rem; letter-spacing: 1px;">Compliance</h6>
                     <ul class="list-unstyled">
-                        <li class="mb-2.5"><a href="#" class="footer-link small">Privacy Policy</a></li>
-                        <li class="mb-2.5"><a href="#" class="footer-link small">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link small">Terms of Service</a></li>
                         <li><a href="#" class="footer-link small">Cookie Policy</a></li>
                     </ul>
                 </div>
@@ -178,7 +224,7 @@
                         <h6 class="fw-bold text-white mb-1 small">Stay Updated</h6>
                         <p class="small mb-3" style="color: #9ca3af;">Join our operations updates list for curated rental metrics.</p>
                         <form class="d-flex position-relative align-items-center">
-                            <input type="email" class="form-control text-white rounded-pill ps-4 py-2.5 shadow-none" 
+                            <input type="email" class="form-control text-white rounded-pill ps-4 py-2 shadow-none" 
                                    placeholder="Your operational email" style="background: #0a0a0a; border: 1px solid #262626; font-size: 0.85rem; padding-right: 80px;">
                             <button class="btn btn-orange rounded-pill px-3 py-1.5 position-absolute end-0 me-1 fw-semibold small shadow-sm" 
                                     style="font-size: 0.8rem;">

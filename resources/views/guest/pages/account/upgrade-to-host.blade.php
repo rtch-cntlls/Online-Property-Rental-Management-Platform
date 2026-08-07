@@ -7,8 +7,7 @@
     background: linear-gradient(rgba(248, 250, 252, 0.88), rgba(248, 250, 252, 0.88)), 
                 url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
     background-size: cover;
-    min-height: 100vh;
-">
+    min-height: 100vh;">
 
     <div class="container" style="max-width: 800px;">
 

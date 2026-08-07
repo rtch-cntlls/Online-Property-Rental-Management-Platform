@@ -157,6 +157,57 @@
                 </div>
             @endif
 
+            <div class="mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="fw-bold text-dark mb-0 text-uppercase letter-spacing-wide fs-8 text-secondary">
+                        <i class="bi bi-star-fill text-warning me-1"></i> 
+                        Reviews & Ratings 
+                        @if($property->reviews->count() > 0)
+                            <span class="text-dark">({{ number_format($property->reviews->avg('rating'), 1) }} · {{ $property->reviews->count() }} {{ Str::plural('review', $property->reviews->count()) }})</span>
+                        @endif
+                    </h6>
+                </div>
+
+                @if($property->reviews->isEmpty())
+                    <div class="p-4 bg-light rounded-3 border border-light-subtle text-center">
+                        <p class="text-muted fs-7 mb-0">No reviews have been written for this property yet.</p>
+                    </div>
+                @else
+                    <div class="row g-3">
+                        @foreach($property->reviews as $review)
+                            <div class="col-12">
+                                <div class="p-3 bg-white rounded-3 border border-light-subtle shadow-sm">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="rounded-circle d-flex justify-content-center align-items-center fw-bold text-uppercase border bg-light text-primary"
+                                                 style="width: 32px; height: 32px; font-size: 0.75rem;">
+                                                {{ substr($review->user->name ?? 'G', 0, 1) }}
+                                            </div>
+                                            <div>
+                                                <span class="d-block fw-semibold text-dark fs-7 lh-sm">{{ $review->user->name ?? 'Guest User' }}</span>
+                                                <span class="text-muted fs-8">{{ $review->created_at->format('F Y') }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-warning fs-8">
+                                            @for($i = 1; $i <= 5; $i++)
+                                                @if($i <= $review->rating)
+                                                    <i class="bi bi-star-fill"></i>
+                                                @else
+                                                    <i class="bi bi-star text-secondary opacity-50"></i>
+                                                @endif
+                                            @endfor
+                                        </div>
+                                    </div>
+                                    <p class="text-secondary fs-7 mb-0" style="white-space: pre-line;">
+                                        {{ $review->comment ?: 'No written text was provided for this review.' }}
+                                    </p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+            
             <hr class="my-4 border-light-subtle" style="opacity: 0.6;">
 
             <div class="mb-4">
@@ -272,11 +323,6 @@
 </div>
 
 @include('guest.pages.landing.reserve')
-
-<style>
-    .style-width-15 { width: 15px; }
-</style>
-
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const confirmedBookings = @json($bookedDates ?? []);

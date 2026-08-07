@@ -65,7 +65,7 @@
     font-size: 0.78rem !important;
     font-weight: 600 !important;
     border-radius: 8px !important;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     padding: 6px 14px !important;
     text-transform: capitalize;
     transition: all 0.2s ease;
@@ -81,4 +81,40 @@
     background-color: #0f172a !important;
     border-color: #0f172a !important;
     color: #ffffff !important;
+}
+
+@media (max-width: 767.98px) {
+    .fc .fc-toolbar.fc-header-toolbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.1rem !important;
+        font-weight: 700 !important;
+        text-align: center;
+    }
+
+    .fc .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .fc .fc-button {
+        font-size: 0.75rem !important;
+        padding: 0.3rem 0.5rem !important;
+    }
+
+    .container-fluid .card {
+        padding: 1rem !important;
+    }
+
+    #hostMultiCalendar {
+        min-height: 500px !important;
+    }
 }

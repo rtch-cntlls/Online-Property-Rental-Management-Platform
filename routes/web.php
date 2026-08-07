@@ -47,6 +47,7 @@ Route::prefix('guest')->group(function () {
     Route::post('/reserve/{id}', [ReservationController::class, 'store'])->name('reserve.store');
     Route::get('/my-reservations', [ReservationController::class, 'myReservations'])->name('guest.reservations');
     Route::post('/reservations/{reservation}/pay', [ReservationController::class, 'processPayment'])->name('reservations.pay');
+    Route::post('/reservations/{id}/review', [App\Http\Controllers\Guest\ReservationController::class, 'storeReview'])->name('guest.reservations.review');
 });
 
 
@@ -73,6 +74,8 @@ Route::prefix('host')->middleware(['auth'])->group(function () {
 
 
     Route::get('/calendar', [App\Http\Controllers\Host\HostCalendarController::class, 'index'])->name('host.calendar');
+
+    Route::get('/reviews', [App\Http\Controllers\Host\HostReviewController::class, 'index'])->name('host.reviews');
 });
 
 
