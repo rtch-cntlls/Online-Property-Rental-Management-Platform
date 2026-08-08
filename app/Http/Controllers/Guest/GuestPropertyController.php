@@ -9,7 +9,7 @@ use App\Models\Property;
 class GuestPropertyController extends Controller
 {
     public function index() {
-        $properties = Property::with('images')
+        $properties = Property::with(['images', 'reviews'])
             ->whereIn('status', ['available', 'occupied'])
             ->latest()
             ->paginate(12);

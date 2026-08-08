@@ -73,21 +73,21 @@
                 <a class="sidebar-nav-link {{ request()->routeIs('host.calendar*') ? 'active' : '' }}" href="{{ route('host.calendar') }}">
                     <i class="bi bi-calendar-range"></i> <span>Multi-Calendar</span>
                 </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('host.messages*') ? 'active' : '' }}" href="#">
+                {{-- <a class="sidebar-nav-link {{ request()->routeIs('host.messages*') ? 'active' : '' }}" href="#">
                     <i class="bi bi-chat-dots"></i> <span>Guest Inbox</span>
                     <span class="badge bg-danger ms-auto rounded-pill" style="font-size: 9px;">3</span>
-                </a>
+                </a> --}}
                 <a class="sidebar-nav-link {{ request()->routeIs('host.reviews*') ? 'active' : '' }}" href="{{ route('host.reviews') }}">
                     <i class="bi bi-star"></i> <span>Reviews & Ratings</span>
                 </a>
             </div>
 
-            <div class="sidebar-group-label">Business</div>
+            {{-- <div class="sidebar-group-label">Business</div>
             <div class="sidebar-nav-list mb-2">
                 <a class="sidebar-nav-link {{ request()->routeIs('host.maintenance*') ? 'active' : '' }}" href="#">
                     <i class="bi bi-tools"></i> <span>Maintenance & Tasks</span>
                 </a>
-            </div>
+            </div> --}}
         </div>
     
         <div class="app-sidebar-footer">

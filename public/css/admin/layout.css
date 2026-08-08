@@ -1,3 +1,6 @@
+*{
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+}
 @font-face {
     font-family: 'font';
     src: url('/font/font.ttf');

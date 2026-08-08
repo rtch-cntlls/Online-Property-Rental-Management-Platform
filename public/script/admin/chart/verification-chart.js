@@ -8,6 +8,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const total = verified + unverified;
         const ctx = canvas.getContext('2d');
 
+        // Linear gradient for the verified segment
+        const verifiedGrad = ctx.createLinearGradient(0, 0, 180, 180);
+        verifiedGrad.addColorStop(0, '#df512e');
+        verifiedGrad.addColorStop(1, '#f97316');
+
         new Chart(ctx, {
             type: 'doughnut',
             data: {
@@ -15,33 +20,32 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     data: [verified, unverified],
                     backgroundColor: [
-                        '#4f4d4d',
+                        verifiedGrad,
                         '#f1f5f9'
                     ],
                     hoverBackgroundColor: [
-                        '#4f46e5', 
+                        '#c44322',
                         '#e2e8f0'
                     ],
                     borderWidth: 0,
-                    borderRadius: 0, 
-                    spacing: 0, 
-                    cutout: '88%'
+                    borderRadius: 8,
+                    spacing: 4,
+                    cutout: '82%'
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: false
-                    },
+                    legend: { display: false },
                     tooltip: {
                         backgroundColor: '#0f172a',
-                        padding: 8,
-                        caretSize: 4,
-                        cornerRadius: 6,
-                        titleFont: { size: 11, family: 'system-ui, sans-serif', weight: '500' },
-                        bodyFont: { size: 11, family: 'system-ui, sans-serif' },
+                        titleColor: '#f8fafc',
+                        bodyColor: '#e2e8f0',
+                        padding: { top: 8, bottom: 8, left: 12, right: 12 },
+                        cornerRadius: 8,
+                        titleFont: { size: 12, family: 'Inter, system-ui, sans-serif', weight: '600' },
+                        bodyFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
                         displayColors: false,
                         callbacks: {
                             label: function (context) {

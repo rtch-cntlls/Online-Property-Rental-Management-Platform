@@ -7,64 +7,47 @@ document.addEventListener("DOMContentLoaded", function () {
         const dataCounts = JSON.parse(canvas.dataset.values || '[]');
         const ctx = canvas.getContext('2d');
 
+        const backgroundColors = [
+            '#0a2540', 
+            '#3182ce', 
+            '#4299e1', 
+            '#63b3ed', 
+            '#90cdf4', 
+            '#cbd5e0'
+        ];
+
         new Chart(ctx, {
-            type: 'radar',
+            type: 'doughnut',
             data: {
-                labels: labels.map(label => label.toUpperCase()),
+                labels: labels.map(label => label.charAt(0).toUpperCase() + label.slice(1)),
                 datasets: [{
-                    label: 'Listings',
                     data: dataCounts,
-                    fill: true,
-                    backgroundColor: 'rgba(78, 148, 209, 0.05)',
-                    borderColor: '#4e94d1',
-                    borderWidth: 1.5,
-                    pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#4e94d1',
-                    pointBorderWidth: 1.5,
-                    pointRadius: 3,
-                    pointHoverRadius: 5,
-                    tension: 0.1
+                    backgroundColor: backgroundColors.slice(0, labels.length),
+                    borderColor: '#ffffff',
+                    borderWidth: 2,
+                    hoverOffset: 4
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: {
-                    r: {
-                        angleLines: { 
-                            display: true,
-                            color: '#e5e7eb' 
-                        },
-                        grid: { 
-                            color: '#f3f4f6' 
-                        },
-                        suggestedMin: 0,
-                        ticks: {
-                            display: false,
-                            stepSize: 1
-                        },
-                        pointLabels: {
-                            color: '#4b5563',
-                            font: { 
-                                size: 10, 
-                                weight: '600',
-                                family: "sans-serif"
-                            },
-                            padding: 12
-                        }
-                    }
-                },
+                cutout: '70%',
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: '#1f2937',
+                        backgroundColor: '#0a2540',
+                        titleColor: '#ffffff',
+                        bodyColor: '#e3e8ee',
                         padding: 10,
                         cornerRadius: 6,
-                        titleFont: { size: 12, family: 'sans-serif', weight: '600' },
-                        bodyFont: { size: 12, family: 'sans-serif' },
-                        displayColors: false,
+                        titleFont: { size: 12, family: '-apple-system, BlinkMacSystemFont, sans-serif', weight: '600' },
+                        bodyFont: { size: 12, family: '-apple-system, BlinkMacSystemFont, sans-serif' },
+                        displayColors: true,
+                        boxWidth: 8,
+                        boxHeight: 8,
+                        boxPadding: 4,
                         callbacks: {
-                            label: (context) => ` ${context.raw} Properties`
+                            label: (context) => ` ${context.label}: ${context.raw} Units`
                         }
                     }
                 },
@@ -75,6 +58,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     } catch (e) {
-        console.error("Could not initialize Property Types Radar Chart:", e);
+        console.error("Could not initialize Property Types Doughnut Chart:", e);
     }
 });

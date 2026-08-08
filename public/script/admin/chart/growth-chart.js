@@ -7,9 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const months = JSON.parse(canvas.dataset.months || '[]');
         const counts = JSON.parse(canvas.dataset.counts || '[]');
 
-        const gradient = ctx.createLinearGradient(0, 0, 0, 240);
-        gradient.addColorStop(0, 'rgba(78, 148, 209, 0.08)');
-        gradient.addColorStop(1, 'rgba(78, 148, 209, 0)');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+        gradient.addColorStop(0, 'rgba(10, 37, 64, 0.08)');
+        gradient.addColorStop(1, 'rgba(10, 37, 64, 0.0)');
 
         new Chart(ctx, {
             type: 'line',
@@ -19,18 +19,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     data: counts,
                     fill: true,
                     backgroundColor: gradient,
-                    borderColor: '#000000',
+                    borderColor: '#0a2540',
                     borderWidth: 2,
-                    tension: 0.38,
+                    tension: 0.4,
                     pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#000000',
-                    pointBorderWidth: 1.5,
+                    pointBorderColor: '#0a2540',
+                    pointBorderWidth: 2,
                     pointRadius: 0,
-                    pointHoverRadius: 4,
+                    pointHoverRadius: 5,
                     pointHitRadius: 16,
-                    pointHoverBackgroundColor: '#000000',
+                    pointHoverBackgroundColor: '#0a2540',
                     pointHoverBorderColor: '#ffffff',
-                    pointHoverBorderWidth: 1.5,
+                    pointHoverBorderWidth: 2,
                 }]
             },
             options: {
@@ -38,10 +38,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 maintainAspectRatio: false,
                 layout: {
                     padding: {
-                        top: 15,
-                        bottom: 4,
-                        left: 12,
-                        right: 16
+                        top: 10,
+                        bottom: 0,
+                        left: 4,
+                        right: 12
                     }
                 },
                 plugins: {
@@ -49,14 +49,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     tooltip: {
                         mode: 'index',
                         intersect: false,
-                        backgroundColor: '#1f2937',
-                        padding: 10,
+                        backgroundColor: '#0a2540',
+                        titleColor: '#ffffff',
+                        bodyColor: '#e3e8ee',
+                        padding: 12,
                         cornerRadius: 6,
-                        titleFont: { size: 12, family: 'sans-serif', weight: '600' },
-                        bodyFont: { size: 12, family: 'sans-serif' },
+                        titleFont: { size: 12, family: '-apple-system, BlinkMacSystemFont, sans-serif', weight: '600' },
+                        bodyFont: { size: 12, family: '-apple-system, BlinkMacSystemFont, sans-serif' },
                         displayColors: false,
                         callbacks: {
-                            label: (item) => ` New Registrations: ${item.formattedValue}`
+                            title: (tooltipItems) => `${tooltipItems[0].label} Registrations`,
+                            label: (item) => ` New Accounts: ${item.formattedValue}`
                         }
                     }
                 },
@@ -65,22 +68,22 @@ document.addEventListener("DOMContentLoaded", () => {
                         grid: { display: false },
                         border: { display: false },
                         ticks: { 
-                            color: '#9ca3af', 
-                            font: { size: 10, family: 'sans-serif', weight: '500' },
-                            padding: 8
+                            color: '#697386', 
+                            font: { size: 11, family: '-apple-system, BlinkMacSystemFont, sans-serif', weight: '500' },
+                            padding: 10
                         }
                     },
                     y: {
                         beginAtZero: true,
                         border: { display: false },
                         grid: { 
-                            color: '#f3f4f6',
+                            color: '#f0f4f8',
                             drawTicks: false 
                         },
                         ticks: { 
-                            color: '#9ca3af', 
-                            font: { size: 10, family: 'sans-serif' },
-                            padding: 10,
+                            color: '#697386', 
+                            font: { size: 11, family: '-apple-system, BlinkMacSystemFont, sans-serif' },
+                            padding: 12,
                             stepSize: 1,
                             precision: 0
                         }

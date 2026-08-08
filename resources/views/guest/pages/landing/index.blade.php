@@ -22,9 +22,11 @@
                     <a href="#explore" class="btn btn-dark rounded-0 px-4 py-3 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
                         Explore Properties <i class="bi bi-arrow-right"></i>
                     </a>
-                    <a href="{{ route('guest.upgrade.form') }}" class="btn btn-orange rounded-0 px-4 py-3 fw-semibold d-inline-flex align-items-center gap-2 hero-btn-text">
-                        Become a Host <i class="bi bi-house-add"></i>
-                    </a>
+                    @if(auth()->check() && auth()->user()->role !== 'host')
+                        <a href="{{ route('guest.upgrade.form') }}" class="btn btn-orange rounded-0 px-4 py-3 fw-semibold d-inline-flex align-items-center gap-2 hero-btn-text">
+                            Become a Host <i class="bi bi-house-add"></i>
+                        </a>
+                    @endif
                 </div>
             </div>
             <div class="col-lg-5 d-none d-lg-block"></div>

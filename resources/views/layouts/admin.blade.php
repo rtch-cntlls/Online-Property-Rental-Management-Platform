@@ -115,7 +115,7 @@
             </div>
         </header>
  
-        <main class="app-content-body">
+        <main class="app-content-body bg-light">
             @yield('content')
         </main> 
              

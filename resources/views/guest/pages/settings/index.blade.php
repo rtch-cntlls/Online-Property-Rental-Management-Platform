@@ -1,52 +1,72 @@
 @extends('layouts.guest')
-@section('title', 'Settings')
+@section('title', 'Account Settings & Profile')
 @section('content')
-<div class="min-vh-100 bg-light" style="background: #fafafa;">
-    <div class="border-bottom bg-white py-4 mb-5">
-        <div class="container" style="max-width: 1000px;">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+<div class="min-vh-100 container mt-3 py-4">
+    <div class="container" style="max-width: 960px;">
+        
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center bg-white p-4 rounded-4 border border-light-subtle shadow-sm mb-4 gap-3">
+            <div class="d-flex align-items-center gap-3">
+                @if(auth()->user()->avatar)
+                    <img src="{{ auth()->user()->avatar }}" alt="Avatar" class="rounded-circle border" width="60" height="60" style="object-fit: cover;">
+                @else
+                    <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold fs-4" style="width: 60px; height: 60px;">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                @endif
                 <div>
-                    <h4 class="fw-bold text-dark tracking-tight mb-1">Account Settings</h4>
-                    <p class="text-muted small mb-0">Manage your profile details, hosting preferences, and security options.</p>
-                </div>
-                <div>
-                    <button class="btn btn-dark fw-semibold px-4 py-2 rounded-2" 
-                            style="font-size: 12px;"
-                            data-bs-toggle="modal" data-bs-target="#editProfileModal">
-                        <i class="fas fa-user-edit me-2"></i> Edit Profile
-                    </button>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <h4 class="fw-bold text-dark mb-0 fs-5">{{ auth()->user()->name }}</h4>
+                        @if(auth()->user()->is_verified)
+                            <span class="badge bg-success-subtle text-success border border-success-subtle fs-8">Verified</span>
+                        @endif
+                    </div>
+                    <p class="text-muted small mb-0">{{ auth()->user()->email }} · <span class="text-uppercase fw-semibold text-secondary fs-8">{{ auth()->user()->role }}</span></p>
                 </div>
             </div>
+            <div>
+                <button class="btn btn-dark fw-semibold px-4 py-2 rounded-3 fs-7 shadow-sm" 
+                        data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                    <i class="fas fa-user-edit me-2"></i> Edit Profile
+                </button>
+            </div>
         </div>
-    </div>
 
-    <div class="container pb-5" style="max-width: 1000px;">
         <div class="row g-4">
-            
             <div class="col-lg-4">
-                <div class="card bg-white border shadow-sm" style="border-radius: 12px; border-color: rgba(0,0,0,0.06) !important;">
+                <div class="card bg-white border border-light-subtle shadow-sm rounded-4 h-100">
                     <div class="card-body p-4">
-                        <h6 class="fw-bold text-dark mb-3" style="font-size: 0.9rem;">Profile Details</h6>
+                        <h6 class="fw-bold text-dark mb-3 fs-7 text-uppercase tracking-wider">Account Information</h6>
                         
                         <div class="d-flex flex-column gap-3">
                             <div>
-                                <label class="text-uppercase text-muted fw-bold font-monospace tracking-wider d-block mb-1" style="font-size: 0.6rem;">Host Name</label>
-                                <p class="mb-0 fw-semibold text-dark" style="font-size: 0.88rem;">{{ auth()->user()->name }}</p>
+                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Full Name</span>
+                                <p class="mb-0 fw-semibold text-dark fs-7">{{ auth()->user()->name }}</p>
                             </div>
                             
-                            <div class="border-top pt-2" style="border-color: rgba(0,0,0,0.05) !important;">
-                                <label class="text-uppercase text-muted fw-bold font-monospace tracking-wider d-block mb-1" style="font-size: 0.6rem;">Email Address</label>
-                                <p class="mb-0 fw-semibold text-dark text-break" style="font-size: 0.88rem;">{{ auth()->user()->email }}</p>
+                            <div class="border-top pt-2 border-light-subtle">
+                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Email Address</span>
+                                <p class="mb-0 fw-semibold text-dark text-break fs-7">{{ auth()->user()->email }}</p>
                             </div>
 
-                            <div class="border-top pt-2" style="border-color: rgba(0,0,0,0.05) !important;">
-                                <label class="text-uppercase text-muted fw-bold font-monospace tracking-wider d-block mb-1" style="font-size: 0.6rem;">Member Since</label>
-                                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">{{ auth()->user()->created_at->format('M d, Y') }}</p>
+                            <div class="border-top pt-2 border-light-subtle">
+                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Account Role</span>
+                                <p class="mb-0 text-secondary text-capitalize fs-7 font-monospace fw-semibold">{{ auth()->user()->role }}</p>
                             </div>
 
-                            <div class="border-top pt-2" style="border-color: rgba(0,0,0,0.05) !important;">
-                                <label class="text-uppercase text-muted fw-bold font-monospace tracking-wider d-block mb-1" style="font-size: 0.6rem;">Last Signed In</label>
-                                <p class="mb-0 text-secondary" style="font-size: 0.85rem;">{{ auth()->user()->last_login_at ? auth()->user()->last_login_at->diffForHumans() : 'Just now' }}</p>
+                            <div class="border-top pt-2 border-light-subtle">
+                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Authentication Type</span>
+                                <p class="mb-0 text-secondary fs-7">
+                                    @if(auth()->user()->google_id)
+                                        <i class="fab fa-google text-danger me-1"></i> Google Sign-In
+                                    @else
+                                        <i class="fas fa-envelope text-dark me-1"></i> Email & Password
+                                    @endif
+                                </p>
+                            </div>
+
+                            <div class="border-top pt-2 border-light-subtle">
+                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Member Since</span>
+                                <p class="mb-0 text-secondary fs-7">{{ auth()->user()->created_at->format('F d, Y') }}</p>
                             </div>
                         </div>
                     </div>
@@ -56,18 +76,17 @@
             <div class="col-lg-8">
                 <div class="d-flex flex-column gap-4">
 
-                    @if(auth()->check() && auth()->user()->role !== 'host')
-                        <div class="card border-0 overflow-hidden position-relative shadow-sm" style="border-radius: 12px; background: #0f172a;">
-                            <div class="position-absolute top-0 end-0 w-100 h-100" style="background: radial-gradient(circle at 90% 10%, rgba(13, 110, 253, 0.22) 0%, rgba(0,0,0,0) 60%); pointer-events: none;"></div>
+                    @if(auth()->user()->role !== 'host')
+                        <div class="card border-0 overflow-hidden position-relative shadow-sm rounded-4" style="background: #0f172a;">
                             <div class="card-body p-4 position-relative">
-                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
-                                    <div class="w-75">
-                                        <h5 class="fw-bold text-white mb-1" style="font-size: 1.1rem; letter-spacing: -0.2px;">Start Hosting Today</h5>
-                                        <p class="mb-0 text-muted small" style="max-width: 500px; font-size: 0.8rem; line-height: 1.5; color: #94a3b8 !important;">Create property listings, manage your availability calendar, reply to guest bookings, and track your rental earnings.</p>
+                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                                    <div>
+                                        <h5 class="fw-bold text-white mb-1 fs-6">Become a Host</h5>
+                                        <p class="mb-0 text-muted small fs-7" style="color: #94a3b8 !important;">List your properties, manage your availability calendar, and start earning rental income.</p>
                                     </div>
-                                    <div class="text-sm-end">
-                                        <a href="{{ route('guest.upgrade.form') }}" class="btn btn-light fw-bold rounded-2" style="font-size: 0.8rem;">
-                                            Create Account
+                                    <div>
+                                        <a href="{{ route('guest.upgrade.form') }}" class="btn btn-light fw-bold rounded-3 fs-7 px-3 py-2 text-nowrap">
+                                            Register as Host
                                         </a>
                                     </div>
                                 </div>
@@ -75,89 +94,32 @@
                         </div>
                     @endif
 
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="card bg-white border shadow-sm h-100" style="border-radius: 12px; border-color: rgba(0,0,0,0.06) !important;">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center gap-2 mb-3">
-                                        <div class="d-flex align-items-center justify-content-center rounded-2 border text-secondary" style="width: 28px; height: 28px; background: #f8fafc;">
-                                            <i class="fas fa-shield-alt" style="font-size: 0.75rem;"></i>
-                                        </div>
-                                        <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.88rem;">Login & Security</h6>
-                                    </div>
-                                    <div class="d-flex flex-column gap-2">
-                                        <a href="#" class="list-item-link">
-                                            <div>
-                                                <span class="d-block text-dark fw-medium small">Change Password</span>
-                                                <span class="text-muted d-block" style="font-size: 0.7rem;">Update your account password.</span>
-                                            </div>
-                                            <i class="fas fa-chevron-right icon-arrow"></i>
-                                        </a>
-                                        <a href="#" class="list-item-link">
-                                            <div>
-                                                <span class="d-block text-dark fw-medium small">Logged-in Devices</span>
-                                                <span class="text-muted d-block" style="font-size: 0.7rem;">View and manage active devices.</span>
-                                            </div>
-                                            <i class="fas fa-chevron-right icon-arrow"></i>
-                                        </a>
-                                        <div class="pt-2 border-top mt-1" style="border-color: rgba(0,0,0,0.05) !important;">
-                                            <a href="#" class="list-item-link item-link-danger">
-                                                <div>
-                                                    <span class="d-block fw-semibold small text-danger">Delete Host Account</span>
-                                                    <span class="text-muted d-block" style="font-size: 0.7rem;">Permanently remove your account and properties.</span>
-                                                </div>
-                                                <i class="fas fa-trash-alt" style="font-size: 0.75rem;"></i>
-                                            </a>
-                                        </div>
-                                    </div>
+                    <div class="card bg-white border border-light-subtle shadow-sm rounded-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <div class="d-flex align-items-center justify-content-center rounded-2 border text-secondary bg-light" style="width: 28px; height: 28px;">
+                                    <i class="fas fa-shield-alt fs-8"></i>
                                 </div>
+                                <h6 class="fw-bold mb-0 text-dark fs-7">Security & Access</h6>
                             </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="card bg-white border shadow-sm h-100" style="border-radius: 12px; border-color: rgba(0,0,0,0.06) !important;">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center gap-2 mb-3">
-                                        <div class="d-flex align-items-center justify-content-center rounded-2 border text-secondary" style="width: 28px; height: 28px; background: #f8fafc;">
-                                            <i class="fas fa-sliders-h" style="font-size: 0.75rem;"></i>
-                                        </div>
-                                        <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.88rem;">Preferences & Help</h6>
+                            
+                            <div class="d-flex flex-column gap-2">
+                                <a href="#" class="list-item-link text-decoration-none">
+                                    <div>
+                                        <span class="d-block text-dark fw-medium fs-7">Update Password</span>
+                                        <span class="text-muted d-block fs-8">Manage your account sign-in credentials.</span>
                                     </div>
-                                    <div class="d-flex flex-column gap-2">
-                                        <a href="#" class="list-item-link">
-                                            <div>
-                                                <span class="d-block text-dark fw-medium small">Email Notifications</span>
-                                                <span class="text-muted d-block" style="font-size: 0.7rem;">Choose what alerts and updates you receive.</span>
-                                            </div>
-                                            <i class="fas fa-chevron-right icon-arrow"></i>
-                                        </a>
-                                        <a href="#" class="list-item-link">
-                                            <div>
-                                                <span class="d-block text-dark fw-medium small">Hosting Rules & Terms</span>
-                                                <span class="text-muted d-block" style="font-size: 0.7rem;">Review our platform hosting guidelines.</span>
-                                            </div>
-                                            <i class="fas fa-external-link-alt opacity-50" style="font-size: 0.65rem;"></i>
-                                        </a>
-                                        <a href="#" class="list-item-link">
-                                            <div>
-                                                <span class="d-block text-dark fw-medium small">Contact Help Center</span>
-                                                <span class="text-muted d-block" style="font-size: 0.7rem;">Get help with your account or listings.</span>
-                                            </div>
-                                            <i class="fas fa-chevron-right icon-arrow"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                                    <i class="fas fa-chevron-right icon-arrow"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
 
                 </div>
             </div>
-
         </div>
     </div>
 </div>
 
 @include('guest.pages.settings.edit')
-
 @endsection

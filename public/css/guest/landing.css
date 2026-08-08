@@ -158,3 +158,12 @@ body {
     font-size: 0.875rem;
     line-height: 1.5;
 }
+
+.property-gallery-wrapper {
+    height: 240px;
+}
+@media (min-width: 768px) {
+    .property-gallery-wrapper {
+        height: 380px !important;
+    }
+}

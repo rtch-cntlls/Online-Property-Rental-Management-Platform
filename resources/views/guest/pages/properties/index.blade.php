@@ -1,8 +1,8 @@
 @extends('layouts.guest')
 @section('title', 'Properties')
 @section('content')
-<section class="py-5 bg-light min-vh-100">
-    <div class="container">
+<section class="py-5 min-vh-100">
+    <div class="container min-vh-100">
         @if($properties->isEmpty())
             <div class="text-center py-5">
                 <div class="display-1 text-muted opacity-25 mb-3"><i class="bi bi-search"></i></div>
@@ -11,7 +11,7 @@
                 <a href="{{ route('guest.properties.index') }}" class="btn btn-dark rounded-pill">Clear all filters</a>
             </div>
         @else
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 min-vh-100">
                 @foreach($properties as $property)
                     <div class="col">
                         <div class="property-card h-100 position-relative">
@@ -38,9 +38,17 @@
                                     </div>
 
                                     <div class="card-body p-0">
-                                        <div class="d-flex justify-content-between mb-1">
+                                        <div class="d-flex justify-content-between mb-1 align-items-center">
                                             <h6 class="text-dark fw-bold mb-0 text-truncate">{{ $property->full_address ?? 'Cebu City' }}</h6>
-                                            <span class="small"><i class="bi bi-star-fill text-warning me-1"></i> New</span>
+                                            <span class="small fw-semibold text-dark">
+                                                <i class="bi bi-star-fill text-warning me-1"></i>
+                                                @if($property->reviews->isNotEmpty())
+                                                    {{ number_format($property->reviews->avg('rating'), 1) }}
+                                                    <span class="text-muted fw-normal">({{ $property->reviews->count() }})</span>
+                                                @else
+                                                    New
+                                                @endif
+                                            </span>
                                         </div>
                                         
                                         <p class="text-muted small mb-1">
