@@ -1,4 +1,4 @@
-{{-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,20 +13,23 @@
 <body class="bg-light text-dark">
     <nav class="navbar navbar-expand-lg bg-white fixed-top py-3" style="border-bottom: 1px solid rgba(0, 0, 0, 0.06); backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.95) !important;">
         <div class="container">
-            <a class="navbar-brand fw-bold text-dark fs-4 d-flex align-items-center logo gap-2" href="{{ url('/') }}" style="letter-spacing: -0.5px;">
+            <a class="navbar-brand fw-bold text-dark d-flex align-items-center logo gap-2" href="{{ url('/') }}" style="letter-spacing: -0.5px;">
                 @php
                     $logoPath = $siteSettings && $siteSettings->site_logo 
                                 ? asset('settings/' . $siteSettings->site_logo) 
                                 : asset('images/NewLogo.png');
-            
+                
                     $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
-            
+                
                     $nameLength = strlen($siteName);
                     $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
                     $redPart = substr($siteName, -5);
                 @endphp
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="34" height="34" style="object-fit: contain;">
-                <span class="fw-extrabold text-dark">{{ $normalPart }}<span>{{ $redPart }}</span></span>
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="60" height="50" style="object-fit: contain;">
+                <div class="d-flex flex-column lh-1">
+                    <span class="fw-extrabold text-dark fs-5">{{ $normalPart }}<span>{{ $redPart }}</span></span>
+                    <small class="mt-1" style="font-size: 15px; letter-spacing: 0.05em;">Property Rental Marketplace</small>
+                </div>
             </a>
 
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
@@ -121,4 +124,4 @@
     </main>  
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-</html> --}}
+</html>

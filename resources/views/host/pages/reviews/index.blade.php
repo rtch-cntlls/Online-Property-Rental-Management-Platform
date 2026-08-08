@@ -12,7 +12,7 @@
     </div>
     <div class="row g-3 mb-4">
         <div class="col-md-5">
-            <div class="card border border-light-subtle shadow-sm rounded-3 p-4 bg-white">
+            <div class="card border border-light-subtle rounded-3 p-4 bg-white">
                 <div class="d-flex align-items-center gap-3">
                     <div class="rounded-2 bg-warning bg-opacity-10 text-warning p-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
                         <i class="bi bi-star-fill fs-5"></i>
@@ -27,7 +27,7 @@
             </div>
         </div>
         <div class="col-md-5">
-            <div class="card border border-light-subtle shadow-sm rounded-3 p-4 bg-white">
+            <div class="card border border-light-subtle rounded-3 p-4 bg-white">
                 <div class="d-flex align-items-center gap-3">
                     <div class="rounded-2 bg-secondary-subtle text-secondary p-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
                         <i class="bi bi-chat-square-text-fill fs-5"></i>
