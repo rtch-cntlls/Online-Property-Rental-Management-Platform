@@ -11,41 +11,29 @@ use App\Mail\HostApprovedMail;
 
 class HostController extends Controller
 {
-
-    public function pending()
+    public function index(Request $request)
     {
-        $hosts = User::withCount('properties')
-            ->whereHas('hostProfile', function ($query) {
-                $query->where('status', 'pending');
+        $status = $request->query('status');
+        $search = $request->query('search');
+
+        $hosts = User::with(['hostProfile'])
+            ->withCount('properties')
+            ->whereHas('hostProfile', function ($query) use ($status) {
+                if ($status && in_array($status, ['pending', 'approved', 'rejected'])) {
+                    $query->where('status', $status);
+                }
+            })
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('email', 'like', "%{$search}%");
+                });
             })
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('admin.pages.hosts.pending', compact('hosts'));
-    }
-
-    public function approved()
-    {
-        $hosts = User::withCount('properties')
-            ->whereHas('hostProfile', function ($query) {
-                $query->where('status', 'approved');
-            })
-            ->latest()
-            ->paginate(10);
-
-        return view('admin.pages.hosts.approved', compact('hosts'));
-    }
-
-    public function rejected()
-    {
-        $hosts = User::withCount('properties')
-            ->whereHas('hostProfile', function ($query) {
-                $query->where('status', 'rejected');
-            })
-            ->latest()
-            ->paginate(10);
-
-        return view('admin.pages.hosts.rejected', compact('hosts'));
+        return view('admin.pages.hosts.index', compact('hosts', 'status', 'search'));
     }
 
     public function show($id)
@@ -92,6 +80,7 @@ class HostController extends Controller
                 'role' => 'user'
             ]);
         }
+
         return redirect()->back()->with('error', 'Host request rejected.');
     }   
 }

@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const pendingTrend = window.hostChartData?.pendingTrend || [];
 
         const primaryGradient = ctx.createLinearGradient(0, 0, 0, 240);
-        primaryGradient.addColorStop(0, '#df512e');
-        primaryGradient.addColorStop(1, 'rgba(223, 81, 46, 0.65)');
+        primaryGradient.addColorStop(0, '#3182ce');
+        primaryGradient.addColorStop(1, '#2b6cb0');
 
         new Chart(ctx, {
             type: 'bar',
@@ -21,11 +21,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         label: 'Active Onboarded',
                         data: joinedTrend,
                         backgroundColor: primaryGradient,
-                        hoverBackgroundColor: '#c44322',
+                        hoverBackgroundColor: '#2c5282',
                         borderRadius: 6,
                         borderSkipped: false,
-                        barThickness: 'flex',
-                        maxBarThickness: 20
+                        maxBarThickness: 16
                     },
                     {
                         label: 'Pending Approvals',
@@ -34,8 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         hoverBackgroundColor: '#cbd5e1',
                         borderRadius: 6,
                         borderSkipped: false,
-                        barThickness: 'flex',
-                        maxBarThickness: 18
+                        maxBarThickness: 16
                     }
                 ]
             },
@@ -43,27 +41,24 @@ document.addEventListener('DOMContentLoaded', function () {
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: {
-                    padding: {
-                        top: 10,
-                        bottom: 0,
-                        left: 0,
-                        right: 0
-                    }
+                    padding: { top: 12, bottom: 0, left: 0, right: 0 }
                 },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        mode: 'index',
+                        intersect: false,
                         backgroundColor: '#0f172a',
-                        titleColor: '#f8fafc',
-                        bodyColor: '#e2e8f0',
-                        padding: { top: 8, bottom: 8, left: 12, right: 12 },
+                        titleColor: '#ffffff',
+                        bodyColor: '#cbd5e1',
+                        padding: 12,
                         cornerRadius: 8,
                         titleFont: { size: 12, family: 'Inter, system-ui, sans-serif', weight: '600' },
                         bodyFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
                         displayColors: true,
                         boxWidth: 8,
                         boxHeight: 8,
-                        usePointStyle: true,
+                        boxPadding: 4,
                         callbacks: {
                             label: (context) => ` ${context.dataset.label}: ${context.raw} hosts`
                         }
@@ -71,6 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 scales: {
                     x: {
+                        stacked: true,
                         border: { display: false },
                         grid: { display: false },
                         ticks: {
@@ -80,6 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     },
                     y: {
+                        stacked: true,
                         beginAtZero: true,
                         border: { display: false },
                         grid: {
@@ -93,6 +90,10 @@ document.addEventListener('DOMContentLoaded', function () {
                             precision: 0
                         }
                     }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false
                 },
                 animation: {
                     duration: 800,

@@ -7,59 +7,78 @@ document.addEventListener("DOMContentLoaded", () => {
         const months = JSON.parse(canvas.dataset.months || '[]');
         const counts = JSON.parse(canvas.dataset.counts || '[]');
 
-        const gradient = ctx.createLinearGradient(0, 0, 0, 220);
-        gradient.addColorStop(0, 'rgba(10, 37, 64, 0.08)');
-        gradient.addColorStop(1, 'rgba(10, 37, 64, 0.0)');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+        gradient.addColorStop(0, '#3182ce');
+        gradient.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+
+        const crosshairPlugin = {
+            id: 'crosshair',
+            afterDraw: (chart) => {
+                if (chart.tooltip?._active?.length) {
+                    const activePoint = chart.tooltip._active[0];
+                    const { x } = activePoint.element;
+                    const topY = chart.scales.y.top;
+                    const bottomY = chart.scales.y.bottom;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.setLineDash([4, 4]);
+                    ctx.moveTo(x, topY);
+                    ctx.lineTo(x, bottomY);
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = '#93c5fd';
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+        };
 
         new Chart(ctx, {
             type: 'line',
+            plugins: [crosshairPlugin],
             data: {
                 labels: months,
                 datasets: [{
                     data: counts,
                     fill: true,
                     backgroundColor: gradient,
-                    borderColor: '#0a2540',
-                    borderWidth: 2,
-                    tension: 0.4,
+                    borderColor: '#3182ce',
+                    borderWidth: 0,
+                    tension: 0.38,
                     pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#0a2540',
+                    pointBorderColor: '#3b82f6',
                     pointBorderWidth: 2,
                     pointRadius: 0,
-                    pointHoverRadius: 5,
-                    pointHitRadius: 16,
-                    pointHoverBackgroundColor: '#0a2540',
+                    pointHoverRadius: 6,
+                    pointHitRadius: 20,
+                    pointHoverBackgroundColor: '#3b82f6',
                     pointHoverBorderColor: '#ffffff',
-                    pointHoverBorderWidth: 2,
+                    pointHoverBorderWidth: 2.5,
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: {
-                    padding: {
-                        top: 10,
-                        bottom: 0,
-                        left: 4,
-                        right: 12
-                    }
+                    padding: { top: 12, bottom: 4, left: 4, right: 12 }
                 },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
                         mode: 'index',
                         intersect: false,
-                        backgroundColor: '#0a2540',
+                        backgroundColor: '#1e293b',
                         titleColor: '#ffffff',
-                        bodyColor: '#e3e8ee',
+                        bodyColor: '#93c5fd',
                         padding: 12,
-                        cornerRadius: 6,
-                        titleFont: { size: 12, family: '-apple-system, BlinkMacSystemFont, sans-serif', weight: '600' },
-                        bodyFont: { size: 12, family: '-apple-system, BlinkMacSystemFont, sans-serif' },
+                        cornerRadius: 8,
+                        titleFont: { size: 12, family: 'Inter, system-ui, sans-serif', weight: '600' },
+                        bodyFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
                         displayColors: false,
+                        boxPadding: 4,
                         callbacks: {
-                            title: (tooltipItems) => `${tooltipItems[0].label} Registrations`,
-                            label: (item) => ` New Accounts: ${item.formattedValue}`
+                            title: (tooltipItems) => `${tooltipItems[0].label}`,
+                            label: (item) => ` New Users: ${item.formattedValue}`
                         }
                     }
                 },
@@ -68,8 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         grid: { display: false },
                         border: { display: false },
                         ticks: { 
-                            color: '#697386', 
-                            font: { size: 11, family: '-apple-system, BlinkMacSystemFont, sans-serif', weight: '500' },
+                            color: '#64748b', 
+                            font: { size: 11, family: 'Inter, system-ui, sans-serif', weight: '500' },
                             padding: 10
                         }
                     },
@@ -77,14 +96,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         beginAtZero: true,
                         border: { display: false },
                         grid: { 
-                            color: '#f0f4f8',
+                            color: '#f1f5f9',
                             drawTicks: false 
                         },
                         ticks: { 
-                            color: '#697386', 
-                            font: { size: 11, family: '-apple-system, BlinkMacSystemFont, sans-serif' },
+                            color: '#94a3b8', 
+                            font: { size: 11, family: 'Inter, system-ui, sans-serif' },
                             padding: 12,
-                            stepSize: 1,
                             precision: 0
                         }
                     }

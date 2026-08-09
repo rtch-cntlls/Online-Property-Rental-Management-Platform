@@ -44,7 +44,7 @@
 
                             <div>
                                 @if($host->is_verified)
-                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 fw-medium px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-success border-opacity-25 fw-medium px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">
                                         Verified
                                     </span>
                                 @else

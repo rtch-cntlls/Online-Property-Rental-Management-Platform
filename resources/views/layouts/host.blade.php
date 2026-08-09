@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="{{ asset('css/host/calendar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/properties.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/reservation.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
 </head>
 <body>
     <div class="offcanvas-backdrop fade d-lg-none" id="sidebarBackdrop" style="display:none; z-index: 1055;"></div>
@@ -36,10 +37,10 @@
             $redPart = substr($siteName, -5);
         @endphp
     
-        <div class="d-flex align-items-center justify-content-between">
-            <a href="{{ route('host.dashboard') }}" class="app-sidebar-brand logo text-decoration-none flex-grow-1">
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="28" class="rounded me-1">
-                <span class="mb-0 text-dark">{{ $normalPart }}<span style="color: var(--panel-brand-accent);">{{ $redPart }}</span></span>
+        <div class="d-flex align-items-center justify-content-center">
+            <a href="{{ route('admin.dashboard') }}" class="app-sidebar-brand logo text-decoration-none flex-grow-1">
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="40" class="rounded me-1">
+                <span class="mb-0 brand-text">{{ $normalPart }}<span style="color: var(--sidebar-active-accent);">{{ $redPart }}</span></span>
             </a>
             <button type="button" class="btn-close d-lg-none shadow-none mb-3" id="sidebarCloseBtn" aria-label="Close"></button>
         </div>

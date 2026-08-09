@@ -7,7 +7,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0" style="font-size: 0.78rem;">
                 <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}" class="text-primary text-decoration-none">Dashboard</a></li>
-                <li class="breadcrumb-item">
+                {{-- <li class="breadcrumb-item">
                     @if(($host->hostProfile->status ?? '') === 'pending')
                         <a href="{{ route('admin.hosts.pending') }}" class="text-primary text-decoration-none">Hosts (Pending)</a>
                     @elseif(($host->hostProfile->status ?? '') === 'rejected')
@@ -15,7 +15,7 @@
                     @else
                         <a href="{{ route('admin.hosts.approved') }}" class="text-primary text-decoration-none">Hosts</a>
                     @endif
-                </li>
+                </li> --}}
                 <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">{{ $host->name }}</li>
             </ol>
         </nav>

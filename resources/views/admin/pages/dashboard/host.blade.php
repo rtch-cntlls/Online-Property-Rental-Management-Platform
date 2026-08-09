@@ -7,12 +7,6 @@
     <div>
         <div class="row align-items-center g-3 mb-3">
             <div class="col-12 col-md-7">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                    <span class="badge rounded-pill" style="background-color: rgba(223, 81, 46, 0.2); color: #df512e; border: 1px solid rgba(223, 81, 46, 0.3); font-size: 0.7rem; font-weight: 600; padding: 5px 12px;">
-                        Host Intelligence Engine
-                    </span>
-                    <span class="text-dark-50" style="font-size: 0.75rem;">• Real-time Audit</span>
-                </div>
                 <h3 class="fw-bold text-dark mb-1" style="font-size: 1.5rem; letter-spacing: -0.02em; font-family: Inter, system-ui, sans-serif;">
                     Host Analytics & Compliance
                 </h3>
@@ -30,9 +24,9 @@
                         </span>
                     </div>
 
-                    <div class="px-3 py-2 rounded-3 text-center" style="background-color: rgba(223, 81, 46, 0.12); border: 1px solid rgba(223, 81, 46, 0.25); min-width: 120px;">
-                        <span class="d-block text-uppercase fw-semibold" style="color: #f97316; font-size: 0.6rem; letter-spacing: 0.05em;">Compliance</span>
-                        <span class="fw-bold" style="color: #df512e; font-size: 1.15rem; font-variant-numeric: tabular-nums;">
+                    <div class="px-3 py-2 rounded-3 text-center" style="background-color: rgba(140, 188, 251, 0.508); min-width: 120px;">
+                        <span class="d-block text-uppercase fw-semibold" style="font-size: 0.6rem; letter-spacing: 0.05em;">Compliance</span>
+                        <span class="fw-bold" style="font-size: 1.15rem; font-variant-numeric: tabular-nums;">
                             {{ ($verified + $unverified) > 0 ? round(($verified / ($verified + $unverified)) * 100, 1) : 0 }}%
                         </span>
                     </div>
@@ -40,20 +34,20 @@
         </div>
     </div>
     <div class="row g-4 mb-4">
-        <div class="col-md-6 d-flex">
-            <div class="w-100 card border-0 shadow-sm" style="border-radius: 14px; background: #ffffff; border: 1px solid #f1f5f9 !important;">
+        <div class="col-md-12 d-flex">
+            <div class="w-100 card border-0 shadow-sm">
                 @include('admin.pages.dashboard.chart.verification')
             </div>
         </div>
-        <div class="col-md-6 d-flex">
-            <div class="w-100 card border-0 shadow-sm" style="border-radius: 14px; background: #ffffff; border: 1px solid #f1f5f9 !important;">
+        <div class="col-md-12 d-flex">
+            <div class="w-100 card border-0 shadow-sm">
                 @include('admin.pages.dashboard.chart.host-trends')
             </div>
         </div>
     </div>
     <div class="row g-4">
         <div class="col-12">
-            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 14px; background: #ffffff; border: 1px solid #f1f5f9 !important;">
+            <div class="card border-0 shadow-sm overflow-hidden">
                 @include('admin.pages.dashboard.chart.host-activity')
             </div>
         </div>

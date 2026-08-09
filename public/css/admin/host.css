@@ -1,0 +1,81 @@
+.hm-container { font-family: inherit; }
+.hm-card-shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important; }
+
+.hm-title { font-size: 1.35rem; color: #0f172a; letter-spacing: -0.025em; }
+.hm-subtitle { font-size: 0.83rem; color: #64748b; }
+.hm-badge-count { font-size: 0.72rem; background-color: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+.hm-metric-bar { border: 1px solid #e2e8f0; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.hm-metric-border { border-right: 1px solid #e2e8f0; }
+.hm-metric-label { font-size: 0.62rem; letter-spacing: 0.06em; color: #94a3b8; }
+.hm-metric-value { font-size: 0.95rem; color: #0f172a; }
+
+.hm-tab-bar { background-color: #f8fafc; border: 1px solid #e2e8f0; }
+.hm-tab-item { font-size: 0.78rem; color: #64748b; transition: all 0.15s ease-in-out; }
+.hm-tab-item:hover { color: #0f172a; }
+.hm-tab-active { background-color: #ffffff !important; color: #0f172a !important; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.hm-text-pending { color: #b45309 !important; }
+.hm-text-approved { color: #047857 !important; }
+.hm-text-rejected { color: #be123c !important; }
+
+.hm-dot { width: 6px; height: 6px; }
+.hm-dot-pending { background-color: #f59e0b; }
+.hm-dot-approved { background-color: #10b981; }
+.hm-dot-rejected { background-color: #f43f5e; }
+
+.hm-search-box { width: 260px; }
+.hm-search-icon { border-color: #cbd5e1 !important; color: #94a3b8; font-size: 0.8rem; }
+.hm-search-input { border-color: #cbd5e1 !important; font-size: 0.78rem; color: #1e293b; }
+.hm-btn-icon { border: 1px solid #cbd5e1 !important; color: #475569; font-size: 0.78rem; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.hm-btn-icon:hover { background-color: #f8fafc; }
+
+.hm-table { white-space: nowrap; }
+.hm-table thead tr { background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+.hm-table th { font-size: 0.67rem; letter-spacing: 0.06em; color: #64748b; }
+.hm-table tbody { border-top: 0; }
+.hm-table tbody tr { border-bottom: 1px solid #f1f5f9; transition: background-color 0.12s ease-in-out; }
+.hm-table tbody tr:hover { background-color: #f8fafc !important; }
+
+.hm-avatar { width: 36px; height: 36px; object-fit: cover; border-color: #e2e8f0 !important; }
+.hm-col-host { max-width: 200px; }
+.hm-link-primary { font-size: 0.83rem; color: #0f172a; }
+.hm-link-primary:hover { text-decoration: underline !important; }
+.hm-user-id { font-size: 0.7rem; color: #94a3b8; }
+.hm-email { font-size: 0.8rem; color: #334155; max-width: 220px; }
+.hm-phone { font-size: 0.72rem; color: #94a3b8; }
+.hm-prop-count { font-size: 0.74rem; background-color: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+.hm-date { font-size: 0.76rem; color: #475569; }
+
+.hm-status-badge { font-size: 0.71rem; font-weight: 600; }
+.hm-badge-approved { background-color: #ecfdf5; color: #047857; border-color: #a7f3d0 !important; }
+.hm-badge-pending { background-color: #fffbeb; color: #b45309; border-color: #fde68a !important; }
+.hm-badge-rejected { background-color: #fff1f2; color: #be123c; border-color: #fecdd3 !important; }
+.hm-badge-default { background-color: #f8fafc; color: #475569; border-color: #cbd5e1 !important; }
+
+.hm-btn-approve { font-size: 0.74rem; color: #047857; background-color: #ecfdf5; border: 1px solid #a7f3d0 !important; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.hm-btn-approve:hover { background-color: #d1fae5; color: #065f46; }
+.hm-btn-details { font-size: 0.74rem; color: #334155; border: 1px solid #cbd5e1 !important; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.hm-btn-details:hover { background-color: #f8fafc; color: #0f172a; }
+
+.hm-empty-icon-wrap { width: 48px; height: 48px; background-color: #f1f5f9; }
+.hm-empty-icon { font-size: 1.25rem; color: #94a3b8; }
+.hm-empty-title { font-size: 0.88rem; color: #1e293b; }
+.hm-empty-text { max-width: 320px; font-size: 0.76rem; color: #64748b; }
+.hm-btn-reset { font-size: 0.76rem; border: 1px solid #cbd5e1 !important; color: #334155; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.hm-btn-reset:hover { background-color: #f8fafc; }
+
+.hm-pagination-footer { border-top: 1px solid #e2e8f0; }
+.hm-pagination-info { font-size: 0.73rem; color: #64748b; }
+.hm-pagination .pagination { margin-bottom: 0 !important; gap: 4px; }
+.hm-pagination .page-item .page-link { 
+    padding: 0.25rem 0.6rem !important; 
+    font-size: 0.74rem !important; 
+    border-radius: 6px !important; 
+    color: #475569 !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+}
+.hm-pagination .page-item.active .page-link {
+    background-color: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}

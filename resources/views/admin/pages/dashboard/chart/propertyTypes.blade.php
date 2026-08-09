@@ -1,5 +1,5 @@
-<div class="card border-0 w-100 rounded-3 shadow-xs" style="border: 1px solid #e2e8f0 !important; background-color: #ffffff;">
-    <div class="card-header bg-white border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+<div class="w-100">
+    <div class="pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
                 <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    <div class="card-body py-3 px-4">
+    <div class="py-3 px-4">
         <div class="row align-items-center g-3">
             <div class="col-md-5">
                 <div class="position-relative mx-auto" style="height: 190px; width: 100%; max-width: 220px;">

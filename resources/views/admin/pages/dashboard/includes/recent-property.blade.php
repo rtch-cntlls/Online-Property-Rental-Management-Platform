@@ -3,7 +3,7 @@
         <h6 class="fw-bold text-dark mb-1" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
             Recent Properties Added
         </h6>
-        <p class="text-muted mb-0" style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.775rem;">
+        <p class="text-muted mb-0" style=" font-size: 0.775rem;">
             Latest real estate workspace listings indexed on the platform
         </p>
     </div>
@@ -18,7 +18,7 @@
 <div class="row g-3">
     @forelse($recentProperties as $property)
         <div class="col-md-4">
-            <div class="card border-0 h-100 rounded-3 shadow-sm overflow-hidden" style="border: 1px solid #e2e8f0 !important; background-color: #ffffff;">
+            <div class="h-100 overflow-hidden">
                 
                 <div class="bg-light d-flex align-items-center justify-content-center border-bottom position-relative" style="height: 140px; border-color: #f0f4f8 !important;">
                     @if($property->images && $property->images->count() >= 1)
@@ -26,7 +26,7 @@
                     @else
                         <div class="text-center" style="opacity: 0.35;">
                             <i class="bi bi-house-door fs-2 text-secondary"></i>
-                            <p class="mb-0 fw-medium" style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.725rem; margin-top: 2px;">No preview file</p>
+                            <p class="mb-0 fw-medium" style=" font-size: 0.725rem; margin-top: 2px;">No preview file</p>
                         </div>
                     @endif
 
@@ -36,7 +36,7 @@
                         </span>
                     </div>
                 </div>
-                <div class="card-body p-3 d-flex flex-column justify-content-between" style="font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
+                <div class="p-3 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="text-muted" style="font-size: 0.7rem !important;">
@@ -77,7 +77,7 @@
         <div class="col-12">
             <div class="text-center py-5 rounded-3 border bg-white" style="border-color: #e2e8f0 !important;">
                 <i class="bi bi-house-exclamation text-muted opacity-50" style="font-size: 1.75rem;"></i>
-                <p class="text-muted fw-medium mt-2 mb-0" style="font-size: 0.8rem; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">No properties have been listed yet.</p>
+                <p class="text-muted fw-medium mt-2 mb-0" style="font-size: 0.8rem; ">No properties have been listed yet.</p>
             </div>
         </div>
     @endforelse

@@ -87,10 +87,9 @@ Route::prefix('admin')->group(function () {
         Route::get('Overview', [DashboardController::class, 'index'])->name('admin.dashboard');
         Route::get('Hosts', [DashboardController::class, 'hostAnalytics'])->name('admin.host');
         
-        Route::get('hosts/pending', [HostController::class, 'pending'])->name('admin.hosts.pending');
-        Route::get('hosts/approved', [HostController::class, 'approved'])->name('admin.hosts.approved');
-        Route::get('hosts/rejected', [HostController::class, 'rejected'])->name('admin.hosts.rejected');
-        Route::post('/hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
+        Route::get('hosts', [HostController::class, 'index'])->name('admin.hosts.index');
+        Route::post('hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
+        Route::post('hosts/{id}/reject', [HostController::class, 'reject'])->name('admin.hosts.reject');
         Route::get('hosts/{id}', [HostController::class, 'show'])->name('admin.hosts.show');
 
         Route::get('properties', [PropertyController::class, 'index'])->name('admin.properties.index');

@@ -8,13 +8,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const verifiedTrend = JSON.parse(canvas.dataset.verifiedTrend || '[]');
         const unverifiedTrend = JSON.parse(canvas.dataset.unverifiedTrend || '[]');
 
-        const verifiedGrad = ctx.createLinearGradient(0, 0, 0, 260);
-        verifiedGrad.addColorStop(0, 'rgba(223, 81, 46, 0.18)');
-        verifiedGrad.addColorStop(1, 'rgba(223, 81, 46, 0.0)');
+        const verifiedGrad = ctx.createLinearGradient(0, 0, 0, 240);
+        verifiedGrad.addColorStop(0, '#3182ce');
+        verifiedGrad.addColorStop(1, 'rgba(49, 130, 206, 0.0)');
 
-        const unverifiedGrad = ctx.createLinearGradient(0, 0, 0, 260);
-        unverifiedGrad.addColorStop(0, 'rgba(148, 163, 184, 0.12)');
-        unverifiedGrad.addColorStop(1, 'rgba(148, 163, 184, 0.0)');
+        const unverifiedGrad = ctx.createLinearGradient(0, 0, 0, 240);
+        unverifiedGrad.addColorStop(0, '#3182ce');
+        unverifiedGrad.addColorStop(1, '#2b6cb0');
 
         new Chart(ctx, {
             type: 'line',
@@ -24,17 +24,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     {
                         label: 'Verified Accounts',
                         data: verifiedTrend,
-                        borderColor: '#df512e',
+                        borderColor: '#3182ce',
                         backgroundColor: verifiedGrad,
-                        borderWidth: 2.5,
+                        borderWidth: 0,
                         fill: true,
-                        tension: 0.4,
-                        pointRadius: 3,
-                        pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#df512e',
-                        pointBorderWidth: 2,
+                        tension: 0.35,
+                        pointRadius: 0,
                         pointHoverRadius: 6,
-                        pointHoverBackgroundColor: '#df512e',
+                        pointHoverBackgroundColor: '#3182ce',
                         pointHoverBorderColor: '#ffffff',
                         pointHoverBorderWidth: 2,
                         pointHitRadius: 16
@@ -45,13 +42,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         borderColor: '#94a3b8',
                         backgroundColor: unverifiedGrad,
                         borderWidth: 2,
-                        borderDash: [5, 5],
+                        borderDash: [4, 4],
                         fill: true,
-                        tension: 0.4,
-                        pointRadius: 2,
-                        pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#94a3b8',
-                        pointBorderWidth: 1.5,
+                        tension: 0.35,
+                        pointRadius: 0,
                         pointHoverRadius: 5,
                         pointHoverBackgroundColor: '#94a3b8',
                         pointHoverBorderColor: '#ffffff',
@@ -64,24 +58,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: {
-                    padding: {
-                        top: 10,
-                        bottom: 0,
-                        left: 4,
-                        right: 4
-                    }
+                    padding: { top: 10, bottom: 0, left: 0, right: 0 }
                 },
                 plugins: {
-                    legend: {
-                        display: false
-                    },
+                    legend: { display: false },
                     tooltip: {
                         mode: 'index',
                         intersect: false,
                         backgroundColor: '#0f172a',
-                        titleColor: '#f8fafc',
+                        titleColor: '#ffffff',
                         bodyColor: '#e2e8f0',
-                        padding: { top: 8, bottom: 8, left: 12, right: 12 },
+                        padding: 12,
                         cornerRadius: 8,
                         titleFont: { size: 12, family: 'Inter, system-ui, sans-serif', weight: '600' },
                         bodyFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
@@ -89,7 +76,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         boxWidth: 8,
                         boxHeight: 8,
                         boxPadding: 4,
-                        usePointStyle: true,
                         callbacks: {
                             label: (context) => ` ${context.dataset.label}: ${context.raw.toLocaleString()} accounts`
                         }
@@ -118,9 +104,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 },
                 interaction: {
-                    mode: 'nearest',
-                    axis: 'x',
+                    mode: 'index',
                     intersect: false
+                },
+                animation: {
+                    duration: 800,
+                    easing: 'easeOutQuart'
                 }
             }
         });
