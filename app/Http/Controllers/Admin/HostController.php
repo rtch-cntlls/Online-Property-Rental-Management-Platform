@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Property;
+use App\Models\HostProfile;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\HostApprovedMail;
+use Carbon\Carbon;
 
 class HostController extends Controller
 {
@@ -33,7 +35,78 @@ class HostController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.pages.hosts.index', compact('hosts', 'status', 'search'));
+        $now = Carbon::now();
+        $startOfCurrentMonth = $now->copy()->startOfMonth();
+        $startOfLastMonth    = $now->copy()->subMonth()->startOfMonth();
+        $endOfLastMonth      = $now->copy()->subMonth()->endOfMonth();
+
+        $approvedTotal = HostProfile::where('status', 'approved')->count();
+        $approvedCurrent = HostProfile::where('status', 'approved')
+            ->where('updated_at', '>=', $startOfCurrentMonth)
+            ->count();
+        $approvedLast = HostProfile::where('status', 'approved')
+            ->whereBetween('updated_at', [$startOfLastMonth, $endOfLastMonth])
+            ->count();
+        $approvedGrowth = $this->calculateGrowthRate($approvedCurrent, $approvedLast);
+
+        $pendingTotal = HostProfile::where('status', 'pending')->count();
+        $pendingCurrent = HostProfile::where('status', 'pending')
+            ->where('created_at', '>=', $startOfCurrentMonth)
+            ->count();
+        $pendingLast = HostProfile::where('status', 'pending')
+            ->whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])
+            ->count();
+        $pendingGrowth = $this->calculateGrowthRate($pendingCurrent, $pendingLast);
+
+        $rejectedTotal = HostProfile::where('status', 'rejected')->count();
+        $rejectedCurrent = HostProfile::where('status', 'rejected')
+            ->where('updated_at', '>=', $startOfCurrentMonth)
+            ->count();
+        $rejectedLast = HostProfile::where('status', 'rejected')
+            ->whereBetween('updated_at', [$startOfLastMonth, $endOfLastMonth])
+            ->count();
+        $rejectedGrowth = $this->calculateGrowthRate($rejectedCurrent, $rejectedLast);
+
+        $cards = [
+            [
+                'title'        => 'Approved Hosts',
+                'value'        => number_format($approvedTotal),
+                'icon'         => 'bi-person-check-fill',
+                'icon_class'   => 'app-icon-success',
+                'growth'       => abs($approvedGrowth),
+                'growth_class' => $approvedGrowth >= 0 ? 'app-growth-up' : 'app-growth-down',
+                'growth_icon'  => $approvedGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
+            ],
+            [
+                'title'        => 'Pending Review',
+                'value'        => number_format($pendingTotal),
+                'icon'         => 'bi-hourglass-split',
+                'icon_class'   => 'app-icon-warning',
+                'growth'       => abs($pendingGrowth),
+                'growth_class' => $pendingGrowth <= 0 ? 'app-growth-up' : 'app-growth-down',
+                'growth_icon'  => $pendingGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
+            ],
+            [
+                'title'        => 'Rejected Applications',
+                'value'        => number_format($rejectedTotal),
+                'icon'         => 'bi-person-x-fill',
+                'icon_class'   => 'app-icon-danger',
+                'growth'       => abs($rejectedGrowth),
+                'growth_class' => $rejectedGrowth <= 0 ? 'app-growth-up' : 'app-growth-down',
+                'growth_icon'  => $rejectedGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
+            ],
+        ];
+
+        return view('admin.pages.hosts.index', compact('hosts', 'status', 'search', 'cards'));
+    }
+
+    private function calculateGrowthRate($current, $previous)
+    {
+        if ($previous == 0) {
+            return $current > 0 ? 100 : 0;
+        }
+
+        return round((($current - $previous) / $previous) * 100, 1);
     }
 
     public function show($id)
@@ -65,7 +138,7 @@ class HostController extends Controller
         Mail::to($host->email)->send(new HostApprovedMail($host));
 
         return redirect()->back()->with('success', 'Host approved and email sent successfully.');
-    }  
+    }   
 
     public function reject($id)
     {
