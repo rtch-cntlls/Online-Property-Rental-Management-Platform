@@ -1,5 +1,5 @@
-<div class="w-100 rounded-3 shadow-xs">
-    <div class="pt-4 px-4 pb-2 d-flex justify-content-between align-items-start">
+<div class="w-100 rounded-3">
+    <div class=" d-flex justify-content-between align-items-start">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
                 <h6 class="fw-bold mb-0" style="color: #0f172a; font-size: 0.95rem; letter-spacing: -0.01em; ">

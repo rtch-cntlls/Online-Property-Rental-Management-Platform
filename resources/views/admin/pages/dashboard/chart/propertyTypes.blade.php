@@ -1,5 +1,5 @@
 <div class="w-100">
-    <div class="pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+    <div class="d-flex justify-content-between align-items-center">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
                 <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -26,7 +26,7 @@
     <div class="py-3 px-4">
         <div class="row align-items-center g-3">
             <div class="col-md-5">
-                <div class="position-relative mx-auto" style="height: 190px; width: 100%; max-width: 220px;">
+                <div class="position-relative mx-auto" style="height: 250px; width: 100%; max-width: 250px;">
                     <canvas id="propertyTypesChart"
                             data-labels='@json($propertyTypes)'
                             data-values='@json($propertyTypeCounts)'></canvas>

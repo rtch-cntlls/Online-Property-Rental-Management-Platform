@@ -73,9 +73,6 @@
                 <a class="sidebar-nav-link {{ request()->routeIs('admin.profile.index') ? 'active' : '' }}" href="{{ route('admin.profile.index') }}">
                     <i class="bi bi-person-circle"></i> <span>Profile Settings</span>
                 </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.password') ? 'active' : '' }}" href="{{ route('admin.password') }}">
-                    <i class="bi bi-key-fill"></i> <span>Change Password</span>
-                </a>
                 <a class="sidebar-nav-link {{ request()->routeIs('admin.settings.index') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
                     <i class="bi bi-sliders2-vertical"></i> <span>Site Settings</span>
                 </a>

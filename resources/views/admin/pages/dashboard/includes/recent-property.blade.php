@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center justify-content-between mt-3 px-1 mb-3">
+<div class="d-flex align-items-center justify-content-between mb-3">
     <div>
         <h6 class="fw-bold text-dark mb-1" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
             Recent Properties Added
@@ -17,8 +17,8 @@
 
 <div class="row g-3">
     @forelse($recentProperties as $property)
-        <div class="col-md-4">
-            <div class="h-100 overflow-hidden">
+        <div class="col-md-3">
+            <div class="h-100 overflow-hidden border rounded-4">
                 
                 <div class="bg-light d-flex align-items-center justify-content-center border-bottom position-relative" style="height: 140px; border-color: #f0f4f8 !important;">
                     @if($property->images && $property->images->count() >= 1)

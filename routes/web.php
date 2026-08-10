@@ -98,7 +98,6 @@ Route::prefix('admin')->group(function () {
         Route::get('profile', [ProfileController::class, 'index'])->name('admin.profile.index');
         Route::post('profile/update', [ProfileController::class, 'update'])->name('admin.profile.update');
         Route::post('profile/update-image', [ProfileController::class, 'updateImage'])->name('admin.profile.updateImage');
-        Route::get('change-password', [ProfileController::class, 'password'])->name('admin.password');
         Route::post('profile/update-password', [ProfileController::class, 'updatePassword'])->name('admin.profile.updatePassword');
         
         Route::get('settings', [SettingsController::class, 'index'])->name('admin.settings.index');

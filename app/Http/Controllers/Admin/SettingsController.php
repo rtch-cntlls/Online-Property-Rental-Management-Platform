@@ -20,8 +20,6 @@ class SettingsController extends Controller
         $data = $request->validate([
             'site_name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
-            'contact_email' => 'nullable|email|max:255',
-            'contact_phone' => 'nullable|string|max:20',
             'site_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'favicon' => 'nullable|image|mimes:png,ico|max:1024',
         ]);

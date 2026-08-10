@@ -3,7 +3,7 @@
     --sidebar-border: #f1f5f9;
     --sidebar-text: #64748b;
     --sidebar-text-hover: #0f172a;
-    --sidebar-active-bg: #f8fafc;
+    --sidebar-active-bg: #e8e8e8;
     --sidebar-active-text: #1a64fa;
     --sidebar-active-accent: #1a64fa;
     
@@ -76,7 +76,7 @@ body {
     padding: 0.65rem 0.75rem;
     border-radius: 8px;
     font-size: 0.85rem;
-    font-weight: 500;
+
     color: var(--sidebar-text);
     text-decoration: none;
     transition: all 0.15s ease-in-out;
@@ -99,8 +99,8 @@ body {
 
 .sidebar-nav-link.active {
     background-color: var(--sidebar-active-bg);
-    color: var(--sidebar-active-text);
-    box-shadow: inset 3px 0 0 0 var(--sidebar-active-accent);
+    color: black;
+    font-weight: 500;
 }
 
 .sidebar-nav-link.active i {
