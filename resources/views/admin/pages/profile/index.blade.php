@@ -27,13 +27,13 @@
 
     <div class="row g-4">
         <div class="col-lg-4">
-            <div class="card border-0 rounded-3 bg-white shadow-sm mb-4">
+            <div class="card border-0 rounded bg-white shadow-sm mb-4">
                 <div class="card-body p-4 text-center">
                     <form action="{{ route('admin.profile.updateImage') }}" method="POST" enctype="multipart/form-data" id="avatarForm">
                         @csrf
                         <div class="position-relative d-inline-block mb-3">
                             <img src="{{ $admin->profile_image ? asset('admins/' . $admin->profile_image) : asset('images/NewLogo.png') }}" 
-                                 alt="{{ $admin->name }}"  width="130" height="130"
+                                 alt="{{ $admin->name }}"  width="126" height="126"
                                  class="rounded-circle border object-fit-cover"
                                  id="avatarPreview">
                             
@@ -72,84 +72,65 @@
         </div>
 
         <div class="col-lg-8">
-            <div class="card border-0 rounded-3 bg-white shadow-sm">
-                <div class="card-header bg-white border-bottom py-3 px-4">
-                    <h6 class="fw-bold text-dark m-0 app-card-header-title">Personal Details</h6>
+            <div class="card border-0 shadow-sm rounded bg-white overflow-hidden">
+                <div class="card-header bg-white border-bottom border-light px-4 py-3 d-flex align-items-center gap-2">
+                    <i class="bi bi-person-badge text-primary fs-5"></i>
+                    <h6 class="fw-semibold text-dark m-0">Personal Details</h6>
                 </div>
                 <div class="card-body p-4">
-                    <form action="{{ route('admin.profile.update') }}" method="POST" id="profileForm">
+                    <form action="{{ route('admin.profile.update') }}" method="POST" id="profileForm" class="needs-validation" novalidate>
                         @csrf
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label for="name" class="form-label fw-semibold app-label mb-1">Full Name</label>
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text bg-white text-secondary border-end-0 ps-2 app-input-icon">
-                                        <i class="bi bi-person"></i>
-                                    </span>
-                                    <input type="text" 
-                                           class="form-control border-start-0 ps-1 shadow-none app-form-input @error('name') is-invalid @enderror" 
-                                           id="name" 
-                                           name="name" 
-                                           value="{{ old('name', $admin->name) }}" 
-                                           placeholder="e.g. John Doe" 
-                                           required>
-                                </div>
+                                <label for="name" class="form-label fw-medium text-dark small mb-1">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" 
+                                       class="form-control shadow-none @error('name') is-invalid @enderror" 
+                                       id="name" 
+                                       name="name" 
+                                       value="{{ old('name', $admin->name) }}" 
+                                       placeholder="e.g. John Doe" 
+                                       required>
                                 @error('name')
-                                    <div class="invalid-feedback d-block app-invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-6">
-                                <label for="email" class="form-label fw-semibold app-label mb-1">Email Address</label>
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text bg-white text-secondary border-end-0 ps-2 app-input-icon">
-                                        <i class="bi bi-envelope"></i>
-                                    </span>
-                                    <input type="email" 
-                                           class="form-control border-start-0 ps-1 shadow-none app-form-input @error('email') is-invalid @enderror" 
-                                           id="email" 
-                                           name="email" 
-                                           value="{{ old('email', $admin->email) }}" 
-                                           placeholder="admin@domain.com" 
-                                           required>
-                                </div>
+                                <label for="email" class="form-label fw-medium text-dark small mb-1">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" 
+                                       class="form-control shadow-none @error('email') is-invalid @enderror" 
+                                       id="email" 
+                                       name="email" 
+                                       value="{{ old('email', $admin->email) }}" 
+                                       placeholder="admin@domain.com" 
+                                       required>
                                 @error('email')
-                                    <div class="invalid-feedback d-block app-invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-6">
-                                <label for="phone" class="form-label fw-semibold app-label mb-1">Phone Number</label>
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text bg-white text-secondary border-end-0 ps-2 app-input-icon">
-                                        <i class="bi bi-telephone"></i>
-                                    </span>
-                                    <input type="text" 
-                                           class="form-control border-start-0 ps-1 shadow-none app-form-input @error('phone') is-invalid @enderror" 
-                                           id="phone" 
-                                           name="phone" 
-                                           value="{{ old('phone', $admin->phone) }}" 
-                                           placeholder="+63 9XX XXX XXXX">
-                                </div>
+                                <label for="phone" class="form-label fw-medium text-dark small mb-1">Phone Number</label>
+                                <input type="text" 
+                                       class="form-control shadow-none @error('phone') is-invalid @enderror" 
+                                       id="phone" 
+                                       name="phone" 
+                                       value="{{ old('phone', $admin->phone) }}" 
+                                       placeholder="+63 9XX XXX XXXX">
                                 @error('phone')
-                                    <div class="invalid-feedback d-block app-invalid-feedback">{{ $message }}</div>
+                                    <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold app-label mb-1">Account Role</label>
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text bg-light text-secondary border-end-0 ps-2 app-input-icon">
-                                        <i class="bi bi-shield-check"></i>
-                                    </span>
-                                    <input type="text" class="form-control border-start-0 ps-1 bg-light text-secondary app-form-input" value="Super Administrator" readonly>
-                                </div>
+                                <label class="form-label fw-medium text-dark small mb-1">Account Role</label>
+                                <input type="text" class="form-control bg-light text-muted shadow-none" value="Super Administrator" readonly>
                             </div>
 
                             <div class="col-12 mt-4">
-                                <div class="p-3 rounded-2 d-flex align-items-start gap-2 app-info-box">
-                                    <i class="bi bi-info-circle-fill text-primary mt-0 app-info-box-icon"></i>
-                                    <div class="small">
+                                <div class="p-3 rounded-3 bg-light-subtle border border-light d-flex align-items-start gap-2">
+                                    <i class="bi bi-shield-check text-primary fs-5 mt-n1"></i>
+                                    <div class="small text-secondary">
                                         Your email address serves as your system login credential. Ensure your phone number is updated for account recovery and critical system alerts.
                                     </div>
                                 </div>

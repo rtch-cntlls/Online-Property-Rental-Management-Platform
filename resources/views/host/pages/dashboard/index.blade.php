@@ -3,7 +3,7 @@
 @section('title', 'Host Dashboard')
 
 @section('content')
-<div class="">
+<div class="container-fluid">
     <div class="row g-4">
         <div class="col-12 col-lg-8">
             <div class="bg-light mb-4 border-0 rounded-0 shadow-xs p-2">

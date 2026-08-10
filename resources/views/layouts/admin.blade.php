@@ -60,6 +60,9 @@
     
             <div class="sidebar-group-label">Management</div>
             <div class="sidebar-nav-list mb-2">
+                <a class="sidebar-nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+                    <i class="bi bi-people-fill"></i> <span>Users Directory</span>
+                </a>
                 <a class="sidebar-nav-link {{ request()->routeIs('admin.properties.index') ? 'active' : '' }}" href="{{ route('admin.properties.index') }}">
                     <i class="bi bi-building"></i> <span>Properties List</span>
                 </a>
