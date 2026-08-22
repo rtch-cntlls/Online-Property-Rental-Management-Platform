@@ -1,5 +1,5 @@
 <section id="properties" class="py-5 bg-white">
-    <div class="container">
+    <div class="container px-md-5">
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
                 <h3 class="fw-bold text-dark mb-1 tracking-tight" style="font-size: 1.75rem; letter-spacing: -0.5px;">Latest Properties</h3>
@@ -23,7 +23,7 @@
                     <a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none property-card-wrapper d-block h-100">
                         <div class="card h-100 border-0 bg-transparent">
                             
-                            <div class="position-relative overflow-hidden rounded-4 mb-2 shadow-sm aspect-ratio-box" style="aspect-ratio: 1 / 1; background-color: #f3f4f6;">
+                            <div class="position-relative overflow-hidden rounded-2 mb-2 shadow-sm aspect-ratio-box" style="aspect-ratio: 1 / 1; background-color: #f3f4f6;">
                                 @if($property->images->isNotEmpty())
                                     <img src="{{ asset($property->images->first()->image_path) }}" 
                                          class="w-100 h-100 object-fit-cover property-card-img" 

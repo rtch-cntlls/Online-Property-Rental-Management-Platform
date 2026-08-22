@@ -16,7 +16,7 @@
 <body class="bg-white text-dark" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
 
     <nav class="navbar navbar-expand-lg bg-white fixed-top py-3" style="border-bottom: 1px solid rgba(0, 0, 0, 0.06); backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.95) !important;">
-        <div class="container">
+        <div class="container  px-md-5">
             <a class="navbar-brand fw-bold text-dark d-flex align-items-center logo gap-2" href="{{ url('/') }}" style="letter-spacing: -0.5px;">
                 @php
                     $logoPath = $siteSettings && $siteSettings->site_logo 
@@ -29,10 +29,10 @@
                     $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
                     $redPart = substr($siteName, -5);
                 @endphp
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="60" height="50" style="object-fit: contain;">
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="45" height="50" style="object-fit: contain;">
                 <div class="d-flex flex-column lh-1">
-                    <span class="fw-extrabold text-dark fs-5">{{ $normalPart }}<span>{{ $redPart }}</span></span>
-                    <small class="mt-1 fw-normal" style="font-size: 14px; letter-spacing: 0.05em;">Property Rental Marketplace</small>
+                    <span class="text-brand">{{ $normalPart }}<span>{{ $redPart }}</span></span>
+                    <small class="mt-1 fw-normal font-monospace text-uppercase" style="font-size: 0.8rem;">Property Rental Marketplace</small>
                 </div>
             </a>
 
@@ -44,13 +44,13 @@
                 <ul class="navbar-nav gap-2 gap-lg-4 align-items-lg-center mx-auto my-3 my-lg-0">
                     <li class="nav-item">
                         <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ url('/') }}">
-                            <img src="{{ asset('images/home.png') }}" alt="Home" width="22" height="22">
+                            <img src="{{ asset('images/home.png') }}" alt="Home" width="20" height="20">
                             <span>Home</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ route('guest.properties.index') }}">
-                            <img src="{{ asset('images/property.png') }}" alt="Properties" width="22" height="22">
+                            <img src="{{ asset('images/property.png') }}" alt="Properties" width="20" height="20">
                             <span>Properties</span>
                         </a>
                     </li>
@@ -158,10 +158,12 @@
                     @endauth
 
                     @guest
-                        <div class="d-flex flex-column flex-lg-row gap-2 w-100">
-                            <a href="{{ route('guest.login') }}" class="btn btn-link text-decoration-none text-secondary btn-sm px-3 text-start text-lg-center">Login</a>
-                            <a href="{{ route('guest.register') }}" class="btn btn-orange btn-sm rounded-0 text-center">
-                                Sign Up
+                        <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 w-100">
+                            <a href="{{ route('guest.login') }}" class="btn btn-outline-dark btn-sm px-4 fw-semibold text-center transition-all shadow-none">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                            </a>
+                            <a href="{{ route('guest.register') }}" class="btn btn-primary btn-sm px-4 fw-semibold text-center transition-all shadow-sm">
+                                <i class="bi bi-person-plus me-1"></i> Sign Up
                             </a>
                         </div>
                     @endguest
@@ -229,7 +231,7 @@
                         <form class="d-flex position-relative align-items-center">
                             <input type="email" class="form-control text-white rounded-pill ps-4 py-2 shadow-none" 
                                    placeholder="Your operational email" style="background: #0a0a0a; border: 1px solid #262626; font-size: 0.85rem; padding-right: 80px;">
-                            <button class="btn btn-orange rounded-pill px-3 py-1.5 position-absolute end-0 me-1 fw-semibold small shadow-sm" 
+                            <button class="btn btn-primary rounded-pill px-3 py-1.5 position-absolute end-0 me-1 fw-semibold small shadow-sm" 
                                     style="font-size: 0.8rem;">
                                 Join
                             </button>

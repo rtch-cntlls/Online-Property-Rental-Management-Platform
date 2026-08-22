@@ -25,10 +25,10 @@
                     $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
                     $redPart = substr($siteName, -5);
                 @endphp
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="60" height="50" style="object-fit: contain;">
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="45" height="50" style="object-fit: contain;">
                 <div class="d-flex flex-column lh-1">
-                    <span class="fw-extrabold text-dark fs-5">{{ $normalPart }}<span>{{ $redPart }}</span></span>
-                    <small class="mt-1" style="font-size: 15px; letter-spacing: 0.05em;">Property Rental Marketplace</small>
+                    <span class="text-brand">{{ $normalPart }}<span>{{ $redPart }}</span></span>
+                    <small class="mt-1 fw-normal font-monospace text-uppercase" style="font-size: 0.8rem;">Property Rental Marketplace</small>
                 </div>
             </a>
 

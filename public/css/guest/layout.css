@@ -1,31 +1,29 @@
+
 @font-face {
     font-family: 'font';
     src: url('/font/font.ttf');
 }
-.btn-orange{
-    background-color:  #df512e;
+.btn-primary{
+    background-color:  #1f8bff;
     color: white;
-}
-.btn-orange:hover{
-    background-color:  #f7f7f7;
-    color: rgb(0, 0, 0);
 }
 
 .text-orange{
     color: #df512e;
 }
-.logo span{
+.text-brand{
     color: #0f62ab;
-    font-family: 'font';
-    font-size: 20px;
+    font-family: font;
+    font-size: 15px;
 }
 .modern-link {
     position: relative;
     padding-bottom: 3px;
     transition: color 0.3s ease;
+    font-size: 1rem;
 }
 .modern-link:hover {
-    color: #df512e !important;
+    color: #2e57df !important;
 }
 .modern-link::after {
     content: "";
@@ -34,7 +32,7 @@
     bottom: -2px;
     width: 0%;
     height: 2px;
-    background-color: #df512e;;
+    background-color: #2e66df;;
     transition: width 0.3s ease;
 }
 .modern-link:hover::after {

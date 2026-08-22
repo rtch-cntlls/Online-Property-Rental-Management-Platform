@@ -21,8 +21,7 @@ body {
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
-    border-radius: 16px;
+    border-radius: 10px;
 }
 
 .filter-input-wrapper {
@@ -57,7 +56,8 @@ body {
     z-index: 0;
     top: 0;
     left: 0;
-    background: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85') no-repeat right center;
+    background: linear-gradient(90deg, rgb(234, 234, 234) 0%, rgba(255, 255, 255, 0.548) 40%, rgba(255, 255, 255, 0.192) 70%), 
+                url('../../images/hero/hero.avif') no-repeat right center;
     background-size: cover;
 }
 
@@ -66,22 +66,23 @@ body {
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    font-size: clamp(1.5rem, 4.5vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.03em;
 }
 
 .hero-gradient-text {
-    background: linear-gradient(135deg, #d25100 30%, #000000 100%);
+    background: linear-gradient(135deg, #1f8bff 30%, #000000 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .hero-subtitle {
-    font-size: 1.25rem;
+    font-size: 1rem;
     line-height: 1.7;
     max-width: 520px;
-    font-weight: 300;
+    text-align: justify;
+    text-justify: inter-word;
 }
 
 .hero-btn-text {
