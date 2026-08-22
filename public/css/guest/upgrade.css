@@ -1,0 +1,91 @@
+.upgrade-account-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.153);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.upgrade-account-section .container {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.upgrade-account-section .upgrade-image-container {
+    max-height: 340px;
+}
+
+.upgrade-account-section .upgrade-img {
+    min-height: 280px;
+    max-height: 340px;
+}
+
+.upgrade-account-section .upgrade-badge {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.upgrade-account-section .upgrade-title {
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+    font-size: 1.85rem;
+    line-height: 1.2;
+}
+
+.upgrade-account-section .upgrade-title-highlight {
+    color: #212529;
+    border-bottom: 2px solid #42a0ff;
+    padding-bottom: 0.25rem;
+}
+
+.upgrade-account-section .upgrade-desc {
+    color: #4b5563 !important;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.upgrade-account-section .upgrade-steps-container {
+    border-color: #dee2e6 !important;
+}
+
+@media (min-width: 992px) {
+    .upgrade-account-section .upgrade-step-item:not(:last-child) {
+        border-right: 1px solid #dee2e6;
+    }
+}
+
+.upgrade-account-section .upgrade-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #212529;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    margin-bottom: 0.75rem;
+    flex-shrink: 0;
+}
+
+.upgrade-account-section .upgrade-item-title {
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.5rem;
+}
+
+.upgrade-account-section .upgrade-item-text {
+    color: #4b5563 !important;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}

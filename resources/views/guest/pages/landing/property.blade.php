@@ -1,4 +1,4 @@
-<section id="properties" class="py-5 bg-white">
+<section id="properties" class="py-5">
     <div class="container px-md-5">
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>

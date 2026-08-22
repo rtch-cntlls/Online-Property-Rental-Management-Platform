@@ -1,30 +1,88 @@
-
 @font-face {
     font-family: 'font';
     src: url('/font/font.ttf');
 }
-.btn-primary{
-    background-color:  #1f8bff;
+
+.app-body-font {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Compact Navbar Overrides */
+.compact-navbar {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.brand-logo-img {
+    object-fit: contain;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+}
+
+.custom-toggler-icon {
+    width: 22px; 
+    height: 22px;
+}
+
+.account-role-label {
+    font-size: 11px; 
+    letter-spacing: 0.3px; 
+    text-transform: uppercase;
+}
+
+.account-email-label {
+    font-size: 11px;
+}
+
+.dropdown-cursor-toggle {
+    cursor: pointer;
+}
+
+.dropdown-arrow-icon {
+    font-size: 0.7rem;
+}
+
+.user-dropdown-menu {
+    min-width: 290px; 
+    border-radius: 12px;
+}
+
+.main-content-wrapper {
+    padding-top: 3.8rem;
+}
+
+/* Colors & Buttons */
+.btn-primary {
+    background-color: #1f8bff;
     color: white;
 }
 
-.text-orange{
+.text-orange {
     color: #df512e;
 }
-.text-brand{
+
+.text-brand {
     color: #0f62ab;
     font-family: font;
-    font-size: 15px;
+    font-size: 14px;
 }
+
 .modern-link {
     position: relative;
-    padding-bottom: 3px;
+    padding-bottom: 2px;
     transition: color 0.3s ease;
-    font-size: 1rem;
+    font-size: 0.95rem;
 }
+
 .modern-link:hover {
     color: #2e57df !important;
 }
+
 .modern-link::after {
     content: "";
     position: absolute;
@@ -32,14 +90,15 @@
     bottom: -2px;
     width: 0%;
     height: 2px;
-    background-color: #2e66df;;
+    background-color: #2e66df;
     transition: width 0.3s ease;
 }
+
 .modern-link:hover::after {
     width: 100%;
 }
 
-.upgrade input, .upgrade textarea{
+.upgrade input, .upgrade textarea {
     font-size: 14px;
 }
 
@@ -49,14 +108,84 @@
     animation: fadeIn 0.5s ease forwards;
 }
 
+/* Footer Theme Styling */
+.footer-container-dark {
+    background: #0a0a0a; 
+    color: #e5e7eb; 
+    border-top: 1px solid #1f2937;
+}
+
+.footer-title {
+    letter-spacing: -0.5px;
+}
+
+.footer-logo-invert {
+    filter: brightness(0) invert(1);
+}
+
+.footer-desc-text {
+    color: #9ca3af; 
+    max-width: 320px; 
+    line-height: 1.6;
+}
+
+.footer-social-btn {
+    width: 36px; 
+    height: 36px; 
+    background: #171717; 
+    border: 1px solid #262626;
+}
+
+.footer-social-icon {
+    font-size: 0.85rem; 
+    color: #a3a3a3 !important;
+}
+
+.footer-col-heading {
+    color: #f5f5f5; 
+    font-size: 0.72rem; 
+    letter-spacing: 1px;
+}
+
+.footer-newsletter-box {
+    background: #171717 !important; 
+    border: 1px solid #262626;
+}
+
+.footer-newsletter-desc {
+    color: #9ca3af;
+}
+
+.footer-input {
+    background: #0a0a0a; 
+    border: 1px solid #262626; 
+    font-size: 0.85rem; 
+    padding-right: 80px;
+}
+
+.footer-join-btn {
+    font-size: 0.8rem;
+}
+
+.footer-divider {
+    border-top: 1px solid #262626; 
+    opacity: 1;
+}
+
+.footer-copyright-text {
+    color: #737373;
+}
+
 .footer-link {
     color: #a3a3a3;
     text-decoration: none;
     transition: color 0.15s ease;
 }
+
 .footer-link:hover {
     color: #ffffff;
 }
+
 @keyframes fadeIn {
     to {
         opacity: 1;
@@ -75,6 +204,7 @@
     text-decoration: none;
     transition: all 0.15s ease-in-out;
 }
+
 .list-item-link .icon-arrow {
     font-size: 0.75rem;
     opacity: 0;
@@ -82,17 +212,21 @@
     transition: all 0.15s ease-in-out;
     color: #df512e;
 }
+
 .list-item-link:hover {
     border-color: #cbd5e1;
     background: #f8fafc;
 }
+
 .list-item-link:hover .icon-arrow {
     opacity: 1;
     transform: translateX(0);
 }
+
 .item-link-danger {
     border-color: rgba(239, 68, 68, 0.15);
 }
+
 .item-link-danger:hover {
     background: rgba(239, 68, 68, 0.02) !important;
     border-color: rgba(239, 68, 68, 0.3) !important;
@@ -103,12 +237,15 @@
     background: #ffffff;
     border: 1px solid #e2e8f0 !important;
 }
+
 .back-link {
     transition: color 0.15s ease;
 }
+
 .back-link:hover {
     color: #0f172a !important;
 }
+
 .style-btn {
     border-radius: 8px;
     font-size: 0.88rem;
@@ -124,6 +261,7 @@
     background: #e2e8f0;
     z-index: 0;
 }
+
 .step-circle {
     width: 36px;
     height: 36px;
@@ -134,6 +272,7 @@
     font-size: 0.88rem;
     transition: all 0.2s ease;
 }
+
 .step-text {
     font-size: 0.8rem;
     transition: color 0.2s ease;
@@ -144,10 +283,12 @@
     background: #df512e;
     color: #ffffff;
 }
+
 .step-indicator.active .step-text {
     color: #0f172a !important;
     font-weight: 600;
 }
+
 .step-indicator.completed .step-circle {
     border-color: #10b981;
     background: #10b981;
@@ -159,18 +300,22 @@
     border-color: #e2e8f0 !important;
     transition: all 0.15s ease-in-out;
 }
+
 .custom-input:focus-within {
     background: #ffffff;
     border-color: #0f172a !important;
     box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
 }
+
 .custom-input:focus-within .style-icon {
     color: #0f172a !important;
 }
+
 .style-icon {
     font-size: 0.85rem;
     transition: color 0.15s ease-in-out;
 }
+
 .border-dashed {
     border-style: dashed !important;
 }
@@ -183,6 +328,7 @@
     align-items: center;
     justify-content: center;
 }
+
 .step-line-status {
     position: absolute;
     top: 14px;
@@ -192,12 +338,9 @@
     background: #cbd5e1;
     z-index: 0;
 }
+
 .animated-step {
     animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
 }
 
 .fs-7 { font-size: 0.8rem !important; }
@@ -248,6 +391,7 @@
     max-width: none !important;
     flex-basis: calc(100% / 7);
 }
+
 @media (max-width: 767.98px) {
     .navbar-collapse {
         background: #ffffff;
@@ -257,10 +401,10 @@
         margin-top: 1rem;
         border: 1px solid rgba(0, 0, 0, 0.05);
     }
-    .logo span{
+    .logo span {
         font-size: 14px;
     }
-    .logo img{
+    .logo img {
         display: none;
     }
 }

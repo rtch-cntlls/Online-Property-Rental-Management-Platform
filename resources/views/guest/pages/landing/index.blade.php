@@ -9,7 +9,7 @@
     <div class="container position-relative hero-container py-5 px-5">
         <div class="row align-items-center justify-content-between g-5">
             <div class="col-lg-7 text-start">
-                <h2 class="text-dark fw-bold mb-4 tracking-tight hero-title">
+                <h2 class="text-white fw-bold mb-4 tracking-tight hero-title">
                     Find Rental Properties You'll Love.<br>
                     <span class="hero-gradient-text">List Your Property & Earn Today.</span>
                 </h2>
@@ -19,12 +19,14 @@
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
-                    <a href="#explore" class="btn btn-outline-dark btn-sm px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
+                    <a href="#explore" class="btn btn-outline-light btn-sm px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
                         Explore Properties <i class="bi bi-arrow-right"></i>
                     </a>
-                    <a href="{{ route('guest.upgrade.form') }}" class="btn btn-primary btn-sm px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 hero-btn-text">
-                        Become a Host <i class="bi bi-house-add"></i>
-                    </a>
+                    @if(auth()->check() && auth()->user()->role !== 'host')
+                        <a href="{{ route('guest.upgrade.form') }}" class="btn btn-primary btn-sm px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 hero-btn-text">
+                            Become a Host <i class="bi bi-house-add"></i>
+                        </a>
+                    @endif
                 </div>
             </div>
             <div class="col-lg-5 d-none d-lg-block"></div>
@@ -89,15 +91,15 @@
     </div>
 </section>
 
-<div class="bg-white">
+<div class="bg-light">
     @include('guest.pages.landing.property')
 </div>
 
-@if(auth()->check() && auth()->user()->role !== 'host')
-    @include('guest.pages.landing.upgrade')
-@endif
-
 <div class="bg-white">
+    @include('guest.pages.landing.upgrade')
+</div>
+
+<div class="bg-light">
     @include('guest.pages.landing.about')
 </div>
 @endsection

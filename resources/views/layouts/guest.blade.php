@@ -11,13 +11,15 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="{{ asset('css/guest/layout.css')}}">
     <link rel="stylesheet" href="{{ asset('css/guest/landing.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/guest/upgrade.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/guest/about.css')}}">
     <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
 </head>
-<body class="bg-white text-dark" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+<body class="bg-white text-dark app-body-font">
 
-    <nav class="navbar navbar-expand-lg bg-white fixed-top py-3" style="border-bottom: 1px solid rgba(0, 0, 0, 0.06); backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.95) !important;">
-        <div class="container  px-md-5">
-            <a class="navbar-brand fw-bold text-dark d-flex align-items-center logo gap-2" href="{{ url('/') }}" style="letter-spacing: -0.5px;">
+    <nav class="navbar navbar-expand-lg bg-white fixed-top py-2 compact-navbar">
+        <div class="container px-md-5">
+            <a class="navbar-brand fw-bold text-dark d-flex align-items-center logo gap-2" href="{{ url('/') }}">
                 @php
                     $logoPath = $siteSettings && $siteSettings->site_logo 
                                 ? asset('settings/' . $siteSettings->site_logo) 
@@ -29,28 +31,28 @@
                     $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
                     $redPart = substr($siteName, -5);
                 @endphp
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="45" height="50" style="object-fit: contain;">
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="36" height="40" class="brand-logo-img">
                 <div class="d-flex flex-column lh-1">
                     <span class="text-brand">{{ $normalPart }}<span>{{ $redPart }}</span></span>
-                    <small class="mt-1 fw-normal font-monospace text-uppercase" style="font-size: 0.8rem;">Property Rental Marketplace</small>
+                    <small class="mt-1 fw-normal font-monospace text-uppercase brand-subtitle">Property Rental Marketplace</small>
                 </div>
             </a>
 
             <button class="navbar-toggler border-0 shadow-none px-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" style="width: 24px; height: 24px;"></span>
+                <span class="navbar-toggler-icon custom-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-                <ul class="navbar-nav gap-2 gap-lg-4 align-items-lg-center mx-auto my-3 my-lg-0">
+                <ul class="navbar-nav gap-2 gap-lg-4 align-items-lg-center mx-auto my-2 my-lg-0">
                     <li class="nav-item">
                         <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ url('/') }}">
-                            <img src="{{ asset('images/home.png') }}" alt="Home" width="20" height="20">
+                            <img src="{{ asset('images/home.png') }}" alt="Home" width="18" height="18">
                             <span>Home</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ route('guest.properties.index') }}">
-                            <img src="{{ asset('images/property.png') }}" alt="Properties" width="20" height="20">
+                            <img src="{{ asset('images/property.png') }}" alt="Properties" width="18" height="18">
                             <span>Properties</span>
                         </a>
                     </li>
@@ -61,42 +63,42 @@
                         <div class="d-lg-none p-3 mb-2 rounded-3 bg-light">
                             <div class="d-flex align-items-center gap-3">
                                 <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
-                                     alt="Profile Picture" width="44" height="44" class="rounded-circle border border-white shadow-sm">
+                                     alt="Profile Picture" width="40" height="40" class="rounded-circle border border-white shadow-sm">
                                 <div class="overflow-hidden">
                                     <p class="m-0 fw-bold text-dark text-truncate small">{{ auth()->user()->name }}</p>
-                                    <p class="m-0 text-orange fw-medium" style="font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase;">
+                                    <p class="m-0 text-primary fw-medium account-role-label">
                                         {{ auth()->user()->role === 'host' ? 'Host Portfolio' : 'Personal Account' }}
                                     </p>
-                                    <p class="m-0 text-muted text-truncate" style="font-size: 11px;">{{ auth()->user()->email }}</p>
+                                    <p class="m-0 text-muted text-truncate account-email-label">{{ auth()->user()->email }}</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="dropdown bg-light pe-2 rounded-pill d-none d-lg-block">
-                            <div class="d-flex align-items-center gap-2 cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                            <div class="d-flex align-items-center gap-2 dropdown-cursor-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                                 <div class="position-relative">
                                     <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
-                                         alt="Profile" width="34" height="34" class="rounded-circle border border-dark">
+                                         alt="Profile" width="30" height="30" class="rounded-circle border border-dark">
                                 </div>
-                                <i class="bi bi-chevron-down text-muted small" style="font-size: 0.75rem;"></i>
+                                <i class="bi bi-chevron-down text-muted dropdown-arrow-icon"></i>
                             </div>
-                            <ul class="dropdown-menu dropdown-menu-end p-3 mt-3 shadow-lg border border-light-subtle" aria-labelledby="userDropdown" style="min-width: 290px; border-radius: 12px;">
+                            <ul class="dropdown-menu dropdown-menu-end p-3 mt-2 shadow-lg border border-light-subtle user-dropdown-menu" aria-labelledby="userDropdown">
                                 <li class="p-2 mb-2 rounded-3 bg-light">
                                     <div class="d-flex align-items-center gap-3">
                                         <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
-                                             alt="Profile Picture" width="48" height="48" class="rounded-circle border border-white shadow-sm">
+                                             alt="Profile Picture" width="42" height="42" class="rounded-circle border border-white shadow-sm">
                                         <div class="overflow-hidden">
                                             <p class="m-0 fw-bold text-dark text-truncate small">{{ auth()->user()->name }}</p>
-                                            <p class="m-0 text-orange fw-medium" style="font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase;">
+                                            <p class="m-0 text-primary fw-medium account-role-label">
                                                 {{ auth()->user()->role === 'host' ? 'Host Portfolio' : 'Personal Account' }}
                                             </p>
-                                            <p class="m-0 text-muted text-truncate" style="font-size: 11px;">{{ auth()->user()->email }}</p>
+                                            <p class="m-0 text-muted text-truncate account-email-label">{{ auth()->user()->email }}</p>
                                         </div>
                                     </div>
                                 </li> 
                                 @if(auth()->user()->role !== 'host')
                                     <li>
-                                        <a class="dropdown-item fw-medium rounded py-2 small d-flex align-items-center text-orange" href="{{ route('guest.upgrade.form') }}">
+                                        <a class="dropdown-item fw-medium rounded py-2 small d-flex align-items-center text-primary" href="{{ route('guest.upgrade.form') }}">
                                             <i class="bi bi-arrow-up-circle me-2"></i> Convert to host account
                                         </a>
                                     </li>
@@ -131,9 +133,9 @@
                             </ul>
                         </div>
 
-                        <div class="d-lg-none d-flex flex-column gap-1 w-150">
+                        <div class="d-lg-none d-flex flex-column gap-1 w-100">
                             @if(auth()->user()->role !== 'host')
-                                <a class="btn btn-light text-start fw-medium rounded py-2 small d-flex align-items-center text-orange" href="{{ route('guest.upgrade.form') }}">
+                                <a class="btn btn-light text-start fw-medium rounded py-2 small d-flex align-items-center text-primary" href="{{ route('guest.upgrade.form') }}">
                                     <i class="bi bi-arrow-up-circle me-2"></i> Convert to host account
                                 </a>
                             @endif
@@ -159,10 +161,10 @@
 
                     @guest
                         <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 w-100">
-                            <a href="{{ route('guest.login') }}" class="btn btn-outline-dark btn-sm px-4 fw-semibold text-center transition-all shadow-none">
+                            <a href="{{ route('guest.login') }}" class="btn btn-outline-dark btn-sm px-3 fw-semibold text-center transition-all shadow-none">
                                 <i class="bi bi-box-arrow-in-right me-1"></i> Login
                             </a>
-                            <a href="{{ route('guest.register') }}" class="btn btn-primary btn-sm px-4 fw-semibold text-center transition-all shadow-sm">
+                            <a href="{{ route('guest.register') }}" class="btn btn-primary btn-sm px-3 fw-semibold text-center transition-all shadow-sm">
                                 <i class="bi bi-person-plus me-1"></i> Sign Up
                             </a>
                         </div>
@@ -172,12 +174,12 @@
         </div>
     </nav>
 
-    <main style="padding-top: 4.5rem;">
+    <main class="main-content-wrapper">
         @yield('content')
     </main>
 
-    <footer id="contact" class="py-5" style="background: #0a0a0a; color: #e5e7eb; border-top: 1px solid #1f2937;">
-        <div class="container pt-4">
+    <footer id="contact" class="py-5 footer-container-dark">
+        <div class="container pt-4 px-md-5">
             @php
                 $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
                 $tagline = $siteSettings && $siteSettings->tagline ? $siteSettings->tagline : 'A simple and reliable platform for listing properties and booking stays with ease.';
@@ -185,28 +187,28 @@
             
             <div class="row g-5">
                 <div class="col-lg-4">
-                    <h5 class="fw-bold mb-3 text-white d-flex align-items-center gap-2" style="letter-spacing: -0.5px;">
-                        <img src="{{ $logoPath }}" alt="" width="24" height="24" style="filter: brightness(0) invert(1);">
+                    <h5 class="fw-bold mb-3 text-white d-flex align-items-center gap-2 footer-title">
+                        <img src="{{ $logoPath }}" alt="" width="22" height="22" class="footer-logo-invert">
                         {{ $siteName }}
                     </h5>
-                    <p class="mb-4 small" style="color: #9ca3af; max-width: 320px; line-height: 1.6;">
+                    <p class="mb-4 small footer-desc-text">
                         {{ $tagline }}
                     </p>
                     <div class="d-flex gap-2">
-                        <a href="#" class="btn btn-dark rounded-circle p-0 d-flex align-items-center justify-content-center transition-all" style="width: 36px; height: 36px; background: #171717; border: 1px solid #262626;">
-                            <i class="fab fa-facebook-f text-secondary" style="font-size: 0.85rem; color: #a3a3a3 !important;"></i>
+                        <a href="#" class="btn btn-dark rounded-circle p-0 d-flex align-items-center justify-content-center transition-all footer-social-btn">
+                            <i class="fab fa-facebook-f footer-social-icon"></i>
                         </a>
-                        <a href="#" class="btn btn-dark rounded-circle p-0 d-flex align-items-center justify-content-center transition-all" style="width: 36px; height: 36px; background: #171717; border: 1px solid #262626;">
-                            <i class="fab fa-instagram text-secondary" style="font-size: 0.85rem; color: #a3a3a3 !important;"></i>
+                        <a href="#" class="btn btn-dark rounded-circle p-0 d-flex align-items-center justify-content-center transition-all footer-social-btn">
+                            <i class="fab fa-instagram footer-social-icon"></i>
                         </a>
-                        <a href="#" class="btn btn-dark rounded-circle p-0 d-flex align-items-center justify-content-center transition-all" style="width: 36px; height: 36px; background: #171717; border: 1px solid #262626;">
-                            <i class="fab fa-twitter text-secondary" style="font-size: 0.85rem; color: #a3a3a3 !important;"></i>
+                        <a href="#" class="btn btn-dark rounded-circle p-0 d-flex align-items-center justify-content-center transition-all footer-social-btn">
+                            <i class="fab fa-twitter footer-social-icon"></i>
                         </a>
                     </div>
                 </div>            
     
                 <div class="col-6 col-md-3 col-lg-2">
-                    <h6 class="fw-bold text-uppercase mb-4" style="color: #f5f5f5; font-size: 0.72rem; letter-spacing: 1px;">Platform</h6>
+                    <h6 class="fw-bold text-uppercase mb-4 footer-col-heading">Platform</h6>
                     <ul class="list-unstyled">
                         <li class="mb-2"><a href="#" class="footer-link small">About Us</a></li>
                         <li class="mb-2"><a href="#" class="footer-link small">List Property</a></li>
@@ -216,7 +218,7 @@
                 </div>
     
                 <div class="col-6 col-md-3 col-lg-2">
-                    <h6 class="fw-bold text-uppercase mb-4" style="color: #f5f5f5; font-size: 0.72rem; letter-spacing: 1px;">Compliance</h6>
+                    <h6 class="fw-bold text-uppercase mb-4 footer-col-heading">Compliance</h6>
                     <ul class="list-unstyled">
                         <li class="mb-2"><a href="#" class="footer-link small">Privacy Policy</a></li>
                         <li class="mb-2"><a href="#" class="footer-link small">Terms of Service</a></li>
@@ -225,14 +227,13 @@
                 </div>
     
                 <div class="col-lg-4">
-                    <div class="p-4 rounded-4" style="background: #171717 !important; border: 1px solid #262626;">
+                    <div class="p-4 rounded-4 footer-newsletter-box">
                         <h6 class="fw-bold text-white mb-1 small">Stay Updated</h6>
-                        <p class="small mb-3" style="color: #9ca3af;">Join our operations updates list for curated rental metrics.</p>
+                        <p class="small mb-3 footer-newsletter-desc">Join our operations updates list for curated rental metrics.</p>
                         <form class="d-flex position-relative align-items-center">
-                            <input type="email" class="form-control text-white rounded-pill ps-4 py-2 shadow-none" 
-                                   placeholder="Your operational email" style="background: #0a0a0a; border: 1px solid #262626; font-size: 0.85rem; padding-right: 80px;">
-                            <button class="btn btn-primary rounded-pill px-3 py-1.5 position-absolute end-0 me-1 fw-semibold small shadow-sm" 
-                                    style="font-size: 0.8rem;">
+                            <input type="email" class="form-control text-white rounded-pill ps-4 py-2 shadow-none footer-input" 
+                                   placeholder="Your operational email">
+                            <button class="btn btn-primary rounded-pill px-3 py-1.5 position-absolute end-0 me-1 fw-semibold small shadow-sm footer-join-btn">
                                 Join
                             </button>
                         </form>
@@ -240,11 +241,11 @@
                 </div>
             </div>
     
-            <hr class="mt-5 mb-4" style="border-top: 1px solid #262626; opacity: 1;">
+            <hr class="mt-5 mb-4 footer-divider">
             
             <div class="row align-items-center">
                 <div class="col-md-6 text-center text-md-start">
-                    <span class="small" style="color: #737373;">&copy; 2026 {{ $siteName }} Inc. All structural rights reserved.</span>
+                    <span class="small footer-copyright-text">&copy; 2026 {{ $siteName }} Inc. All structural rights reserved.</span>
                 </div>
             </div>
         </div>

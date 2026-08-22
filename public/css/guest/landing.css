@@ -56,8 +56,8 @@ body {
     z-index: 0;
     top: 0;
     left: 0;
-    background: linear-gradient(90deg, rgb(234, 234, 234) 0%, rgba(255, 255, 255, 0.548) 40%, rgba(255, 255, 255, 0.192) 70%), 
-                url('../../images/hero/hero.avif') no-repeat right center;
+    background: linear-gradient(90deg, rgb(21, 21, 21) 0%, rgba(41, 41, 41, 0.718) 40%, rgba(255, 255, 255, 0.192) 70%), 
+                url('../../images/landing/hero.avif') no-repeat right center;
     background-size: cover;
 }
 
@@ -65,14 +65,17 @@ body {
     z-index: 2;
 }
 
-.hero-title {
-    font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+.hero-title{
+    font-size: clamp(1.5rem, 4.5vw, 2.8rem);
     line-height: 1.15;
     letter-spacing: -0.03em;
 }
+.about {
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+}
 
 .hero-gradient-text {
-    background: linear-gradient(135deg, #1f8bff 30%, #000000 100%);
+    background: linear-gradient(135deg, #4ea4ff 30%, #ffffff 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -83,6 +86,7 @@ body {
     max-width: 520px;
     text-align: justify;
     text-justify: inter-word;
+    color: white !important;
 }
 
 .hero-btn-text {

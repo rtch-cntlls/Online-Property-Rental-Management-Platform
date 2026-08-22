@@ -1,50 +1,48 @@
-<section id="about" class="py-5 position-relative overflow-hidden bg-light" style="border-top: 1px solid rgba(0, 0, 0, 0.04); border-bottom: 1px solid rgba(0, 0, 0, 0.04);">
-    
-    <div class="container position-relative py-5" style="z-index: 2;">
+<section id="about" class="about-section">
+    <div class="container about-container px-md-5">
         @php
             $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
         @endphp
         
         <div class="row align-items-center g-5">
-
             <div class="col-lg-6">
-                <span class="text-uppercase tracking-wider fw-bold text-muted small mb-2 d-block">Who We Are</span>
-                <h2 class="fw-bold text-dark mb-4 tracking-tight" style="letter-spacing: -1px; font-size: 2.5rem; line-height: 1.15;">
-                    ABOUT <span class="text-dark border-bottom border-2 border-dark pb-1">US</span>
-                </h2>
+                <span class="about-badge">Who We Are</span>
+                <h4 class="about-main-title">
+                    About <span class="about-title-highlight">Us</span>
+                </h4>
                 
-                <p class="text-secondary mb-4" style="line-height: 1.7; color: #4b5563 !important; max-width: 500px; text-align: justify; text-justify: inter-word;">
-                    <span class="text-uppercase fw-semibold text-dark">{{ $siteName }}</span> is a vibrant community platform built for guests looking for exceptional stays and community members who want to transition into hosts, listing their properties to generate reliable revenue.
+                <p class="about-desc">
+                    <span class="about-site-name">{{ $siteName }}</span> is a vibrant community platform built for guests looking for exceptional stays and community members who want to transition into hosts, listing their properties to generate reliable revenue.
                 </p>
 
-                <p class="text-secondary mb-0" style="line-height: 1.7; color: #4b5563 !important; max-width: 500px; text-align: justify; text-justify: inter-word;">
+                <p class="about-desc mb-0">
                     Whether you are a guest finding a fresh space to call home or an empowered host scaling your property business, our ecosystem provides seamless digital workflows to streamline your entire journey.
                 </p>
             </div>
 
             <div class="col-lg-6">
-                <div class="d-flex flex-column gap-3">
+                <div class="d-flex flex-column gap-4">
                     
-                    <div class="p-4 p-sm-4 rounded-3 border bg-light shadow-none transition-all" style="border-color: rgba(0,0,0,0.08) !important;">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="d-flex align-items-center justify-content-center rounded-3 bg-white text-dark border shadow-sm" style="width: 42px; height: 42px;">
-                                <i class="bi bi-eye" style="font-size: 1.1rem;"></i>
+                    <div class="about-feature-block">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="about-icon-box">
+                                <i class="bi bi-eye"></i>
                             </div>
-                            <h4 class="fw-bold text-dark mb-0" style="font-size: 1.15rem;">Our Vision</h4>
+                            <h4 class="about-feature-title">Our Vision</h4>
                         </div>
-                        <p class="text-secondary mb-0" style="line-height: 1.6; font-size: 15px !important; text-align: justify; text-justify: inter-word;">
+                        <p class="about-feature-text">
                             To build a thriving community where every guest can effortlessly discover remarkable places, and every host can turn their spaces into rewarding, sustainable revenue streams.
                         </p>
                     </div>
 
-                    <div class="p-4 p-sm-4 rounded-3 border bg-light shadow-none transition-all" style="border-color: rgba(0,0,0,0.08) !important;">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="d-flex align-items-center justify-content-center rounded-3 bg-white text-dark border shadow-sm" style="width: 42px; height: 42px;">
-                                <i class="bi bi-compass" style="font-size: 1.1rem;"></i>
+                    <div class="about-feature-block">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="about-icon-box">
+                                <i class="bi bi-compass"></i>
                             </div>
-                            <h4 class="fw-bold text-dark mb-0" style="font-size: 1.15rem;">Our Mission</h4>
+                            <h4 class="about-feature-title">Our Mission</h4>
                         </div>
-                        <p class="text-secondary mb-0" style="line-height: 1.6; font-size: 15px !important; text-align: justify; text-justify: inter-word;">
+                        <p class="about-feature-text">
                             Empowering our community members with secure tools, verified listings, and intuitive hosting features that make transitioning from guest to revenue-generating host completely frictionless.
                         </p>
                     </div>
@@ -54,5 +52,4 @@
 
         </div>
     </div>
-
 </section>
