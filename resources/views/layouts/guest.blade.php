@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/guest/landing.css')}}">
     <link rel="stylesheet" href="{{ asset('css/guest/upgrade.css')}}">
     <link rel="stylesheet" href="{{ asset('css/guest/about.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/guest/auth.css')}}">
     <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body class="bg-white text-dark app-body-font">

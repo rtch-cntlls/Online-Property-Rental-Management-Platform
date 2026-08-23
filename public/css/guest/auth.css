@@ -1,0 +1,119 @@
+.login-heading {
+    letter-spacing: -0.8px; 
+    font-size: 1.6rem;
+}
+
+.login-subtext, 
+.login-remember-label {
+    font-size: 0.8rem; 
+    color: #64748b !important;
+}
+
+.login-google-btn {
+    font-size: 0.82rem; 
+    background: #ffffff; 
+    border-color: rgba(0,0,0,0.08) !important; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.015);
+}
+
+.login-divider-line {
+    color: #64748b;
+}
+
+.login-divider-text {
+    font-size: 0.65rem; 
+    color: #94a3b8 !important;
+}
+
+.login-label {
+    font-size: 0.78rem; 
+    letter-spacing: -0.1px;
+}
+
+.login-input {
+    font-size: 0.85rem; 
+    border-color: rgba(0,0,0,0.1); 
+    background: #ffffff;
+}
+
+.login-error-msg {
+    font-size: 0.75rem;
+}
+
+.login-checkbox {
+    width: 14px; 
+    height: 14px;
+}
+
+.login-remember-label {
+    user-select: none;
+}
+
+.login-forgot-link {
+    font-size: 0.78rem;
+}
+
+.login-submit-btn {
+    font-size: 0.85rem;
+}
+
+.login-image-overlay {
+    background: linear-gradient(220deg, rgba(253, 126, 20, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%); 
+    mix-blend-mode: multiply; 
+    pointer-events: none;
+}
+
+.register-wrapper-section {
+    background: #fafafa;
+}
+
+.register-heading {
+    letter-spacing: -0.8px; 
+    font-size: 1.6rem;
+}
+
+.register-subtext {
+    font-size: 0.8rem; 
+    color: #64748b !important;
+}
+
+.register-google-btn {
+    font-size: 0.82rem; 
+    background: #ffffff; 
+    border-color: rgba(0,0,0,0.08) !important; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.015);
+}
+
+.register-divider-line {
+    color: #64748b;
+}
+
+.register-divider-text {
+    font-size: 0.65rem; 
+    color: #94a3b8 !important;
+}
+
+.register-label {
+    font-size: 0.78rem; 
+    letter-spacing: -0.1px;
+}
+
+.register-input {
+    font-size: 0.85rem; 
+    border-color: rgba(0,0,0,0.1); 
+    background: #ffffff;
+}
+
+.register-error-msg {
+    font-size: 0.75rem;
+}
+
+.register-submit-btn {
+    font-size: 0.85rem;
+}
+
+.register-image-overlay {
+    background: linear-gradient(220deg, rgba(13, 110, 253, 0.08) 0%, rgba(253, 126, 20, 0.03) 100%); 
+    mix-blend-mode: multiply; 
+    pointer-events: none;
+}

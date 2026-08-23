@@ -19,7 +19,7 @@
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
-                    <a href="#explore" class="btn btn-outline-light btn-sm px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
+                    <a href="{{ route('guest.properties.index') }}" class="btn btn-outline-light btn-sm px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
                         Explore Properties <i class="bi bi-arrow-right"></i>
                     </a>
                     @if(auth()->check() && auth()->user()->role !== 'host')
