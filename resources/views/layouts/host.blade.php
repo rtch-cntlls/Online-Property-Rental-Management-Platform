@@ -18,6 +18,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="{{ asset('css/admin/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/index.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/host/revenue-chart.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/calendar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/properties.css') }}">
     <link rel="stylesheet" href="{{ asset('css/host/reservation.css') }}">

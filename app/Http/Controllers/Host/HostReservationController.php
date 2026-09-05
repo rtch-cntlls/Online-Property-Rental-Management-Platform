@@ -78,36 +78,52 @@ class HostReservationController extends Controller
 
         $calculateGrowth = function ($current, $previous) {
             if ($previous == 0) {
-                return $current > 0 ? 100.0 : 0.0;
+                return [
+                    'growth' => 0.0,
+                    'is_positive' => $current > 0,
+                    'has_baseline' => false
+                ];
             }
-            return (($current - $previous) / $previous) * 100;
+
+            $rate = (($current - $previous) / $previous) * 100;
+            return [
+                'growth' => round($rate, 1),
+                'is_positive' => $rate >= 0,
+                'has_baseline' => true
+            ];
         };
 
-        $confirmedGrowth = $calculateGrowth($confirmedCount, $lastConfirmedCount);
-        $reviewGrowth    = $calculateGrowth($needsReviewCount, $lastReviewCount);
-        $rejectedGrowth  = $calculateGrowth($rejectedCount, $lastRejectedCount);
+        $confirmedStats = $calculateGrowth($confirmedCount, $lastConfirmedCount);
+        $reviewStats    = $calculateGrowth($needsReviewCount, $lastReviewCount);
+        $rejectedStats  = $calculateGrowth($rejectedCount, $lastRejectedCount);
 
         $cards = [
             [
-                'title'       => 'Confirmed Stays',
-                'value'       => number_format($confirmedCount),
-                'growth'      => round($confirmedGrowth, 1),
-                'is_positive' => $confirmedGrowth >= 0,
-                'is_currency' => false
+                'title'        => 'Confirmed Stays',
+                'value'        => number_format($confirmedCount),
+                'growth'       => $confirmedStats['growth'],
+                'is_positive'  => $confirmedStats['is_positive'],
+                'has_baseline' => $confirmedStats['has_baseline'],
+                'is_currency'  => false,
+                'icon'         => 'bi-check-circle-fill'
             ],
             [
-                'title'       => 'Needs Review',
-                'value'       => number_format($needsReviewCount),
-                'growth'      => round($reviewGrowth, 1),
-                'is_positive' => $reviewGrowth >= 0,
-                'is_currency' => false
+                'title'        => 'Needs Review',
+                'value'        => number_format($needsReviewCount),
+                'growth'       => $reviewStats['growth'],
+                'is_positive'  => $reviewStats['is_positive'],
+                'has_baseline' => $reviewStats['has_baseline'],
+                'is_currency'  => false,
+                'icon'         => 'bi-hourglass-split'
             ],
             [
-                'title'       => 'Declined Bookings',
-                'value'       => number_format($rejectedCount),
-                'growth'      => round($rejectedGrowth, 1),
-                'is_positive' => $rejectedGrowth >= 0,
-                'is_currency' => false
+                'title'        => 'Declined Bookings',
+                'value'        => number_format($rejectedCount),
+                'growth'       => $rejectedStats['growth'],
+                'is_positive'  => $rejectedStats['is_positive'],
+                'has_baseline' => $rejectedStats['has_baseline'],
+                'is_currency'  => false,
+                'icon'         => 'bi-x-circle-fill'
             ]
         ];
 
