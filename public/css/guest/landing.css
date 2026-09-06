@@ -6,7 +6,9 @@
     --text-main: #111827;
     --text-muted: #6b7280;
 }
-
+.btn-primary{
+    background-color: #1463ece9 !important;
+}
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-color);
@@ -66,12 +68,12 @@ body {
 }
 
 .hero-title{
-    font-size: clamp(1.5rem, 4.5vw, 2.8rem);
+    font-size: 2.8rem;
     line-height: 1.15;
     letter-spacing: -0.03em;
 }
 .about {
-    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    font-size: 2rem;
 }
 
 .hero-gradient-text {
@@ -170,5 +172,64 @@ body {
 @media (min-width: 768px) {
     .property-gallery-wrapper {
         height: 380px !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .btn-sm {
+        padding: 0.25rem 0.6rem !important;
+        font-size: 13px;
+    }
+
+    .modern-filter-container {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        color: white !important;
+    }
+    .btn-outline-light {
+        background-color: white !important;
+        color: rgb(55, 55, 55);
+    }
+    .hero-bg {
+        background: url('../../images/landing/hero.avif') no-repeat right center !important;
+        background-size: cover !important;
+    }
+    .about-main-title, .property-title, .upgrade-title, .hero-title{
+        font-size: 1.2rem !important;
+    }
+    .profile{
+        width: 30px !important;
+        height: 30px !important;
+    }
+    .profile-account h5{
+        font-size: 1rem !important;
+        line-height: 0.3 !important;
+    }
+    .hero-gradient-text {
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        background-clip: initial !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+    .hero-subtitle, .filter{
+         font-size: 13px;
+    }
+    .hero-select-field, .hero-input-field {
+        font-size: 0.8rem !important;
+    }
+    .modern-filter-container i, .icon, .upgrade-icon-box i, .about-icon-box i, .upgrade-item-title, .about-feature-title {
+        font-size: 0.8rem !important;
+    }
+    .upgrade-desc, .about-desc, .upgrade-item-text, .about-feature-text{
+        font-size: 0.8rem !important;
+        text-align: justify !important;
+    }
+    .upgrade-icon-box, .about-icon-box{
+        width: 30px !important;
+        height: 30px !important;
     }
 }

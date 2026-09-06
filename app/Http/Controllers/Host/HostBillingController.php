@@ -97,18 +97,20 @@ class HostBillingController extends Controller
             return number_format($number, 2);
         };
 
-        $cards = [
+       $cards = [
             [
                 'title' => 'Total Receivables',
                 'value' => $formatNumber($totalReceivables),
                 'growth' => round($receivablesGrowth, 1),
-                'is_positive' => $receivablesGrowth >= 0
+                'is_positive' => $receivablesGrowth >= 0,
+                'icon' => 'bi-wallet2',
             ],
             [
                 'title' => 'Net Host Earnings',
                 'value' => $formatNumber($totalNetEarnings),
                 'growth' => round($earningsGrowth, 1),
-                'is_positive' => $earningsGrowth >= 0
+                'is_positive' => $earningsGrowth >= 0,
+                'icon' => 'bi-cash-stack',
             ]
         ];
 

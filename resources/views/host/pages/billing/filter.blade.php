@@ -1,4 +1,4 @@
-<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 py-3 mb-2 border-bottom border-dark-subtle">
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 py-3 mb-2">
     <form action="{{ url()->current() }}" method="GET" id="filterForm" class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 m-0">
  
         <div class="position-relative" style="min-width: 280px; max-width: 100%;">

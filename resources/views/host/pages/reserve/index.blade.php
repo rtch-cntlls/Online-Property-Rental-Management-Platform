@@ -62,7 +62,7 @@
                                     </span>
                                     <span class="text-muted d-block text-uppercase" style="font-size: 9px; letter-spacing: 0.4px; font-weight: 500;">Standard Stay</span>
                                 </td>
-                                <td class="py-3 fw-bold text-dark font-monospace" style="font-size: 0.88rem;">
+                                <td class="py-3 fw-bold text-dark" style="font-size: 0.88rem;">
                                     ₱{{ number_format($res->total_price, 2) }}
                                 </td>
                                 <td class="py-3">

@@ -1,5 +1,5 @@
 <section class="upgrade-account-section">
-    <div class="container px-md-5">
+    <div class="container p-4 p-lg-0 px-lg-5">
         
         <div class="row align-items-center g-4 g-lg-5 mb-5">
             <div class="col-lg-5">
@@ -14,16 +14,16 @@
             <div class="col-lg-7">
                 <div class="ps-lg-3">
                     <span class="upgrade-badge">Host With Us</span>
-                    <h3 class="upgrade-title">
+                    <h4 class="upgrade-title">
                         Turn your space into a trusted <br>
                         <span class="upgrade-title-highlight">destination for modern renters.</span>
-                    </h3>
+                    </h4>
                     <p class="upgrade-desc">
                         Anyone can become a host, and anyone can discover verified rentals. We connect trusted people directly through a secure, transparent digital platform designed to make finding home effortless.
                     </p>
                     <div>
                         @if(auth()->check() && auth()->user()->role !== 'host')
-                            <a href="{{ route('guest.upgrade.form') }}" class="btn btn-dark rounded-3 px-4 py-2.5 fw-semibold shadow-sm d-inline-flex align-items-center gap-2">
+                            <a href="{{ route('guest.upgrade.form') }}" class="btn btn-dark btn-sm">
                                 Start Hosting Today <i class="bi bi-arrow-right"></i>
                             </a>
                         @endif

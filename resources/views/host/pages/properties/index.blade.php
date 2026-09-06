@@ -3,116 +3,106 @@
 
 @section('content')
 @include('components.sweetAlert')
-
-<div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h5 class="fw-bold text-dark tracking-tight mb-1">My Properties</h5>
-            <p class="text-muted mb-0" style="font-size: 0.8rem;">
-                You have {{ $properties->total() }} {{ Str::plural('property', $properties->total()) }} listed
-            </p>
+<div>
+    
+    <div class="d-flex justify-content-between align-items-center gy-3 mb-4">
+        <div class="col-md-6">
+            <h5 class="fw-bold text-dark tracking-tight mb-1">Property Portfolio</h5>
+            <p class="text-muted small mb-0">Manage, track performance, and list your rental units</p>
         </div>
-        <a href="{{ route('host.properties.create') }}" style="font-size: 12px; background-color: #df512e; " class="btn btn-dark btn-sm px-3 fw-semibold border-0">
-            <i class="bi bi-plus-lg me-1"></i> Add Property
-        </a>
+        <div class="col-md-6 d-flex justify-content-md-end gap-2">
+            <a href="{{ route('host.properties.create') }}" class="btn btn-primary btn-sm rounded-3 px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm">
+                <i class="bi bi-plus-circle-fill text-white-50"></i>
+                <span>Add Property</span>
+            </a>
+        </div>
     </div>
 
     @if($properties->isEmpty())
-        <div class="text-center py-5 bg-white rounded-4 border border-dashed" style="border-color: #cbd5e1 !important;">
-            <div class="mb-3">
-                <img src="{{ asset('images/empty.png') }}" alt="No properties" width="140" class="opacity-50">
+        <div class="glass-card rounded-4 text-center py-5 px-3 my-4">
+            <div class="mb-3 d-inline-block rounded-circle bg-light p-4">
+                <i class="bi bi-house-add text-secondary display-5"></i>
             </div>
-            <h6 class="text-dark fw-bold mb-1">No properties found</h6>
-            <p class="text-muted mx-auto mb-3" style="font-size: 0.85rem; max-width: 320px;">
-                Ready to start hosting? List your first property on our platform today.
+            <h5 class="text-dark fw-bold mb-1">No properties listed yet</h5>
+            <p class="text-muted mx-auto mb-4 small" style="max-width: 380px;">
+                Your portfolio is empty. Get started by creating your first listing to reach guests and manage bookings.
             </p>
-            <a href="{{ route('host.properties.create') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
-                Get Started
+            <a href="{{ route('host.properties.create') }}" class="btn btn-dark rounded-3 px-4 py-2 btn-sm fw-semibold">
+                <i class="bi bi-plus-lg me-1"></i> Add Your First Property
             </a>
         </div>
     @else
-        <div class="row g-3">
+        <div class="row g-4">
             @foreach($properties as $property)
                 <div class="col-xl-4 col-md-6">
-                    <div class="card h-100 border rounded-3 bg-white overflow-hidden shadow-sm transition-all hover-lift" style="border-color: #e2e8f0 !important;">
+                    <div class="card glass-card rounded-3 h-100 border-0 overflow-hidden">
                         
-                        <div class="position-relative overflow-hidden ratio ratio-16x9 bg-light">
-                            <a href="{{ route('host.properties.show', $property->id) }}">
+                        <div class="position-relative ratio ratio-16x9 img-zoom-container bg-light">
+                            <a href="{{ route('host.properties.show', $property->id) }}" class="d-block w-100 h-100">
                                 @if($property->images->isNotEmpty())
                                     <img src="{{ asset($property->images->first()->image_path) }}" 
                                          class="w-100 h-100 object-fit-cover" 
                                          alt="{{ $property->title }}">
                                 @else
-                                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-secondary opacity-75">
-                                        <i class="bi bi-house-door fs-3 mb-1"></i>
-                                        <span style="font-size: 0.75rem;" class="fw-medium">No images uploaded</span>
+                                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-secondary opacity-50">
+                                        <i class="bi bi-image fs-1"></i>
+                                        <span class="small fw-medium mt-1">No images provided</span>
                                     </div>
                                 @endif
                             </a>
 
-                            <div class="position-absolute top-0 start-0 m-2">
-                                <span class="badge bg-white text-dark shadow-sm rounded-pill px-2 py-1 fw-bold border" style="font-size: 0.7rem; border-color: #f1f5f9 !important;">
-                                    <div class="d-flex align-items-center gap-1">
-                                        <span class="d-inline-block rounded-circle bg-success" style="width: 6px; height: 6px; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);"></span> 
-                                        {{ ucfirst($property->type) }}
-                                    </div>
+                            <div class="position-absolute top-0 star-0 m-3">
+                                @php
+                                    $status = strtolower($property->status ?? 'available');
+                                    $badgeClass = match($status) {
+                                        'available' => 'bg-secondary',
+                                        'occupied'  => 'bg-secondary',
+                                        'suspended' => 'bg-secondary',
+                                        default     => 'bg-danger',
+                                    };
+                                @endphp
+                                <span class="badge rounded px-2 py-2 text-uppercase fw-bold {{ $badgeClass }}" style="font-size: 0.65rem;">
+                                    {{ $property->status ?? 'Available' }}
                                 </span>
                             </div>
-
                         </div>
 
                         <div class="card-body p-3 d-flex flex-column">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                <h6 class="card-title fw-bold text-dark mb-0 text-truncate" style="font-size: 0.925rem;">
-                                    <a href="{{ route('host.properties.show', $property->id) }}" class="text-dark text-decoration-none hover-primary">
-                                        {{ $property->title }}
-                                    </a>
-                                </h6>
+                            <h6 class="fw-bold text-dark mb-1 text-truncate" title="{{ $property->title }}">
+                                <a href="{{ route('host.properties.show', $property->id) }}" class="text-dark text-decoration-none">
+                                    {{ $property->title }}
+                                </a>
+                            </h6>
+
+                            <p class="text-muted small mb-3 text-truncate d-flex align-items-center gap-1" style="font-size: 0.8rem;">
+                                <i class="bi bi-geo-alt text-danger"></i>
+                                <span>{{ $property->full_address }}</span>
+                            </p>
+
+                            <div class="bg-light bg-opacity-50 rounded-3 p-2 mb-3 d-flex justify-content-between align-items-center" style="font-size: 0.78rem;">
+                                <span class="text-muted d-flex align-items-center gap-1">
+                                    <i class="bi bi-calendar-check text-primary"></i> Minimum Stay
+                                </span>
+                                <span class="fw-semibold text-dark">{{ $property->fixed_days ?? 'Flexible' }} days</span>
                             </div>
 
-                            <div class="d-flex align-items-center text-muted mb-3" style="font-size: 0.775rem;">
-                                <i class="bi bi-geo-alt me-1 text-secondary"></i> 
-                                <span class="text-truncate" title="{{ $property->full_address }}">{{ $property->full_address }}</span>
-                            </div>
-
-                            <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center" style="border-color: #f1f5f9 !important;">
-                                <div class="d-flex align-items-center text-muted" style="font-size: 0.75rem;">
-                                    <i class="bi bi-calendar-range me-1 text-secondary"></i> 
-                                    <span class="fw-medium">{{ $property->fixed_days ?? 'Flexible' }} days minimum</span>
-                                </div>
-                                
-                                <div class="d-flex align-items-center gap-2">
-
-                                    @php
-                                        $status = strtolower($property->status ?? 'available');
-                                        $badgeClass = match($status) {
-                                            'available' => 'bg-success-subtle text-success border-success-subtle',
-                                            'occupied'  => 'bg-primary-subtle text-dark border-primary-subtle',
-                                            'suspended' => 'bg-danger-subtle text-danger border-danger-subtle',
-                                            default     => 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
-                                        };
-                                    @endphp
-
-                                    <span class="badge border rounded-1 px-2 py-1 text-uppercase {{ $badgeClass }}" style="font-size: 10px;">
-                                        {{ $property->status ?? 'Available' }}
-                                    </span>
-                            
-                                    <a href="{{ route('host.properties.show', $property->id) }}" class="btn btn-dark btn-sm px-2" style="font-size: 12px;">
-                                        Manage
-                                    </a>
-                                    <a class="btn btn-outline-danger btn-sm px-2 m-0 delete-property-btn" 
-                                        href="#" 
-                                        style="font-size: 0.8rem;" 
+                            <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                               <a href="{{ route('host.properties.show', $property->id) }}" class="btn btn-primary btn-sm rounded-3 px-3 fw-semibold d-inline-flex align-items-center gap-1" style="font-size: 0.8rem;">
+                                    <span>Manage Listing</span>
+                                    <i class="bi bi-arrow-right-short fs-6"></i>
+                                </a>
+                                <button class="btn btn-action btn-outline-danger border-0 delete-property-btn" 
+                                        type="button"
+                                        title="Delete Property"
                                         data-id="{{ $property->id }}"
                                         data-title="{{ $property->title }}">
-                                        Delete
-                                    </a>
-                                 
-                                 <form id="delete-form-{{ $property->id }}" action="{{ route('host.properties.destroy', $property->id) }}" method="POST" class="d-none">
-                                     @csrf
-                                     @method('DELETE')
-                                 </form>
-                                </div>
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+
+                                <form id="delete-form-{{ $property->id }}" action="{{ route('host.properties.destroy', $property->id) }}" method="POST" class="d-none">
+                                    @csrf
+                                    @method('DELETE')
+                                </form>
                             </div>
                         </div>
 
@@ -122,11 +112,12 @@
         </div>
 
         @if($properties->hasPages())
-            <div class="card-footer bg-white border border-top-0 border-light-subtle px-4 py-3 d-flex justify-content-end">
+            <div class="d-flex justify-content-center mt-5">
                 {!! $properties->withQueryString()->links('pagination::bootstrap-5') !!}
             </div>
         @endif
     @endif
 </div>
+
 <script src="{{ asset('script/host/property/hostPropertyAction.js') }}"></script>
 @endsection

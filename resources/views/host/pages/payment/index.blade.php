@@ -14,7 +14,7 @@
     <div class="row g-3">
 
         <div class="col-12 col-md-7">
-            <div class="card border rounded-4 bg-white shadow-sm p-3">
+            <div class="card border rounded-3 bg-white shadow-sm p-3">
                 <div class="card-header bg-white border-bottom-0 pt-3 px-3 pb-0">
                     <h6 class="fw-bold text-dark mb-1"><i class="bi bi-wallet2 text-secondary me-1"></i> Merchant Channel Gateway</h6>
                     <p class="text-muted small mb-0">Select your default configuration channel to receive automated direct guest payout values.</p>
@@ -71,7 +71,7 @@
 
                     </div>
                     <div class="card-footer bg-white border-top p-3 d-flex justify-content-end">
-                        <button type="submit" class="btn btn-dark btn-sm fw-semibold rounded-2 px-3 py-1 border-0 shadow-sm" style="background: #18181b;">
+                        <button type="submit" class="btn btn-primary btn-sm fw-semibold rounded-2 px-3 py-1 border-0 shadow-sm" style="background: #18181b;">
                             <i class="bi bi-shield-check me-1 small"></i> Save Settings
                         </button>
                     </div>

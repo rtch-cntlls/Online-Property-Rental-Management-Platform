@@ -19,12 +19,11 @@
                 <h5 class="fw-bold text-dark m-0 tracking-tight">Create New Listing</h5>
             </div>
             <div class="d-flex gap-2">
-                <a href="{{ route('host.properties') }}" class="btn btn-light border btn-sm rounded-pill px-3 fw-medium">Cancel</a>
-                <button type="button" id="prevBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-medium d-none" onclick="changeStep(-1)">Back</button>
-                <button type="button" id="nextBtn" class="btn btn-primary btn-sm rounded-pill px-3 fw-medium border-0" 
-                    style="background-color: #df512e; "
+                <a href="{{ route('host.properties') }}" class="btn btn-secondary border btn-sm px-3 fw-medium">Cancel</a>
+                <button type="button" id="prevBtn" class="btn btn-outline-secondary btn-sm px-3 fw-medium d-none" onclick="changeStep(-1)">Back</button>
+                <button type="button" id="nextBtn" class="btn btn-primary btn-sm px-3 fw-medium border-0"
                     onclick="changeStep(1)">Next Step</button>
-                <button type="submit" id="submitBtn" class="btn btn-success btn-sm rounded-pill px-3 fw-medium shadow-sm d-none">
+                <button type="submit" id="submitBtn" class="btn btn-success btn-sm px-3 fw-medium shadow-sm d-none">
                     <i class="bi bi-cloud-arrow-up me-1"></i>Publish Listing
                 </button>
             </div>
@@ -51,16 +50,16 @@
             </div>
         </div>
 
-        <div class="row g-3.5">
+        <div class="row g-3">
             <div class="col-12">
 
                 <div class="card border bg-white rounded-4 shadow-sm wizard-step" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3.5 px-4">
+                    <div class="card-header bg-white border-0 pt-3 px-4">
                         <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-info-circle me-2 text-primary"></i>Basic Information</h6>
                         <p class="text-muted mb-0" style="font-size: 0.75rem;">Set up your property's foundational search and context terms.</p>
                     </div>
-                    <div class="card-body p-4 pt-2.5">
-                        <div class="mb-3.5">
+                    <div class="card-body p-4 pt-2">
+                        <div class="mb-3">
                             <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Property Title</label>
                             <input type="text" name="title" class="form-control form-control-sm @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="e.g. Modern Minimalist Condo near IT Park" required>
                             @error('title')<div class="invalid-feedback" style="font-size: 0.725rem;">{{ $message }}</div>@enderror
@@ -74,11 +73,11 @@
                 </div>
 
                 <div class="card border bg-white rounded-4 shadow-sm wizard-step d-none" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3.5 px-4">
+                    <div class="card-header bg-white border-0 pt-3 px-4">
                         <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-house-gear me-2 text-primary"></i>Logistics & Capacities</h6>
                         <p class="text-muted mb-0" style="font-size: 0.75rem;">Specify structural taxonomy, operational constraints, and room breakdowns.</p>
                     </div>
-                    <div class="card-body p-4 pt-2.5">
+                    <div class="card-body p-4 pt-2">
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Property Type</label>
@@ -102,7 +101,7 @@
                             </div>
                         </div>
                 
-                        <div class="row g-3 mb-3.5">
+                        <div class="row g-3 mb-3">
                             <div class="col-6 col-md-3">
                                 <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Max Guests</label>
                                 <input type="number" name="max_guests" class="form-control form-control-sm @error('max_guests') is-invalid @enderror" value="{{ old('max_guests', 1) }}" required>
@@ -142,12 +141,12 @@
                 </div>
 
                 <div class="card border bg-white rounded-4 shadow-sm wizard-step d-none" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3.5 px-4">
+                    <div class="card-header bg-white border-0 pt-3 px-4">
                         <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-stars me-2 text-primary"></i>Amenities</h6>
                         <p class="text-muted mb-0" style="font-size: 0.75rem;">Select inclusions based on your chosen listing type.</p>
                     </div>
-                    <div class="card-body p-4 pt-2.5">
-                        <div id="amenities-container" class="d-flex flex-wrap gap-1.5 py-2">
+                    <div class="card-body p-4 pt-2">
+                        <div id="amenities-container" class="d-flex flex-wrap gap-1 py-2">
                             <div class="text-muted small py-2 italic">Please select a Property Type first to see available amenities.</div>
                         </div>
                         <input type="hidden" name="amenities" id="amenities-input" value="{{ old('amenities', '') }}">
@@ -155,11 +154,11 @@
                 </div>
 
                 <div class="card border bg-white rounded-4 shadow-sm wizard-step d-none" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3.5 px-4">
+                    <div class="card-header bg-white border-0 pt-3 px-4">
                         <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-wallet2 me-2 text-primary"></i>Photos & Financial Ratios</h6>
                         <p class="text-muted mb-0" style="font-size: 0.75rem;">Upload media galleries and configure platform fee margins.</p>
                     </div>
-                    <div class="card-body p-4 pt-2.5">
+                    <div class="card-body p-4 pt-2">
                         <div class="row g-4">
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Property Photos</label>
@@ -191,7 +190,7 @@
                                     </div>
                                 </div>
                                 <div class="p-3 bg-light rounded-3 mt-1 border" style="border-color: #e2e8f0 !important;">
-                                    <div class="d-flex justify-content-between mb-1.5" style="font-size: 0.75rem;">
+                                    <div class="d-flex justify-content-between mb-1" style="font-size: 0.75rem;">
                                         <span class="text-secondary">Platform Fee (3%)</span>
                                         <span class="text-danger fw-medium" id="fee-amount">- ₱0.00</span>
                                     </div>

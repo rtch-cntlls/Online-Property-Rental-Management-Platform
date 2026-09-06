@@ -2,9 +2,8 @@
 @section('title', 'My Trips & Bookings')
 
 @section('content')
-<div class="min-vh-100 py-4 mt-3">
-    <div class="container" style="max-width: 1140px;">
-        
+<div class="container p-4 p-lg-0 mt-4 mb-4">
+    <div> 
         @if(session('success'))
             <div class="alert alert-success border border-success-subtle shadow-sm rounded-3 py-2 px-3 mb-4 fs-7 text-success bg-success-subtle d-flex align-items-center gap-2" role="alert">
                 <i class="fas fa-check-circle flex-shrink-0"></i> 
@@ -19,7 +18,7 @@
             </div>
         @endif
 
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center bg-white p-4 rounded border border-light-subtle shadow-sm mb-4 gap-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center bg-white p-4 rounded shadow-sm gap-3">
             <div>
                 <h1 class="h4 fw-bold text-dark mb-1">My Trips & Reservations</h1>
                 <p class="text-muted small mb-0">Manage upcoming stays, process secure payments, and review past travel experiences.</p>
@@ -35,7 +34,7 @@
             @forelse($reservations as $res)
                 @continue(!$res->property)
                 <div class="col-md-6 col-lg-4">
-                    <div class="card bg-white border border-light-subtle shadow-sm rounded overflow-hidden h-100 d-flex flex-column transition-hover">
+                    <div class="card bg-white border border-light-subtle shadow-sm rounded-3 overflow-hidden h-100 d-flex flex-column transition-hover">
                         
                         <div class="position-relative overflow-hidden" style="height: 180px;">
                             <img src="{{ asset($res->property->images[0]->image_path ?? 'images/no-image.png') }}"
@@ -160,7 +159,7 @@
                 @if(!empty($res->paid_at) && now()->gt(\Carbon\Carbon::parse($res->check_out)))
                     <div class="modal fade" id="reviewModal{{ $res->id }}" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
-                            <div class="modal-content border-0 shadow-lg rounded-4">
+                            <div class="modal-content border-0 shadow-lg rounded-3">
                                 <form action="{{ route('guest.reservations.review', $res->id) }}" method="POST">
                                     @csrf
                                     <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex justify-content-between align-items-start">
@@ -199,7 +198,7 @@
 
             @empty
                 <div class="col-12 py-5">
-                    <div class="card bg-white border border-light-subtle shadow-sm rounded-4 text-center p-5 mx-auto" style="max-width: 500px;">
+                    <div class="card bg-white border border-light-subtle shadow-sm rounded-3 text-center p-5 mx-auto" style="max-width: 500px;">
                         <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-secondary border border-light-subtle mx-auto" 
                              style="width: 64px; height: 64px;">
                             <i class="fas fa-suitcase-rolling fs-4"></i>

@@ -16,10 +16,10 @@
     <link rel="stylesheet" href="{{ asset('css/guest/auth.css')}}">
     <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
 </head>
-<body class="bg-white text-dark app-body-font">
+<body class="bg-white text-dark app-body-font overflow-x-hidden">
 
     <nav class="navbar navbar-expand-lg bg-white fixed-top py-2 compact-navbar">
-        <div class="container px-md-5">
+        <div class="container px-3 px-md-5">
             <a class="navbar-brand fw-bold text-dark d-flex align-items-center logo gap-2" href="{{ url('/') }}">
                 @php
                     $logoPath = $siteSettings && $siteSettings->site_logo 
@@ -61,10 +61,10 @@
 
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 pt-3 pt-lg-0 border-top border-light-subtle border-top-lg-0">
                     @auth
-                        <div class="d-lg-none p-3 mb-2 rounded-3 bg-light">
-                            <div class="d-flex align-items-center gap-3">
+                        <div class="d-lg-none w-100">
+                            <div class="d-flex align-items-center gap-3 pb-3 mb-2 border-bottom border-light-subtle px-1">
                                 <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}" 
-                                     alt="Profile Picture" width="40" height="40" class="rounded-circle border border-white shadow-sm">
+                                     alt="Profile Picture" width="40" height="40" class="rounded-circle border border-light-subtle">
                                 <div class="overflow-hidden">
                                     <p class="m-0 fw-bold text-dark text-truncate small">{{ auth()->user()->name }}</p>
                                     <p class="m-0 text-primary fw-medium account-role-label">
@@ -72,6 +72,34 @@
                                     </p>
                                     <p class="m-0 text-muted text-truncate account-email-label">{{ auth()->user()->email }}</p>
                                 </div>
+                            </div>
+
+                            <div class="d-flex flex-column gap-1 py-1">
+                                @if(auth()->user()->role !== 'host')
+                                    <a class="mobile-nav-item text-primary" href="{{ route('guest.upgrade.form') }}">
+                                        <i class="bi bi-arrow-up-circle fs-6 me-2"></i> Convert to host account
+                                    </a>
+                                @endif
+                                @if(auth()->user()->role === 'host')
+                                    <a class="mobile-nav-item" href="{{ route('host.dashboard') }}">
+                                        <i class="bi bi-speedometer2 fs-6 me-2 text-muted"></i> Host Dashboard
+                                    </a>
+                                @endif
+                                <a class="mobile-nav-item" href="{{ route('guest.reservations') }}">
+                                    <i class="bi bi-calendar-check fs-6 me-2 text-muted"></i> My Reservations
+                                </a>
+                                <a class="mobile-nav-item" href="{{ route('guest.settings') }}">
+                                    <i class="bi bi-gear fs-6 me-2 text-muted"></i> Account Settings
+                                </a>
+                                
+                                <div class="my-2 border-top border-light-subtle"></div>
+
+                                <form action="{{ route('guest.logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="mobile-nav-item text-danger border-0 bg-transparent w-100 text-start">
+                                        <i class="bi bi-box-arrow-right fs-6 me-2"></i> Logout
+                                    </button>
+                                </form>
                             </div>
                         </div>
 
@@ -133,31 +161,6 @@
                                 </li>                
                             </ul>
                         </div>
-
-                        <div class="d-lg-none d-flex flex-column gap-1 w-100">
-                            @if(auth()->user()->role !== 'host')
-                                <a class="btn btn-light text-start fw-medium rounded py-2 small d-flex align-items-center text-primary" href="{{ route('guest.upgrade.form') }}">
-                                    <i class="bi bi-arrow-up-circle me-2"></i> Convert to host account
-                                </a>
-                            @endif
-                            @if(auth()->user()->role === 'host')
-                                <a class="btn btn-light text-start fw-medium rounded py-2 small" href="{{ route('host.dashboard') }}">
-                                    <i class="bi bi-speedometer2 me-2 text-muted"></i> Host Dashboard
-                                </a>
-                            @endif
-                            <a class="btn btn-light text-start fw-medium rounded py-2 small" href="{{ route('guest.reservations') }}">
-                                <i class="bi bi-calendar-check me-2 text-muted"></i> My Reservations
-                            </a>
-                            <a class="btn btn-light text-start fw-medium rounded py-2 small" href="{{ route('guest.settings') }}">
-                                <i class="bi bi-gear me-2 text-muted"></i> Account Settings
-                            </a>
-                            <form action="{{ route('guest.logout') }}" method="POST" class="mt-1">
-                                @csrf
-                                <button type="submit" class="btn btn-danger text-start fw-semibold py-2 rounded small d-flex align-items-center w-100">
-                                    <i class="bi bi-box-arrow-right me-2"></i> Logout
-                                </button>
-                            </form>
-                        </div>
                     @endauth
 
                     @guest
@@ -175,18 +178,18 @@
         </div>
     </nav>
 
-    <main class="main-content-wrapper">
+    <main class="main-content-wrapper overflow-hidden">
         @yield('content')
     </main>
 
-    <footer id="contact" class="py-5 footer-container-dark">
-        <div class="container pt-4 px-md-5">
+    <footer id="contact" class="py-5 footer-container-dark overflow-hidden">
+        <div class="container pt-4 px-3 px-md-5">
             @php
                 $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
                 $tagline = $siteSettings && $siteSettings->tagline ? $siteSettings->tagline : 'A simple and reliable platform for listing properties and booking stays with ease.';
             @endphp
             
-            <div class="row g-5">
+            <div class="row g-4 g-lg-5">
                 <div class="col-lg-4">
                     <h5 class="fw-bold mb-3 text-white d-flex align-items-center gap-2 footer-title">
                         <img src="{{ $logoPath }}" alt="" width="22" height="22" class="footer-logo-invert">
@@ -231,10 +234,10 @@
                     <div class="p-4 rounded-4 footer-newsletter-box">
                         <h6 class="fw-bold text-white mb-1 small">Stay Updated</h6>
                         <p class="small mb-3 footer-newsletter-desc">Join our operations updates list for curated rental metrics.</p>
-                        <form class="d-flex position-relative align-items-center">
-                            <input type="email" class="form-control text-white rounded-pill ps-4 py-2 shadow-none footer-input" 
+                        <form class="d-flex flex-column flex-sm-row gap-2">
+                            <input type="email" class="form-control text-white rounded-pill ps-3 py-2 shadow-none footer-input" 
                                    placeholder="Your operational email">
-                            <button class="btn btn-primary rounded-pill px-3 py-1.5 position-absolute end-0 me-1 fw-semibold small shadow-sm footer-join-btn">
+                            <button class="btn btn-primary rounded-pill px-3 py-2 fw-semibold small shadow-sm footer-join-btn">
                                 Join
                             </button>
                         </form>

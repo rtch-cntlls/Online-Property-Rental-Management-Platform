@@ -1,5 +1,5 @@
 <section id="about" class="about-section">
-    <div class="container about-container px-md-5">
+    <div class="container about-container p-4 p-lg-0 px-lg-5">
         @php
             $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
         @endphp

@@ -6,7 +6,7 @@
 <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css' rel='stylesheet' />
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
 <div class="container-fluid px-0">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 bg-white p-4 rounded-4 shadow-sm border border-light">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 bg-white p-4 rounded-3 shadow-sm border border-light">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
                 <span class="badge bg-light text-secondary border px-2 py-1" style="font-size: 10px; font-weight: 700; letter-spacing: 0.05em;">OPERATIONS HUB</span>
@@ -24,13 +24,13 @@
             </select>
         </div>
     </div>
-    <div class="card border-0 rounded-4 bg-white shadow-sm p-4">
+    <div class="card border-0 rounded-3 bg-white shadow-sm p-4">
         <div id="hostMultiCalendar" style="min-height: 700px;"></div>
     </div>
 </div>
 <div class="modal fade" id="reservationDetailsModal" tabindex="-1" aria-labelledby="reservationModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-content border-0 rounded-3 shadow">
             <div class="modal-header border-bottom px-4 py-3 bg-light rounded-top-4">
                 <h6 class="modal-title fw-bold text-dark mb-0" id="reservationModalLabel">Reservation Details</h6>
                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>

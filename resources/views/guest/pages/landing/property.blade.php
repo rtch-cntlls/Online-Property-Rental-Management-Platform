@@ -1,17 +1,16 @@
 <section id="properties" class="py-5">
-    <div class="container px-md-5">
+    <div class="container p-3 p-lg-0 px-lg-5">
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
-                <h3 class="fw-bold text-dark mb-1 tracking-tight" style="font-size: 1.75rem; letter-spacing: -0.5px;">Latest Properties</h3>
-                <p class="text-muted small mb-0">Explore our newest curated stays across prime destinations</p>
+                <h4 class="fw-bold text-dark mb-1 tracking-tight property-title" style="font-size: 1.75rem; letter-spacing: -0.5px;">Latest Properties</h4>
             </div>
             <a href="{{ route('guest.properties.index') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-medium transition-all" style="font-size: 0.8rem;">
-                View all properties
+                View all
             </a>
         </div>
 
         @if($properties->isEmpty())
-            <div class="text-center py-5 rounded-4 border border-dashed border-secondary-subtle" style="background: #fafafa; --bs-border-opacity: 0.4;">
+            <div class="text-center py-5 rounded-3 border border-dashed border-secondary-subtle" style="background: #fafafa; --bs-border-opacity: 0.4;">
                 <img src="{{ asset('images/house.svg') }}" alt="No properties available" width="140" class="mb-3 opacity-50">
                 <h5 class="text-dark fw-semibold mb-1" style="font-size: 1rem;">No properties available</h5>
                 <p class="text-muted small mb-0">Check back later or adjust your active filtering options.</p>

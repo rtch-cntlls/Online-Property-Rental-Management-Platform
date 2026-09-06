@@ -10,41 +10,50 @@
             <p class="text-muted mb-0" style="font-size: 0.85rem;">Monitor guest feedback, ratings, and experience evaluations for your listing properties.</p>
         </div>
     </div>
+
     <div class="row g-3 mb-4">
-        <div class="col-md-5">
-            <div class="card border border-light-subtle rounded-3 p-4 bg-white">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-2 bg-warning bg-opacity-10 text-warning p-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
-                        <i class="bi bi-star-fill fs-5"></i>
+        @foreach($cards as $card)
+            <div class="col-12 col-sm-6 col-xl-4">
+                <div class="card border-0 rounded-3 bg-white p-4 h-100 shadow-sm">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-dark fw-semibold small text-uppercase tracking-wider" style="font-size: 0.8rem;">
+                            {{ $card['title'] }}
+                        </span>
+                        @if(isset($card['icon']))
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center text-dark shadow-sm" style="width: 32px; height: 32px;">
+                                <i class="bi {{ $card['icon'] }} fs-6"></i>
+                            </div>
+                        @endif
                     </div>
-                    <div>
-                        <span class="text-muted d-block" style="font-size: 0.78rem;">Average Overall Rating</span>
-                        <h3 class="fw-bold text-dark mb-0" style="font-size: 1.4rem;">
-                            {{ number_format($averageRating, 1) }} <span class="text-muted fs-6 fw-normal">/ 5.0</span>
-                        </h3>
+                    
+                    <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                        <h5 class="fw-bold text-dark mb-0 tracking-tight">
+                            @if($card['is_currency'])
+                                <span class="fs-5 fw-normal text-muted me-1">PHP</span>
+                            @endif
+                            {{ $card['value'] }}
+                        </h5>
+                        
+                        <div class="d-flex align-items-center" style="font-size: 0.8rem;">
+                            @if($card['is_positive'])
+                                <span class="text-success fw-semibold me-1 d-inline-flex align-items-center">
+                                    <i class="bi bi-arrow-up-right me-1"></i>+{{ $card['growth'] }}%
+                                </span>
+                            @else
+                                <span class="text-danger fw-semibold me-1 d-inline-flex align-items-center">
+                                    <i class="bi bi-arrow-down-left me-1"></i>{{ $card['growth'] }}%
+                                </span>
+                            @endif
+                            <span class="text-muted opacity-75 small">vs last month</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-5">
-            <div class="card border border-light-subtle rounded-3 p-4 bg-white">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-2 bg-secondary-subtle text-secondary p-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
-                        <i class="bi bi-chat-square-text-fill fs-5"></i>
-                    </div>
-                    <div>
-                        <span class="text-muted d-block" style="font-size: 0.78rem;">Total Feedback Received</span>
-                        <h3 class="fw-bold text-dark mb-0" style="font-size: 1.4rem;">
-                            {{ $totalReviewsCount }}
-                        </h3>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endforeach
     </div>
 
     <div class="border-0 bg-light rounded-3 mb-4">
-        <div class="">
+        <div>
             <form method="GET" action="{{ route('host.reviews') }}" class="row g-2 align-items-center">
                 <div class="col-md-4">
                     <select name="rating" class="form-select form-select-sm border-light-subtle shadow-none" style="font-size: 0.8rem;" onchange="this.form.submit()">
@@ -64,6 +73,7 @@
             </form>
         </div>
     </div>
+
     <div class="card border border-light-subtle rounded-3 overflow-hidden bg-white shadow-sm mb-4">
         <div class="card-body p-0">
             <div class="table-responsive">

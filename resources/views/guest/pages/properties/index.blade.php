@@ -1,14 +1,13 @@
 @extends('layouts.guest')
 @section('title', 'Properties')
 @section('content')
-<section class="py-5 min-vh-100">
-    <div class="container min-vh-100">
+<section class="py-5">
+    <div class="container p-4 p-lg-0 px-lg-5">
         @if($properties->isEmpty())
             <div class="text-center py-5">
-                <div class="display-1 text-muted opacity-25 mb-3"><i class="bi bi-search"></i></div>
-                <h3 class="fw-bold">No properties found</h3>
+                <h5 class="fw-bold property-title">No properties found</h5>
                 <p class="text-muted">Try adjusting your filters or search criteria.</p>
-                <a href="{{ route('guest.properties.index') }}" class="btn btn-dark rounded-pill">Clear all filters</a>
+                <a href="{{ route('guest.properties.index') }}" class="">Clear all filters</a>
             </div>
         @else
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 min-vh-100">

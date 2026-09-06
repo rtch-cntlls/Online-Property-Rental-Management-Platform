@@ -21,7 +21,7 @@
     @include('host.pages.billing.card')
 
     @include('host.pages.billing.filter')
-    <div class="card border border-light-subtle rounded-3 overflow-hidden bg-white shadow-sm mb-4" style="overflow: visible !important;">
+    <div class="card rounded-3 overflow-hidden bg-white shadow-sm mb-4">
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0" style="white-space: nowrap; font-size: 0.84rem;">
@@ -63,7 +63,7 @@
                                     </span>
                                 </td>
                 
-                                <td class="py-3 fw-bold text-dark font-monospace" style="font-size: 0.88rem;">
+                                <td class="py-3 fw-bold text-dark" style="font-size: 0.88rem;">
                                     ₱{{ number_format($tx->host_earnings, 2) }}
                                 </td>
                 

@@ -6,7 +6,7 @@
 <section class="position-relative d-flex align-items-center overflow-hidden py-5">
     <div class="position-absolute hero-bg">
     </div>
-    <div class="container position-relative hero-container py-5 px-5">
+    <div class="container hero-container p-4 p-lg-0 px-lg-5 mt-4 mb-4">
         <div class="row align-items-center justify-content-between g-5">
             <div class="col-lg-7 text-start">
                 <h2 class="text-white fw-bold mb-4 tracking-tight hero-title">
@@ -18,7 +18,7 @@
                     Discover verified apartments, houses, condos, and rooms for rent with secure online booking. Whether you want to find your next home or become a property host, our trusted marketplace connects you seamlessly.
                 </p>
 
-                <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-5 ">
                     <a href="{{ route('guest.properties.index') }}" class="btn btn-outline-light btn-sm px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
                         Explore Properties <i class="bi bi-arrow-right"></i>
                     </a>
@@ -36,8 +36,8 @@
             <div class="col-12">
                 <div class="modern-filter-container p-4 p-md-4 mx-auto">
                     <div class="mb-3 px-2">
-                        <span class="text-uppercase tracking-wider fw-bold text-dark small">
-                            <i class="bi bi-sliders me-2 text-dark"></i> Filter Your Search
+                        <span class="text-uppercase tracking-wider fw-bold small filter">
+                            <i class="bi bi-sliders me-2"></i> Filter Your Search
                         </span>
                     </div>
         
@@ -70,7 +70,7 @@
         
                         <div class="col-lg-3 col-md-6">
                             <div class="filter-input-wrapper rounded-3 px-4 py-1 d-flex align-items-center shadow-sm">
-                                <span class="text-dark fw-bold fs-5 me-3">₱</span>
+                                <span class="text-dark fw-bold fs-5 me-3 icon">₱</span>
                                 <div class="w-100">
                                     <input type="number" name="max_price" value="{{ request('max_price') }}" class="form-control border-0 text-dark bg-transparent shadow-none hero-input-field" placeholder="Max Price">
                                 </div>
