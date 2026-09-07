@@ -5,7 +5,7 @@
 
 <div class="d-flex align-items-center justify-content-center position-relative overflow-hidden login-wrapper-section">
 
-    <div class="container m-4 px-md-5">
+    <div class="container  p-2 p-lg-0 px-lg-5 mt-4 mb-4">
         <div class="row g-0 justify-content-center rounded-2 overflow-hidden bg-white border">
             
             <div class="col-lg-5 col-md-8 p-4 p-sm-5 d-flex flex-column justify-content-center">

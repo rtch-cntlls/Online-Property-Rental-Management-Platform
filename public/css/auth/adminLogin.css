@@ -27,7 +27,6 @@ body {
 .auth-card {
     background: #ffffff;
     border: 1px solid var(--brand-border);
-    border-radius: 1.25rem;
     box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
     overflow: hidden;
 }
@@ -59,23 +58,6 @@ body {
     color: #f1f5f9;
 }
 
-.form-control-saas {
-    background-color: #ffffff;
-    border: 1px solid var(--brand-border);
-    color: var(--brand-primary);
-    border-radius: 0.65rem;
-    padding: 0.75rem 1rem 0.75rem 2.75rem;
-    font-size: 0.925rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.form-control-saas:focus {
-    background-color: #ffffff;
-    border-color: var(--brand-primary);
-    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
-}
-
 .input-icon {
     position: absolute;
     left: 1rem;
@@ -83,24 +65,6 @@ body {
     transform: translateY(-50%);
     color: var(--brand-muted);
     z-index: 5;
-}
-
-.btn-saas-primary {
-    background-color: var(--brand-primary);
-    border: 1px solid var(--brand-primary);
-    color: #ffffff;
-    border-radius: 0.65rem;
-    padding: 0.75rem 1.25rem;
-    font-weight: 600;
-    font-size: 0.925rem;
-    transition: all 0.2s ease;
-}
-
-.btn-saas-primary:hover {
-    background-color: #1e293b;
-    border-color: #1e293b;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
 }
 
 .text-orange {
@@ -111,4 +75,16 @@ body {
     font-size: 0.75rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+}
+
+@media (max-width: 991.98px) {
+    .login-title{
+        font-size: 1.2rem !important;
+    }
+    .login-description{
+        font-size: 0.75rem !important;
+    }
+    .form-control{
+        font-size: 0.75rem !important;
+    }
 }

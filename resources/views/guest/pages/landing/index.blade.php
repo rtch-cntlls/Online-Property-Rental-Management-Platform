@@ -47,7 +47,7 @@
                             <div class="filter-input-wrapper rounded-3 px-4 py-1 d-flex align-items-center shadow-sm">
                                 <i class="bi bi-geo-alt text-dark fs-5 me-3"></i>
                                 <div class="w-100">
-                                    <input type="text" name="search" value="{{ request('search') }}" class="form-control border-0 text-dark bg-transparent shadow-none hero-input-field" placeholder="City, neighborhood...">
+                                    <input type="text" name="search" value="{{ request('search') }}" class="form-control form-control-sm border-0 text-dark bg-transparent shadow-none hero-input-field" placeholder="City, neighborhood...">
                                 </div>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
                             <div class="filter-input-wrapper rounded-3 px-4 py-1 d-flex align-items-center shadow-sm">
                                 <i class="bi bi-house text-dark fs-5 me-3"></i>
                                 <div class="w-100">
-                                    <select name="type" class="form-select border-0 text-dark bg-transparent shadow-none hero-select-field">
+                                    <select name="type" class="form-select form-select-sm border-0 text-dark bg-transparent shadow-none hero-select-field">
                                         <option value="" class="bg-white text-dark">All Types</option>
                                         @foreach($allTypes as $type)
                                             <option value="{{ $type }}" {{ request('type') == $type ? 'selected' : '' }} class="bg-white text-dark">
@@ -72,13 +72,13 @@
                             <div class="filter-input-wrapper rounded-3 px-4 py-1 d-flex align-items-center shadow-sm">
                                 <span class="text-dark fw-bold fs-5 me-3 icon">₱</span>
                                 <div class="w-100">
-                                    <input type="number" name="max_price" value="{{ request('max_price') }}" class="form-control border-0 text-dark bg-transparent shadow-none hero-input-field" placeholder="Max Price">
+                                    <input type="number" name="max_price" value="{{ request('max_price') }}" class="form-control form-control-sm border-0 text-dark bg-transparent shadow-none hero-input-field" placeholder="Max Price">
                                 </div>
                             </div>
                         </div>
         
                         <div class="col-lg-2 col-md-6">
-                            <button type="submit" class="btn btn-dark w-100 fw-semibold shadow-sm d-flex align-items-center justify-content-center gap-2 hero-submit-btn">
+                            <button type="submit" class="btn btn-primary btn-sm w-100">
                                 <i class="bi bi-search"></i> Search
                             </button>
                         </div>

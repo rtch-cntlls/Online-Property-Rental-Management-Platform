@@ -4,11 +4,11 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div class="container-fluid pe-2">
+<div>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <h4 class="fw-bold m-0 tracking-tight app-title">Hosts</h4>
+                <h4 class="fw-bold m-0 tracking-tight app-title">Property Host Management</h4>
                 <span class="badge fw-semibold rounded-pill px-2 py-1 app-badge-count">
                     {{ $hosts->total() }} total
                 </span>
@@ -31,14 +31,17 @@
                             <tr>
                                 <th class="ps-4 py-3 text-uppercase fw-bold">Host Profile</th>
                                 <th class="py-3 text-uppercase fw-bold">Contact Details</th>
-                                <th class="py-3 text-uppercase fw-bold">Application Status</th>
-                                <th class="text-center py-3 text-uppercase fw-bold">Properties</th>
-                                <th class="py-3 text-uppercase fw-bold">Applied Date</th>
+                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Application Status</th>
+                                <th class="text-center py-3 text-uppercase fw-bold d-none d-md-table-cell">Properties</th>
+                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Applied Date</th>
                                 <th class="pe-4 py-3 text-end text-uppercase fw-bold">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($hosts as $host)
+                                @php
+                                    $status = $host->hostProfile->status ?? 'pending';
+                                @endphp
                                 <tr>
                                     <td class="ps-4 py-3">
                                         <div class="d-flex align-items-center gap-2">
@@ -48,16 +51,19 @@
                                             </div>
                                             <div class="d-flex flex-column app-col-detail">
                                                 <a href="{{ route('admin.hosts.show', $host->id) }}" class="fw-semibold text-decoration-none text-truncate app-link-primary" title="{{ $host->name }}">
-                                                    {{ $host->name }}
+                                                    @php
+                                                        $nameParts = explode(' ', trim($host->name), 2);
+                                                    @endphp
+                                                    <div>{{ $nameParts[0] }}</div>
+                                                    @if(isset($nameParts[1]))
+                                                        <div>{{ $nameParts[1] }}</div>
+                                                    @endif
                                                 </a>
-                                                <span class="font-monospace app-user-id">
-                                                    usr_{{ $host->id }}
-                                                </span>
                                             </div>
                                         </div>
                                     </td>
                                     <td class="py-3">
-                                        <div class="d-flex flex-column">
+                                        <div class="d-flex flex-column contact-details">
                                             <span class="fw-medium text-truncate app-email" title="{{ $host->email }}">
                                                 {{ $host->email }}
                                             </span>
@@ -66,9 +72,9 @@
                                             </span>
                                         </div>
                                     </td>
-                                    <td class="py-3">
+                                    
+                                    <td class="py-3 d-none d-md-table-cell">
                                         @php
-                                            $status = $host->hostProfile->status ?? 'pending';
                                             $badgeConfig = [
                                                 'approved' => ['class' => 'app-badge-success', 'dot' => 'app-dot-success', 'label' => 'Approved'],
                                                 'pending'  => ['class' => 'app-badge-warning', 'dot' => 'app-dot-warning', 'label' => 'Pending Review'],
@@ -82,34 +88,37 @@
                                             {{ $cfg['label'] }}
                                         </span>
                                     </td>
-                                    <td class="text-center py-3">
+
+                                    <td class="text-center py-3 d-none d-md-table-cell">
                                         <span class="badge rounded-2 px-2 py-1 font-monospace app-tag">
                                             {{ $host->properties_count ?? 0 }}
                                         </span>
                                     </td>
-                                    <td class="py-3">
+
+                                    <td class="py-3 d-none d-md-table-cell">
                                         <span class="font-monospace app-date">
                                             {{ $host->created_at->format('Y-m-d') }}
                                         </span>
                                     </td>
+
                                     <td class="pe-4 py-3 text-end">
                                         <div class="d-flex justify-content-end align-items-center gap-1">
-                                            @if(($host->hostProfile->status ?? '') === 'pending')
-                                                <button type="button" class="btn btn-sm fw-semibold px-2 py-1 app-btn-action-primary" 
+                                            @if($status === 'pending')
+                                                <button type="button" class="btn btn-primary btn-sm fw-semibold px-2 py-1" 
                                                         data-bs-toggle="modal" 
                                                         data-bs-target="#approveModal{{ $host->id }}">
                                                     Approve
                                                 </button>
+                                            @else
+                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="btn btn-dark btn-sm fw-semibold px-2 py-1">
+                                                    View Details
+                                                </a>
                                             @endif
-
-                                            <a href="{{ route('admin.hosts.show', $host->id) }}" class="btn btn-sm bg-white fw-semibold px-2 py-1 app-btn-action-outline">
-                                                View Details
-                                            </a>
                                         </div>
                                     </td>
                                 </tr>
 
-                                @if(($host->hostProfile->status ?? '') === 'pending')
+                                @if($status === 'pending')
                                     @include('admin.pages.hosts.status', ['host' => $host])
                                 @endif
                             @endforeach

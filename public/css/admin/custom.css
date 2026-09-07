@@ -1,4 +1,4 @@
-/* Container & Headers */
+
 .app-container {
     font-family: inherit;
 }
@@ -18,7 +18,6 @@
     border: 1px solid #e2e8f0;
 }
 
-/* Tab Bar Component */
 .app-tab-bar {
     background-color: #f1f5f9;
     border: 1px solid #e2e8f0;
@@ -47,7 +46,6 @@
     color: #be123c !important;
 }
 
-/* Status Dots */
 .app-dot {
     width: 6px;
     height: 6px;
@@ -62,7 +60,6 @@
     background-color: #f43f5e;
 }
 
-/* Card Backgrounds & Metrics */
 .app-card-bg {
     background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.85) 100%), url('/images/card.jpg');
     background-size: cover;
@@ -73,14 +70,12 @@
 .app-metric-title {
     font-size: 0.90rem;
     letter-spacing: 0.05em;
-    color: #7a7a7a;
 }
 .app-metric-subtext {
     font-size: 0.72rem;
     color: #94a3b8;
 }
 
-/* Metric Status Colors */
 .app-icon-success {
     background-color: #ecfbfd;
     color: #017fc8;
@@ -107,9 +102,8 @@
     color: #b91c1c;
 }
 
-/* Search Box Controls */
 .app-search-box {
-    width: 300px;
+    width: 500px;
 }
 .app-search-icon {
     border-color: #cbd5e1 !important;
@@ -120,6 +114,9 @@
     border-color: #cbd5e1 !important;
     font-size: 0.78rem;
     color: #1e293b;
+}
+.select-text{
+     font-size: 0.78rem;
 }
 .app-btn-icon {
     border: 1px solid #cbd5e1 !important;
@@ -132,7 +129,6 @@
     color: #0f172a;
 }
 
-/* Table Styles */
 .app-table {
     white-space: nowrap;
 }
@@ -141,7 +137,7 @@
     border-bottom: 1px solid #e2e8f0;
 }
 .app-table th {
-    font-size: 0.67rem;
+    font-size: 0.8rem;
     letter-spacing: 0.06em;
     color: #64748b;
 }
@@ -156,7 +152,6 @@
     background-color: #f8fafc !important;
 }
 
-/* Specific Host Element Styles */
 .app-avatar {
     width: 36px;
     height: 36px;
@@ -164,31 +159,30 @@
 }
 .app-link-primary {
     color: #0f172a;
-    font-size: 0.85rem;
+    font-size: 0.90rem;
 }
 .app-link-primary:hover {
     color: #0284c7;
 }
 .app-user-id {
-    font-size: 0.72rem;
+    font-size: 0.90rem;
     color: #94a3b8;
 }
 .app-email {
-    font-size: 0.82rem;
+    font-size: 0.90rem;
     color: #334155;
     max-width: 200px;
 }
 .app-date {
-    font-size: 0.78rem;
+   font-size: 0.90rem;
     color: #64748b;
 }
 
-/* Columns & Text Helpers */
 .app-col-detail {
     max-width: 250px;
 }
 .app-subtext {
-    font-size: 0.72rem;
+    font-size: 0.80rem;
     color: #94a3b8;
 }
 .app-tag {
@@ -198,7 +192,6 @@
     border: 1px solid #e2e8f0;
 }
 
-/* Status Badges & Dots */
 .app-status-badge {
     font-size: 0.71rem;
     font-weight: 600;
@@ -222,7 +215,7 @@
 
 .app-badge-success {
     background-color: #ecfdf5;
-    color: #047857;
+    color: #09956d;
     border-color: #a7f3d0 !important;
 }
 .app-badge-warning {
@@ -240,31 +233,6 @@
     color: #475569;
     border-color: #cbd5e1 !important;
 }
-
-/* Action Buttons */
-.app-btn-action-primary {
-    font-size: 0.74rem;
-    color: #047857;
-    background-color: #ecfdf5;
-    border: 1px solid #a7f3d0 !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-}
-.app-btn-action-primary:hover {
-    background-color: #d1fae5;
-    color: #065f46;
-}
-.app-btn-action-outline {
-    font-size: 0.74rem;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-    color: #334155;
-}
-.app-btn-action-outline:hover {
-    background-color: #f8fafc;
-    color: #0f172a;
-}
-
-/* Empty State */
 .app-empty-icon-wrap {
     width: 48px;
     height: 48px;
@@ -293,7 +261,6 @@
     background-color: #f8fafc;
 }
 
-/* Pagination */
 .app-pagination-info {
     font-size: 0.73rem;
     color: #64748b;
@@ -316,7 +283,6 @@
     color: #ffffff !important;
 }
 
-/* SweetAlert Modal Tweaks */
 .modal-text-muted {
     font-size: 13px !important;
     line-height: 1.5 !important;

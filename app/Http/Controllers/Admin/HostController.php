@@ -69,7 +69,7 @@ class HostController extends Controller
 
         $cards = [
             [
-                'title'        => 'Approved Hosts',
+                'title'        => 'Approved',
                 'value'        => number_format($approvedTotal),
                 'icon'         => 'bi-person-check-fill',
                 'icon_class'   => 'app-icon-success',
@@ -78,7 +78,7 @@ class HostController extends Controller
                 'growth_icon'  => $approvedGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
             ],
             [
-                'title'        => 'Pending Review',
+                'title'        => 'Pending',
                 'value'        => number_format($pendingTotal),
                 'icon'         => 'bi-hourglass-split',
                 'icon_class'   => 'app-icon-warning',
@@ -87,7 +87,7 @@ class HostController extends Controller
                 'growth_icon'  => $pendingGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
             ],
             [
-                'title'        => 'Rejected Applications',
+                'title'        => 'Rejected',
                 'value'        => number_format($rejectedTotal),
                 'icon'         => 'bi-person-x-fill',
                 'icon_class'   => 'app-icon-danger',

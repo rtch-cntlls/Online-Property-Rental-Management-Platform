@@ -25,8 +25,8 @@
         $redPart = substr($siteName, -5);
     @endphp
 
-    <div class="container auth-container d-flex align-items-center justify-content-center px-3">
-        <div class="row auth-card w-100 m-0">
+    <div class="container auth-container d-flex align-items-center justify-content-center px-3 ">
+        <div class="row auth-card w-100 m-0 p-2 p-lg-0 rounded-3">
             
             <div class="col-lg-6 auth-sidebar d-none d-lg-flex flex-column justify-content-between p-5 text-white">
                 <div>
@@ -66,7 +66,7 @@
                     <span class="font-monospace text-white fw-semibold">v2.4.0-stable</span>
                 </div>
             </div>
-            <div class="col-lg-6 bg-white p-4 p-sm-5 d-flex flex-column justify-content-center">
+            <div class="col-lg-6 bg-white p-4 p-lg-0 d-flex flex-column justify-content-center">
                 
                 <div class="w-100 mx-auto" style="max-width: 400px;">
                     <div class="d-flex d-lg-none align-items-center gap-2 mb-4">
@@ -77,8 +77,8 @@
                     </div>
 
                     <div class="mb-4">
-                        <h2 class="fw-bold text-dark tracking-tight mb-1" style="font-size: 1.65rem;">Admin Sign In</h2>
-                        <p class="text-muted small mb-0">Authenticate with your management credentials.</p>
+                        <h2 class="fw-bold text-dark tracking-tight mb-1 login-title">Admin Sign In</h2>
+                        <p class="text-muted small mb-0 login-description">Authenticate with your management credentials.</p>
                     </div>
 
                     @if (session('error'))
@@ -92,10 +92,9 @@
                         @csrf
                         
                         <div class="mb-3">
-                            <label for="email" class="form-label small fw-bold text-secondary mb-1">Administrator Email</label>
+                            <label for="email" class="form-label small mb-2">Administrator Email</label>
                             <div class="position-relative">
-                                <i class="bi bi-envelope input-icon"></i>
-                                <input type="email" class="form-control form-control-saas @error('email') is-invalid @enderror"
+                                <input type="email" class="form-control @error('email') is-invalid @enderror"
                                        id="email" name="email" value="{{ old('email') }}" placeholder="admin@marketplace.com" required autocomplete="email" autofocus>
                             </div>
                             @error('email')
@@ -105,12 +104,11 @@
 
                         <div class="mb-4">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="password" class="form-label small fw-bold text-secondary mb-0">Password</label>
+                                <label for="password" class="form-label small mb-1">Password</label>
                                 <a href="#" class="text-decoration-none small fw-semibold text-muted hover-dark transition-all" style="font-size: 0.78rem;">Reset credentials?</a>
                             </div>
                             <div class="position-relative">
-                                <i class="bi bi-shield-lock input-icon"></i>
-                                <input type="password" class="form-control form-control-saas @error('password') is-invalid @enderror"
+                                <input type="password" class="form-control @error('password') is-invalid @enderror"
                                        id="password" name="password" placeholder="••••••••••••" required autocomplete="current-password">
                             </div>
                             @error('password')
@@ -128,8 +126,8 @@
                         </div>
 
                         <div>
-                            <button type="submit" class="btn btn-saas-primary w-100 d-flex align-items-center justify-content-center gap-2 shadow-sm" id="loginBtn">
-                                <span id="btnText">Access Control Center</span>
+                            <button type="submit" class="btn btn-dark btn-sm w-100 rounded-3 py-2" id="loginBtn">
+                                <span id="btnText">Access Control Center</span> 
                                 <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                             </button>                        
                         </div>

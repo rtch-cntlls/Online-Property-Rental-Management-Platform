@@ -2,11 +2,11 @@
 @section('title', 'Properties')
 @section('content')
 @include('components.sweetAlert')
-<div class="container-fluid pe-2">
+<div>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <h4 class="fw-bold m-0 tracking-tight app-title">Properties</h4>
+                <h4 class="fw-bold m-0 tracking-tight app-title">Host Property Management</h4>
                 <span class="badge fw-semibold rounded-pill px-2 py-1 app-badge-count">
                     {{ $properties->total() }} total
                 </span>

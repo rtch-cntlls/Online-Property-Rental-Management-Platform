@@ -4,7 +4,7 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div class="container-fluid pe-2">
+<div>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
@@ -34,7 +34,7 @@
                         <div class="position-relative d-inline-block mb-3">
                             <img src="{{ $admin->profile_image ? asset('admins/' . $admin->profile_image) : asset('images/NewLogo.png') }}" 
                                  alt="{{ $admin->name }}"  width="126" height="126"
-                                 class="rounded-circle border object-fit-cover"
+                                 class="rounded-circle border object-fit-cover profile-avatar"
                                  id="avatarPreview">
                             
                             <label for="profile_image" class="position-absolute bottom-0 end-0 rounded-circle bg-dark text-white px-2 py-1 border border-white cursor-pointer" title="Change Avatar">
@@ -65,16 +65,16 @@
                 <div class="border-top px-4 py-3 bg-light-subtle rounded-bottom-3">
                     <div class="d-flex justify-content-between align-items-center py-1">
                         <span class="app-subtext text-secondary">Joined Date</span>
-                        <span class="fw-medium font-monospace app-info-value">{{ $admin->created_at ? $admin->created_at->format('M d, Y') : 'N/A' }}</span>
+                        <span class="fw-medium app-info-value">{{ $admin->created_at ? $admin->created_at->format('M d, Y') : 'N/A' }}</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-8">
+        <div class="col-lg-8 ">
             <div class="card border-0 shadow-sm rounded bg-white overflow-hidden">
                 <div class="card-header bg-white border-bottom border-light px-4 py-3 d-flex align-items-center gap-2">
-                    <i class="bi bi-person-badge text-primary fs-5"></i>
+                    <i class="bi bi-person-badge text-primary"></i>
                     <h6 class="fw-semibold text-dark m-0">Personal Details</h6>
                 </div>
                 <div class="card-body p-4">
@@ -84,7 +84,7 @@
                             <div class="col-md-6">
                                 <label for="name" class="form-label fw-medium text-dark small mb-1">Full Name <span class="text-danger">*</span></label>
                                 <input type="text" 
-                                       class="form-control shadow-none @error('name') is-invalid @enderror" 
+                                       class="form-control profile-form-control shadow-none @error('name') is-invalid @enderror" 
                                        id="name" 
                                        name="name" 
                                        value="{{ old('name', $admin->name) }}" 
@@ -98,7 +98,7 @@
                             <div class="col-md-6">
                                 <label for="email" class="form-label fw-medium text-dark small mb-1">Email Address <span class="text-danger">*</span></label>
                                 <input type="email" 
-                                       class="form-control shadow-none @error('email') is-invalid @enderror" 
+                                       class="form-control profile-form-control shadow-none @error('email') is-invalid @enderror" 
                                        id="email" 
                                        name="email" 
                                        value="{{ old('email', $admin->email) }}" 
@@ -112,7 +112,7 @@
                             <div class="col-md-6">
                                 <label for="phone" class="form-label fw-medium text-dark small mb-1">Phone Number</label>
                                 <input type="text" 
-                                       class="form-control shadow-none @error('phone') is-invalid @enderror" 
+                                       class="form-control profile-form-control shadow-none @error('phone') is-invalid @enderror" 
                                        id="phone" 
                                        name="phone" 
                                        value="{{ old('phone', $admin->phone) }}" 
@@ -124,13 +124,13 @@
 
                             <div class="col-md-6">
                                 <label class="form-label fw-medium text-dark small mb-1">Account Role</label>
-                                <input type="text" class="form-control bg-light text-muted shadow-none" value="Super Administrator" readonly>
+                                <input type="text" class="form-control profile-form-control bg-light text-muted shadow-none" value="Super Administrator" readonly>
                             </div>
 
                             <div class="col-12 mt-4">
                                 <div class="p-3 rounded-3 bg-light-subtle border border-light d-flex align-items-start gap-2">
-                                    <i class="bi bi-shield-check text-primary fs-5 mt-n1"></i>
-                                    <div class="small text-secondary">
+                                    <i class="bi bi-shield-check text-primary"></i>
+                                    <div class="small text-secondary profile-info-text">
                                         Your email address serves as your system login credential. Ensure your phone number is updated for account recovery and critical system alerts.
                                     </div>
                                 </div>

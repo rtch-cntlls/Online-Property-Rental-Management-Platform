@@ -4,9 +4,6 @@
 
             <div class="p-3 d-flex align-items-center justify-content-between border-bottom border-light-subtle bg-light-subtle/50">
                 <div class="d-flex align-items-center gap-2">
-                    <div class="d-flex align-items-center justify-content-center bg-teal-subtle text-teal rounded-circle" style="width: 24px; height: 24px; background-color: #f0fdfa; color: #0d9488;">
-                        <i class="bi bi-shield-check-fill" style="font-size: 0.85rem;"></i>
-                    </div>
                     <h6 class="fw-bold mb-0 text-dark" style="font-size: 0.92rem; letter-spacing: -0.01em;">Verify Host Application</h6>
                 </div>
                 <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close" style="font-size: 0.72rem;"></button>
@@ -50,9 +47,6 @@
                         <div class="border border-light-subtle rounded-3 p-3 bg-white h-100">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="text-uppercase text-muted fw-bold tracking-wider" style="font-size: 0.62rem; letter-spacing: 0.06em;">Verification Credentials</span>
-                                <span class="badge bg-light text-secondary border border-light-subtle rounded-1 text-uppercase" style="font-size: 9px; font-weight: 600; padding: 2px 5px;">
-                                    {{ $host->hostProfile->id_type ?? 'Government ID' }}
-                                </span>
                             </div>
                             
                             <div class="row g-2">
@@ -111,7 +105,7 @@
                 </button>
                 <form action="{{ route('admin.hosts.approve', $host->id) }}" method="POST" class="m-0">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-orange px-3 fw-semibold d-inline-flex align-items-center">
+                    <button type="submit" class="btn btn-sm btn-primary px-3 fw-semibold d-inline-flex align-items-center">
                         Approve Profile
                     </button>
                 </form>

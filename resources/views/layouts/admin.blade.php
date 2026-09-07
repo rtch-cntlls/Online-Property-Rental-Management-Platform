@@ -17,6 +17,7 @@
     <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/admin/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/mobile.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/host-details.css') }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
