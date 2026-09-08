@@ -25,9 +25,9 @@
         </div>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3 g-sm-4">
         <div class="col-lg-4">
-            <div class="card border-0 rounded bg-white shadow-sm mb-4">
+            <div class="card border-0 rounded bg-white shadow-sm mb-sm-4">
                 <div class="card-body p-4 text-center">
                     <form action="{{ route('admin.profile.updateImage') }}" method="POST" enctype="multipart/form-data" id="avatarForm">
                         @csrf
@@ -65,7 +65,7 @@
                 <div class="border-top px-4 py-3 bg-light-subtle rounded-bottom-3">
                     <div class="d-flex justify-content-between align-items-center py-1">
                         <span class="app-subtext text-secondary">Joined Date</span>
-                        <span class="fw-medium app-info-value">{{ $admin->created_at ? $admin->created_at->format('M d, Y') : 'N/A' }}</span>
+                        <span class="fw-medium app-info-value small">{{ $admin->created_at ? $admin->created_at->format('M d, Y') : 'N/A' }}</span>
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
             <div class="card border-0 shadow-sm rounded bg-white overflow-hidden">
                 <div class="card-header bg-white border-bottom border-light px-4 py-3 d-flex align-items-center gap-2">
                     <i class="bi bi-person-badge text-primary"></i>
-                    <h6 class="fw-semibold text-dark m-0">Personal Details</h6>
+                    <h6 class="fw-semibold text-dark m-0 sub-head">Personal Details</h6>
                 </div>
                 <div class="card-body p-4">
                     <form action="{{ route('admin.profile.update') }}" method="POST" id="profileForm" class="needs-validation" novalidate>

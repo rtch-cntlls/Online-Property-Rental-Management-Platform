@@ -74,8 +74,8 @@ class HostController extends Controller
                 'icon'         => 'bi-person-check-fill',
                 'icon_class'   => 'app-icon-success',
                 'growth'       => abs($approvedGrowth),
-                'growth_class' => $approvedGrowth >= 0 ? 'app-growth-up' : 'app-growth-down',
-                'growth_icon'  => $approvedGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
+                'growth_class' => $approvedGrowth > 0 ? 'app-growth-up' : ($approvedGrowth < 0 ? 'app-growth-down' : 'app-growth-neutral'),
+                'growth_icon'  => $approvedGrowth > 0 ? 'bi-arrow-up-short' : ($approvedGrowth < 0 ? 'bi-arrow-down-short' : 'bi-dash'),
             ],
             [
                 'title'        => 'Pending',
@@ -83,8 +83,8 @@ class HostController extends Controller
                 'icon'         => 'bi-hourglass-split',
                 'icon_class'   => 'app-icon-warning',
                 'growth'       => abs($pendingGrowth),
-                'growth_class' => $pendingGrowth <= 0 ? 'app-growth-up' : 'app-growth-down',
-                'growth_icon'  => $pendingGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
+                'growth_class' => $pendingGrowth < 0 ? 'app-growth-up' : ($pendingGrowth > 0 ? 'app-growth-down' : 'app-growth-neutral'),
+                'growth_icon'  => $pendingGrowth > 0 ? 'bi-arrow-up-short' : ($pendingGrowth < 0 ? 'bi-arrow-down-short' : 'bi-dash'),
             ],
             [
                 'title'        => 'Rejected',
@@ -92,8 +92,8 @@ class HostController extends Controller
                 'icon'         => 'bi-person-x-fill',
                 'icon_class'   => 'app-icon-danger',
                 'growth'       => abs($rejectedGrowth),
-                'growth_class' => $rejectedGrowth <= 0 ? 'app-growth-up' : 'app-growth-down',
-                'growth_icon'  => $rejectedGrowth >= 0 ? 'bi-arrow-up-short' : 'bi-arrow-down-short',
+                'growth_class' => $rejectedGrowth < 0 ? 'app-growth-up' : ($rejectedGrowth > 0 ? 'app-growth-down' : 'app-growth-neutral'),
+                'growth_icon'  => $rejectedGrowth > 0 ? 'bi-arrow-up-short' : ($rejectedGrowth < 0 ? 'bi-arrow-down-short' : 'bi-dash'),
             ],
         ];
 

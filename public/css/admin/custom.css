@@ -69,37 +69,31 @@
 
 .app-metric-title {
     font-size: 0.90rem;
-    letter-spacing: 0.05em;
+    font-weight: bold;
 }
 .app-metric-subtext {
     font-size: 0.72rem;
     color: #94a3b8;
 }
 
-.app-icon-success {
-    background-color: #ecfbfd;
-    color: #017fc8;
-}
-.app-icon-warning {
-    background-color: #fffbeb;
-    color: #d97706;
-}
-.app-icon-danger {
-    background-color: #fff1f2;
-    color: #e11d48;
-}
-
 .app-growth-badge {
     font-size: 0.7rem;
     padding: 0.2rem 0.5rem;
 }
+
 .app-growth-up {
     background-color: #ecfdf5;
     color: #047857;
 }
+
 .app-growth-down {
     background-color: #fef2f2;
     color: #b91c1c;
+}
+
+.app-growth-neutral {
+    background-color: #f3f4f6;
+    color: #6b7280;
 }
 
 .app-search-box {

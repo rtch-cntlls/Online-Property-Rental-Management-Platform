@@ -87,17 +87,14 @@
                     </table>
                 </div>
             @else
-                <div class="text-center py-5 bg-white">
-                    <div class="py-4">
-                        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle app-empty-icon-wrap">
-                            <i class="bi bi-house-x app-empty-icon"></i>
-                        </div>
+                <div class="text-center py-5 bg-light">
+                    <div class="py-4 mt-5">
                         <h6 class="fw-bold mb-1 app-empty-title">No matching properties found</h6>
                         <p class="mx-auto mb-3 app-empty-text">
                             No items match your active search filters or category parameters.
                         </p>
                         @if(request('type') || request('search'))
-                            <a href="{{ route('admin.properties.index') }}" class="btn btn-sm bg-white fw-semibold px-3 app-btn-reset">
+                            <a href="{{ route('admin.properties.index') }}" class="btn btn-sm fw-semibold px-3 app-btn-reset">
                                 Reset all filters
                             </a>
                         @endif

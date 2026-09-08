@@ -4,7 +4,7 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div class="container-fluid">
+<div>
     <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
         @csrf      
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3">
@@ -26,7 +26,7 @@
             
                 <div class="card border-0 shadow-sm rounded mb-4 bg-white overflow-hidden">
                     <div class="card-header bg-white border-bottom border-light px-4 py-3">
-                        <h6 class="fw-semibold text-dark m-0 d-flex align-items-center gap-2">
+                        <h6 class="fw-semibold text-dark m-0 d-flex align-items-center gap-2 sub-head">
                             <i class="bi bi-window-sidebar text-primary"></i> Core Identification
                         </h6>
                     </div>
@@ -34,7 +34,7 @@
                         <div class="mb-3">
                             <label for="site_name" class="form-label fw-medium text-dark small mb-1">Site Name <span class="text-danger">*</span></label>
                             <input type="text" name="site_name" id="site_name" 
-                                   class="form-control shadow-none @error('site_name') is-invalid @enderror" 
+                                   class="form-control settings-form-control shadow-none @error('site_name') is-invalid @enderror" 
                                    value="{{ old('site_name', $settings->site_name ?? '') }}" 
                                    placeholder="e.g. Acme Corporation" required>
                             <div class="form-text text-muted small mt-1">This name appears across email titles, page meta headers, and system alerts.</div>
@@ -47,7 +47,7 @@
 
                 <div class="card border-0 shadow-sm rounded bg-white overflow-hidden">
                     <div class="card-header bg-white border-bottom border-light px-4 py-3">
-                        <h6 class="fw-semibold text-dark m-0 d-flex align-items-center gap-2">
+                        <h6 class="fw-semibold text-dark m-0 d-flex align-items-center gap-2 sub-head">
                             <i class="bi bi-collection text-primary"></i> Design Resources & Files
                         </h6>
                     </div>
@@ -70,7 +70,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <input type="file" name="site_logo" id="site_logo" class="form-control form-control-sm bg-white shadow-none @error('site_logo') is-invalid @enderror" onchange="previewAssetImage(event, 'logoPreview', 'logoPlaceholder')">
+                                        <input type="file" name="site_logo" id="site_logo" class="form-control settings-form-control form-control settings-form-control-sm bg-white shadow-none @error('site_logo') is-invalid @enderror" onchange="previewAssetImage(event, 'logoPreview', 'logoPlaceholder')">
                                         <div class="form-text text-muted x-small mt-1">PNG, SVG, JPG up to 2MB</div>
                                         @error('site_logo')
                                             <div class="invalid-feedback text-start">{{ $message }}</div>
@@ -95,7 +95,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <input type="file" name="favicon" id="favicon" class="form-control form-control-sm bg-white shadow-none @error('favicon') is-invalid @enderror" onchange="previewAssetImage(event, 'faviconPreview', 'faviconPlaceholder')">
+                                        <input type="file" name="favicon" id="favicon" class="form-control settings-form-control form-control settings-form-control-sm bg-white shadow-none @error('favicon') is-invalid @enderror" onchange="previewAssetImage(event, 'faviconPreview', 'faviconPlaceholder')">
                                         <div class="form-text text-muted x-small mt-1">PNG or ICO format (max 1MB)</div>
                                         @error('favicon')
                                             <div class="invalid-feedback text-start">{{ $message }}</div>
@@ -112,9 +112,9 @@
                 <div class="card border-0 shadow-sm rounded bg-white p-4">
                     <div class="d-flex align-items-center gap-2 mb-3">
                         <i class="bi bi-info-circle text-primary fs-5"></i>
-                        <h6 class="fw-semibold text-dark mb-0">Configuration Guide</h6>
+                        <h6 class="fw-semibold text-dark mb-0 sub-head">Configuration Guide</h6>
                     </div>
-                    <p class="text-muted small mb-3">
+                    <p class="text-muted small mb-3 settings-info-text">
                         Keeping your baseline site metadata current ensures structural consistency across dynamic email templates and dashboard layouts.
                     </p>
                     <hr class="text-light my-3">

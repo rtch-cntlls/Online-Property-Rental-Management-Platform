@@ -145,13 +145,13 @@
                                                     </div>
                                                     <div class="col-6 mt-2">
                                                         <span class="text-muted d-block small fw-bold text-uppercase head-title">Joined Date</span>
-                                                        <span class="small text-dark">
+                                                        <span class="small text-dark date">
                                                             {{ $user->created_at->format('Y-m-d') }}
                                                         </span>
                                                     </div>
                                                     <div class="col-6 mt-1">
                                                         <span class="text-muted d-block small fw-bold text-uppercase head-title">User ID & Email</span>
-                                                        <span class= "text-dark small">
+                                                        <span class= "text-dark small email">
                                                             {{ $user->email }}
                                                         </span>
                                                     </div>
