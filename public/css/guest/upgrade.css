@@ -25,7 +25,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 700;
-    color: #6c757d;
+    color: #4f4141;
     font-size: 0.875rem;
     margin-bottom: 0.5rem;
     display: block;
@@ -33,7 +33,7 @@
 
 .upgrade-account-section .upgrade-title {
     font-weight: 700;
-    color: #212529;
+    color: #4f4141;
     margin-bottom: 1rem;
     letter-spacing: -1px;
     font-size: 1.85rem;
@@ -41,13 +41,13 @@
 }
 
 .upgrade-account-section .upgrade-title-highlight {
-    color: #212529;
-    border-bottom: 2px solid #42a0ff;
+    color: #4f4141;
+    border-bottom: 2px solid #4f4141;
     padding-bottom: 0.25rem;
 }
 
 .upgrade-account-section .upgrade-desc {
-    color: #4b5563 !important;
+    color: #4f4141 !important;
     line-height: 1.7;
     margin-bottom: 1.5rem;
     text-align: justify;
@@ -71,7 +71,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #212529;
+    color: #4f4141;
     background-color: #f8f9fa;
     border: 1px solid #dee2e6;
     margin-bottom: 0.75rem;
@@ -80,12 +80,12 @@
 
 .upgrade-account-section .upgrade-item-title {
     font-weight: 700;
-    color: #212529;
+    color: #4f4141;
     margin-bottom: 0.5rem;
 }
 
 .upgrade-account-section .upgrade-item-text {
-    color: #4b5563 !important;
+    color: #4f4141 !important;
     margin-bottom: 0;
     font-size: 0.875rem;
 }

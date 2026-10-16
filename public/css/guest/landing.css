@@ -7,7 +7,8 @@
     --text-muted: #6b7280;
 }
 .btn-primary{
-    background-color: #1463ece9 !important;
+    background-color: #4f4141 !important;
+    border: #4f4141;
 }
 body {
     font-family: 'Inter', sans-serif;
@@ -58,7 +59,7 @@ body {
     z-index: 0;
     top: 0;
     left: 0;
-    background: linear-gradient(90deg, rgb(21, 21, 21) 0%, rgba(41, 41, 41, 0.718) 40%, rgba(255, 255, 255, 0.192) 70%), 
+    background: linear-gradient(90deg, rgb(246, 246, 246) 0%, rgba(248, 248, 248, 0.973) 40%, rgba(255, 255, 255, 0.192) 50%), 
                 url('../../images/landing/hero.avif') no-repeat right center;
     background-size: cover;
 }
@@ -70,14 +71,17 @@ body {
 .hero-title{
     font-size: 2.8rem;
     line-height: 1.15;
-    letter-spacing: -0.03em;
+    letter-spacing: -1px;
 }
 .about {
     font-size: 2rem;
 }
+.text-dark{
+    color: #543030 !important;
+}
 
 .hero-gradient-text {
-    background: linear-gradient(135deg, #4ea4ff 30%, #ffffff 100%);
+    background: linear-gradient(135deg, #95673a 30%, #543030 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -88,12 +92,10 @@ body {
     max-width: 520px;
     text-align: justify;
     text-justify: inter-word;
-    color: white !important;
+    color: dark !important;
 }
 
-.hero-btn-text {
-    font-size: 0.95rem;
-}
+
 
 .hero-trust-text {
     font-size: 0.875rem;
@@ -169,6 +171,14 @@ body {
 .property-gallery-wrapper {
     height: 240px;
 }
+.btn-explore{
+    background-color: #543030;
+}
+.btn-explore:hover{
+    background-color: #4f4141;
+}
+
+
 @media (min-width: 768px) {
     .property-gallery-wrapper {
         height: 380px !important;
@@ -195,11 +205,14 @@ body {
         color: rgb(55, 55, 55);
     }
     .hero-bg {
-        background: url('../../images/landing/hero.avif') no-repeat right center !important;
+        background: url('../../images/landing/hero.avif') no-repeat left center !important;
         background-size: cover !important;
     }
-    .about-main-title, .property-title, .upgrade-title, .hero-title{
+    .about-main-title, .property-title, .upgrade-title{
         font-size: 1.2rem !important;
+    }
+    .hero-title{
+        font-size: 2rem !important;
     }
     .profile{
         width: 30px !important;
@@ -209,14 +222,8 @@ body {
         font-size: 1rem !important;
         line-height: 0.3 !important;
     }
-    .hero-gradient-text {
-        background: none !important;
-        -webkit-background-clip: initial !important;
-        background-clip: initial !important;
-        -webkit-text-fill-color: #ffffff !important;
-    }
     .hero-subtitle, .filter{
-         font-size: 13px;
+         font-size: 14px;
     }
     .hero-select-field, .hero-input-field {
         font-size: 0.8rem !important;

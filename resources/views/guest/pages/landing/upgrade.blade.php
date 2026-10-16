@@ -23,7 +23,7 @@
                     </p>
                     <div>
                         @if(auth()->check() && auth()->user()->role !== 'host')
-                            <a href="{{ route('guest.upgrade.form') }}" class="btn btn-dark btn-sm">
+                            <a href="{{ route('guest.upgrade.form') }}" class="btn btn-primary btn-sm py-2 px-3">
                                 Start Hosting Today <i class="bi bi-arrow-right"></i>
                             </a>
                         @endif

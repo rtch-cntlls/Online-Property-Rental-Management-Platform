@@ -16,10 +16,6 @@
     background: rgba(255, 255, 255, 0.95) !important;
 }
 
-.brand-logo-img {
-    object-fit: contain;
-}
-
 .brand-subtitle {
     font-size: 0.75rem;
 }
@@ -67,7 +63,7 @@
 }
 
 .text-brand {
-    color: #0f62ab;
+    color: #423021;
     font-family: font;
     font-size: 14px;
 }
@@ -76,11 +72,11 @@
     position: relative;
     padding-bottom: 2px;
     transition: color 0.3s ease;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 .modern-link:hover {
-    color: #2e57df !important;
+    color: #452419 !important;
 }
 
 .modern-link::after {
@@ -90,7 +86,7 @@
     bottom: -2px;
     width: 0%;
     height: 2px;
-    background-color: #2e66df;
+    background-color: #452419;
     transition: width 0.3s ease;
 }
 
@@ -110,8 +106,8 @@
 
 /* Footer Theme Styling */
 .footer-container-dark {
-    background: #0a0a0a; 
-    color: #e5e7eb; 
+    background: #231c1c; 
+    color: white; 
     border-top: 1px solid #1f2937;
 }
 
@@ -148,7 +144,7 @@
 }
 
 .footer-newsletter-box {
-    background: #171717 !important; 
+    background: #231c1c !important; 
     border: 1px solid #262626;
 }
 
@@ -157,8 +153,7 @@
 }
 
 .footer-input {
-    background: #0a0a0a; 
-    border: 1px solid #262626; 
+    border: 1px solid; 
     font-size: 0.85rem; 
     padding-right: 80px;
 }

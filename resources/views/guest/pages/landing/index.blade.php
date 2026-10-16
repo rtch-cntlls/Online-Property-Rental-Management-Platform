@@ -9,17 +9,17 @@
     <div class="container hero-container p-4 p-lg-0 px-lg-5 mt-4 mb-4">
         <div class="row align-items-center justify-content-between g-5">
             <div class="col-lg-7 text-start">
-                <h2 class="text-white fw-bold mb-4 tracking-tight hero-title">
+                <h1 class="text-dark mb-4 fw-bolder tracking-tight hero-title">
                     Find Rental Properties You'll Love.<br>
                     <span class="hero-gradient-text">List Your Property & Earn Today.</span>
-                </h2>
+                </h1>
 
-                <p class="text-muted mb-5 hero-subtitle">
+                <p class="mb-5 hero-subtitle">
                     Discover verified apartments, houses, condos, and rooms for rent with secure online booking. Whether you want to find your next home or become a property host, our trusted marketplace connects you seamlessly.
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-5 ">
-                    <a href="{{ route('guest.properties.index') }}" class="btn btn-outline-light btn-sm px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
+                    <a href="{{ route('guest.properties.index') }}" class="btn btn-explore btn-sm text-white px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 hero-btn-text">
                         Explore Properties <i class="bi bi-arrow-right"></i>
                     </a>
                     @if(auth()->check() && auth()->user()->role !== 'host')
@@ -36,7 +36,7 @@
             <div class="col-12">
                 <div class="modern-filter-container p-4 p-md-4 mx-auto">
                     <div class="mb-3 px-2">
-                        <span class="text-uppercase tracking-wider fw-bold small filter">
+                        <span class="text-uppercase text-dark tracking-wider fw-bold small filter">
                             <i class="bi bi-sliders me-2"></i> Filter Your Search
                         </span>
                     </div>

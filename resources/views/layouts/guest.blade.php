@@ -32,7 +32,6 @@
                     $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
                     $redPart = substr($siteName, -5);
                 @endphp
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="36" height="40" class="brand-logo-img">
                 <div class="d-flex flex-column lh-1">
                     <span class="text-brand">{{ $normalPart }}<span>{{ $redPart }}</span></span>
                     <small class="mt-1 fw-normal font-monospace text-uppercase brand-subtitle">Property Rental Marketplace</small>
@@ -46,15 +45,13 @@
             <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
                 <ul class="navbar-nav gap-2 gap-lg-4 align-items-lg-center mx-auto my-2 my-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ url('/') }}">
-                            <img src="{{ asset('images/home.png') }}" alt="Home" width="18" height="18">
-                            <span>Home</span>
+                        <a class="nav-link fw-bold text-dark modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ url('/') }}">
+                            Home
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold text-secondary modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ route('guest.properties.index') }}">
-                            <img src="{{ asset('images/property.png') }}" alt="Properties" width="18" height="18">
-                            <span>Properties</span>
+                        <a class="nav-link fw-bold text-dark modern-link d-flex align-items-center gap-2 px-2 py-1 transition-all" href="{{ route('guest.properties.index') }}">
+                            Properties
                         </a>
                     </li>
                 </ul>
