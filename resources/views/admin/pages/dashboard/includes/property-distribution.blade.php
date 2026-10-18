@@ -1,14 +1,14 @@
 <div class="d-flex justify-content-between align-items-end mb-5 pb-2 border-bottom" style="border-color: #f1f5f9 !important;">
     <div>
-        <div class="d-flex align-items-center gap-2 mb-1">
-            <h6 class="fw-bold mb-0" style="color: #0f172a; font-size: 0.95rem; letter-spacing: -0.01em; font-family: Inter, system-ui, sans-serif;">
+        <div class="d-flex align-items-center gap-2">
+            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 0.95rem; letter-spacing: -0.01em; font-family: Inter, system-ui, sans-serif;">
                 Property Distribution
-            </h6>
-            <span class="badge rounded-pill fw-semibold" style="background-color: rgba(15, 23, 42, 0.06); color: #0f172a; font-size: 0.68rem; padding: 4px 10px;">
+            </h5>
+            <span class="badge rounded-pill fw-semibold" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.68rem; padding: 4px 10px;">
                 Asset Density
             </span>
         </div>
-        <p class="mb-0" style="color: #64748b; font-family: Inter, system-ui, sans-serif; font-size: 0.775rem;">
+        <p class="mb-0 text-secondary">
             Volumetric share across distinct asset classifications
         </p>
     </div>
@@ -24,11 +24,11 @@
             $totalUnits = $commonProperties->sum('count') ?: 1; 
             
             $colors = [
-                '#0f172a',
-                '#2563eb',
-                '#0284c7',
-                '#4f46e5',
-                '#64748b'
+                '#3d2222',
+                '#543030',
+                '#7a4545',
+                '#9e6363',
+                '#c48a8a'
             ];
         @endphp
 
@@ -74,7 +74,7 @@
 
         <div class="mt-3 pt-3 d-flex justify-content-between align-items-center border-top" style="border-color: #f1f5f9 !important; font-size: 0.75rem; font-family: Inter, system-ui, sans-serif;">
             <span style="color: #64748b;">Total Tracked Inventory</span>
-            <span class="fw-bold px-2 py-1 rounded-2" style="background-color: rgba(15, 23, 42, 0.06); color: #0f172a; font-size: 0.75rem; font-variant-numeric: tabular-nums;">
+            <span class="fw-bold px-2 py-1 rounded-2" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.75rem; font-variant-numeric: tabular-nums;">
                 {{ number_format($totalUnits) }} Units
             </span>
         </div>

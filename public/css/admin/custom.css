@@ -68,7 +68,7 @@
 }
 
 .app-metric-title {
-    font-size: 0.90rem;
+    font-size: 1rem;
     font-weight: bold;
 }
 .app-metric-subtext {
@@ -131,7 +131,7 @@
     border-bottom: 1px solid #e2e8f0;
 }
 .app-table th {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     letter-spacing: 0.06em;
     color: #64748b;
 }

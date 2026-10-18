@@ -17,8 +17,8 @@
     <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/admin/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/custom.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/mobile.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/host-details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/mobile.css') }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -40,16 +40,15 @@
         @endphp
     
         <div class="d-flex align-items-center justify-content-center">
-            <a href="{{ route('admin.dashboard') }}" class="app-sidebar-brand logo text-decoration-none flex-grow-1">
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="40" class="rounded me-1">
-                <span class="mb-0 brand-text">{{ $normalPart }}<span style="color: var(--sidebar-active-accent);">{{ $redPart }}</span></span>
+            <a href="{{ route('admin.dashboard') }}" class="app-sidebar-brand logo text-center text-decoration-none flex-grow-1">
+                <span class="mb-0 brand-text">{{ $normalPart }}<span class="mb-0 brand-text">{{ $redPart }}</span></span>
             </a>
             <button type="button" class="btn-close d-lg-none shadow-none mb-3" id="sidebarCloseBtn" aria-label="Close"></button>
         </div>
         
         <div class="app-sidebar-scroll-body">
             
-            <div class="sidebar-group-label">Analytics</div>
+            <div class="sidebar-group-label text-dark">Analytics</div>
             <div class="sidebar-nav-list mb-2">
                 <a class="sidebar-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
                     <i class="bi bi-activity"></i> <span>Overview Metrics</span>
@@ -59,7 +58,7 @@
                 </a>
             </div>
     
-            <div class="sidebar-group-label">Management</div>
+            <div class="sidebar-group-label text-dark">Management</div>
             <div class="sidebar-nav-list mb-2">
                 <a class="sidebar-nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
                     <i class="bi bi-people-fill"></i> <span>Users Directory</span>
@@ -72,7 +71,7 @@
                 </a>
             </div>
     
-            <div class="sidebar-group-label">Configuration</div>
+            <div class="sidebar-group-label text-dark">Configuration</div>
             <div class="sidebar-nav-list mb-2">
                 <a class="sidebar-nav-link {{ request()->routeIs('admin.profile.index') ? 'active' : '' }}" href="{{ route('admin.profile.index') }}">
                     <i class="bi bi-person-circle"></i> <span>Profile Settings</span>
@@ -113,7 +112,7 @@
             </a>
         </header>
 
-        <header class="app-topbar d-none d-lg-flex align-items-center justify-content-between">
+        <header class="app-topbar bg-light d-none d-lg-flex align-items-center justify-content-between">
             <div>
                 <span class="topbar-view-heading fs-6">@yield('page_heading', 'Admin Dashboard Workspace')</span>
             </div>
@@ -121,8 +120,7 @@
             <div class="d-flex align-items-center gap-3"> 
                 <a class="d-flex align-items-center text-decoration-none gap-2 ps-3 border-start" href="{{ route('admin.profile.index') }}" style="border-color: var(--sidebar-border) !important;">
                     <div class="text-end d-none d-sm-block">
-                        <span class="d-block text-dark fw-semibold fs-7" style="line-height: 1.1;">{{ $adminUser->name ?? 'System Admin' }}</span>
-                        <span class="text-muted fs-8">Administrator</span>
+                        <span class="d-block text-dark fw-bold text-uppercase" style="line-height: 1.1;">{{ $adminUser->name ?? 'System Admin' }}</span>
                     </div>
                     <img id="profilePreview" src="{{ isset($adminUser->profile_image) ? asset('admins/' . $adminUser->profile_image) : asset('images/profile.jpg') }}"
                         alt="User Avatar"
@@ -132,7 +130,7 @@
             </div>
         </header>
  
-        <main class="app-content-body bg-light">
+        <main class="app-content-body bg-white">
             @yield('content')
         </main> 
              

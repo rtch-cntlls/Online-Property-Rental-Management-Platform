@@ -190,12 +190,6 @@
 
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mx-auto" style="max-width: 620px;">
                         <div class="card-body p-5 text-center">
-                            <div class="mb-4 position-relative d-inline-block">
-                                <div class="d-inline-flex align-items-center justify-content-center rounded-circle border shadow-sm" 
-                                     style="width: 88px; height: 88px; background: #f8fafc; color: #df512e;">
-                                    <i class="fas fa-shield-alt fa-2x opacity-85"></i>
-                                </div>
-                            </div>
                             <h5 class="fw-bold text-dark mb-2" style="letter-spacing: -0.5px;">Verification Processing</h5>
                             <p class="text-muted mx-auto mb-4" style="max-width: 440px; font-size: 0.92rem; line-height: 1.6;">
                                 Your profile documents were recorded successfully. Verification protocols routinely complete within <strong class="text-dark">24 to 48 hours</strong>.

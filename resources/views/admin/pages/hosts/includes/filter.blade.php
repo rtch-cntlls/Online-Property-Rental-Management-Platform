@@ -1,4 +1,4 @@
-<div class="py-3">
+<div class="mb-4 mt-3 mt-md-0">
     <form method="GET" action="{{ route('admin.hosts.index') }}" class="d-flex align-items-center justify-content-end gap-2">
         @php $currentStatus = request('status'); @endphp
 
@@ -10,7 +10,7 @@
                 <input type="text" 
                        name="search" 
                        value="{{ request('search') }}" 
-                       class="form-control border-0 ps-2 py-2 shadow-none app-search-input" 
+                       class="form-control form-control-sm border-0 ps-2 py-2 shadow-none" 
                        placeholder="Search name, email, or ID...">
                 
                 @if(request('search'))

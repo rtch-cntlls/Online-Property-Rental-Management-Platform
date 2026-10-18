@@ -1,4 +1,4 @@
-<div class="py-3">
+<div class="mb-4 mt-3 mt-md-0">
     <form method="GET" action="{{ route('admin.properties.index') }}" class="d-flex align-items-center justify-content-end gap-2">
         @php $currentType = request('type'); @endphp
 
@@ -10,7 +10,7 @@
                 <input type="text" 
                        name="search" 
                        value="{{ request('search') }}" 
-                       class="form-control border-0 ps-2 py-2 shadow-none app-search-input" 
+                       class="form-control form-control-sm border-0 ps-2 py-2 shadow-none" 
                        placeholder="Search listings or host name...">
                 
                 @if(request('search'))
@@ -24,7 +24,6 @@
         </div>
 
         <div class="dropdown">
-            {{-- Mobile Dropdown Trigger --}}
             <button class="btn btn-white bg-white border shadow-sm rounded-3 d-sm-none d-flex align-items-center justify-content-center position-relative app-filter-btn" 
                     type="button" 
                     id="typeFilterDropdownMobile" 
@@ -39,7 +38,6 @@
                 @endif
             </button>
 
-            {{-- Desktop Dropdown Trigger --}}
             <button class="btn btn-white bg-white border shadow-sm px-3 d-none d-sm-flex align-items-center justify-content-between gap-2 app-filter-btn" 
                     type="button" 
                     id="typeFilterDropdown" 
@@ -54,7 +52,6 @@
                 <i class="bi bi-chevron-down small text-muted"></i>
             </button>
 
-            {{-- Filter Options Menu (Scrollable) --}}
             <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-1 py-2 app-filter-menu overflow-y-auto" 
                 style="max-height: 280px;" 
                 aria-labelledby="typeFilterDropdown">

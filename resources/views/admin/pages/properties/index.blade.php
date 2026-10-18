@@ -2,35 +2,35 @@
 @section('title', 'Properties')
 @section('content')
 @include('components.sweetAlert')
-<div>
+<div class="px-md-3 px-0">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <h4 class="fw-bold m-0 tracking-tight app-title">Host Property Management</h4>
+            <div class="d-flex align-items-center gap-2">
+                <h5 class="fw-bold m-0 text-dark text-uppercase">Host Property Management</h5>
                 <span class="badge fw-semibold rounded-pill px-2 py-1 app-badge-count">
                     {{ $properties->total() }} total
                 </span>
             </div>
-            <p class="m-0 app-subtitle">
+            <p class="m-0 text-secondary small">
                 View and manage all host property listings across the platform.
             </p>
         </div>
-    </div>
+    </div><hr>
     <x-cards :cards="$cards" />
     @include('admin.pages.properties.includes.filter')
 
-    <div class="card border-0 rounded-3 bg-white overflow-hidden app-card-shadow">
+    <div class="card border rounded-3 bg-white overflow-hidden shadow-sm">
         <div class="card-body p-0">
             @if($properties->count())
                 <div class="table-responsive">
                     <table class="table align-middle mb-0 app-table">
                         <thead>
                             <tr>
-                                <th class="ps-4 py-3 text-uppercase fw-bold" style="width: 30%;">Property Details</th>
-                                <th class="py-3 text-uppercase fw-bold" style="width: 25%;">Host Account</th>
-                                <th class="py-3 text-uppercase fw-bold" style="width: 15%;">Type</th>
-                                <th class="py-3 text-uppercase fw-bold" style="width: 15%;">Price / Night</th>
-                                <th class="pe-4 py-3 text-end text-uppercase fw-bold" style="width: 5%;">Actions</th>
+                                <th class="ps-4 py-3 text-uppercase text-dark fw-bold" style="width: 30%;">Property Details</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold" style="width: 25%;">Host Account</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold" style="width: 15%;">Type</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold" style="width: 15%;">Price / Night</th>
+                                <th class="pe-4 py-3 text-end text-uppercase text-dark fw-bold" style="width: 5%;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -87,7 +87,7 @@
                     </table>
                 </div>
             @else
-                <div class="text-center py-5 bg-light">
+                <div class="text-center py-5 bg-white">
                     <div class="py-4 mt-5">
                         <h6 class="fw-bold mb-1 app-empty-title">No matching properties found</h6>
                         <p class="mx-auto mb-3 app-empty-text">

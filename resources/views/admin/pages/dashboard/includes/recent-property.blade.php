@@ -1,9 +1,9 @@
 <div class="d-flex align-items-center justify-content-between mb-3">
     <div>
-        <h6 class="fw-bold text-dark mb-1" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <h5 class="fw-bold text-dark">
             Recent Properties Added
-        </h6>
-        <p class="text-muted mb-0" style=" font-size: 0.775rem;">
+        </h5>
+        <p class="text-secondary mb-0" style=" font-size: 0.775rem;">
             Latest real estate workspace listings indexed on the platform
         </p>
     </div>
@@ -31,7 +31,7 @@
                     @endif
 
                     <div class="position-absolute top-0 end-0 m-2">
-                        <span class="badge bg-dark bg-opacity-75 text-white backdrop-blur px-2 py-1 rounded-pill" style="font-size: 0.625rem; font-weight: 500;">
+                        <span class="badge text-white backdrop-blur px-2 py-1 rounded-pill" style="font-size: 0.625rem; font-weight: 500; background-color: #543030;">
                             {{ ucfirst($property->type ?? 'Listing') }}
                         </span>
                     </div>
@@ -53,7 +53,7 @@
                         </p>
 
                         <div class="d-flex align-items-baseline mb-3">
-                            <span class="fw-bold text-dark" style="font-size: 1.1rem; letter-spacing: -0.02em;">
+                            <span class="fw-bold" style="font-size: 1.1rem; letter-spacing: -0.02em; color: #543030;">
                                 ₱{{ number_format($property->price_per_night, 0) }}
                             </span>
                             <span class="text-muted ms-1" style="font-size: 0.725rem;">/ night</span>
@@ -61,7 +61,7 @@
                     </div>
 
                     <div class="pt-2 d-flex align-items-center gap-2 border-top border-light">
-                        <div class="rounded-circle d-flex align-items-center justify-content-center bg-light border border-light text-dark fw-bold" style="width: 24px; height: 24px; font-size: 0.65rem;">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 24px; height: 24px; font-size: 0.65rem; background-color: #543030;">
                             {{ strtoupper(substr($property->user->name ?? 'S', 0, 1)) }}
                         </div>
                         <div class="overflow-hidden" style="line-height: 1.2;">

@@ -4,11 +4,8 @@
             
             <div class="modal-header border-bottom border-light bg-white px-4 py-3.5">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-3 bg-light text-primary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                        <i class="bi bi-shield-lock fs-5"></i>
-                    </div>
                     <div>
-                        <h5 class="modal-title fw-semibold text-dark mb-0 app-title" id="changePasswordModalLabel">Security Settings</h5>
+                        <h5 class="modal-title fw-bold text-dark mb-0 app-title text-uppercase" id="changePasswordModalLabel">Security Settings</h5>
                         <p class="text-muted small mb-0 app-subtitle">Ensure your account is using a long, random password to stay secure.</p>
                     </div>
                 </div>
@@ -53,7 +50,7 @@
                 </div>
                 <div class="modal-footer bg-white px-4 py-3 border-top border-light">
                     <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-sm btn-dark px-4 fw-medium shadow-sm">Update Password</button>
+                    <button type="submit" class="btn btn-sm btn-primary px-4 fw-medium shadow-sm">Update Password</button>
                 </div>
             </form>
         </div>

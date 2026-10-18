@@ -2,7 +2,7 @@
     --brand-primary: #0f172a;
     --brand-accent: #f97316;
     --brand-accent-hover: #ea580c;
-    --brand-surface: #f8fafc;
+    --brand-surface: #ffffff;
     --brand-border: #e2e8f0;
     --brand-muted: #64748b;
 }
@@ -12,48 +12,48 @@
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+@font-face {
+    font-family: 'font';
+    src: url('/font/font.ttf');
+}
+
+.text-brand {
+    color: #fffefd;
+    font-family: font;
+    font-size: 1.8rem;
+}
+.text-brand-mobile{
+    color: #543030;
+    font-family: font;
+    font-size: 1.2rem;
+}
+.text-dark{
+    color: #543030 !important;
+}
+.btn-dark{
+    background-color: #543030 !important;
+}
 body {
     background-color: var(--brand-surface);
     color: var(--brand-primary);
     min-height: 100vh;
 }
 
-.auth-container {
-    max-width: 1200px;
-    margin: auto;
+.auth-wrapper {
     min-height: 100vh;
 }
 
-.auth-card {
-    background: #ffffff;
-    border: 1px solid var(--brand-border);
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
-    overflow: hidden;
-}
-
 .auth-sidebar {
-    background-color: #090d16;
-    background-image: 
-        radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(15, 23, 42, 0.4) 0%, transparent 40%);
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('../../images/login/bg.avif');
+    background-size: cover;
+    background-position: center;
     position: relative;
-}
-
-.auth-sidebar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
-    pointer-events: none;
+    border-right: 1px solid var(--brand-border);
 }
 
 .feature-pill {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(12px);
     color: #f1f5f9;
 }
@@ -77,14 +77,20 @@ body {
     text-transform: uppercase;
 }
 
+.form-control:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 0.25rem rgba(15, 23, 42, 0.08);
+}
+.login-title{
+    font-family: 'Anton', 'Impact', sans-serif !important;
+}
 @media (max-width: 991.98px) {
-    .login-title{
-        font-size: 1.2rem !important;
+    .login-title {
+        font-size: 1.5rem !important;
+        display: none;
     }
-    .login-description{
-        font-size: 0.75rem !important;
-    }
-    .form-control{
-        font-size: 0.75rem !important;
+    .login-description {
+        font-size: 0.85rem !important;
+         display: none;
     }
 }

@@ -4,37 +4,37 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div>
+<div class="px-md-3 px-0">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <h4 class="fw-bold m-0 tracking-tight app-title">Property Host Management</h4>
+            <div class="d-flex align-items-center gap-2">
+                <h5 class="fw-bold m-0 text-dark text-uppercase">Property Host Management</h4>
                 <span class="badge fw-semibold rounded-pill px-2 py-1 app-badge-count">
                     {{ $hosts->total() }} total
                 </span>
             </div>
-            <p class="m-0 app-subtitle">
+            <p class="m-0 text-secondary small">
                 Manage host applications, verification documents, and active property accounts.
             </p>
         </div>
     </div>
-
+    <hr>
     <x-cards :cards="$cards" />
     @include('admin.pages.hosts.includes.filter')
 
-    <div class="card border-0 rounded-3 bg-white overflow-hidden shadow-sm">
+    <div class="card border rounded-3 bg-white overflow-hidden shadow-sm">
         <div class="card-body p-0">
             @if($hosts->count())
                 <div class="table-responsive">
                     <table class="table align-middle mb-0 app-table">
                         <thead>
                             <tr>
-                                <th class="ps-4 py-3 text-uppercase fw-bold">Host Profile</th>
-                                <th class="py-3 text-uppercase fw-bold">Contact Details</th>
-                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Application Status</th>
-                                <th class="text-center py-3 text-uppercase fw-bold d-none d-md-table-cell">Properties</th>
-                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Applied Date</th>
-                                <th class="pe-4 py-3 text-end text-uppercase fw-bold">Actions</th>
+                                <th class="ps-4 py-3 text-uppercase text-dark fw-bold">Host Profile</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold">Contact Details</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold d-none d-md-table-cell">Application Status</th>
+                                <th class="text-center py-3 text-uppercase text-dark fw-bold d-none d-md-table-cell">Properties</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold d-none d-md-table-cell">Applied Date</th>
+                                <th class="pe-4 py-3 text-end text-uppercase text-dark fw-bold">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -90,13 +90,13 @@
                                     </td>
 
                                     <td class="text-center py-3 d-none d-md-table-cell">
-                                        <span class="badge rounded-2 px-2 py-1 font-monospace app-tag">
+                                        <span class="badge rounded-2 px-2 py-1 app-tag">
                                             {{ $host->properties_count ?? 0 }}
                                         </span>
                                     </td>
 
                                     <td class="py-3 d-none d-md-table-cell">
-                                        <span class="font-monospace app-date">
+                                        <span class="fw-medium text-dark app-date">
                                             {{ $host->created_at->format('Y-m-d') }}
                                         </span>
                                     </td>
@@ -104,13 +104,13 @@
                                     <td class="pe-4 py-3 text-end">
                                         <div class="d-flex justify-content-end align-items-center gap-1">
                                             @if($status === 'pending')
-                                                <button type="button" class="btn btn-primary btn-sm fw-semibold px-2 py-1" 
+                                                <button type="button" class="btn btn-primary btn-sm fw-semibold px-4 py-2 rounded-3 m-0" 
                                                         data-bs-toggle="modal" 
                                                         data-bs-target="#approveModal{{ $host->id }}">
                                                     Approve
                                                 </button>
                                             @else
-                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="btn btn-dark btn-sm fw-semibold px-2 py-1">
+                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="btn btn-primary btn-sm fw-semibold px-4 py-2 rounded-3 m-0" >
                                                     View Details
                                                 </a>
                                             @endif

@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const pendingTrend = window.hostChartData?.pendingTrend || [];
 
         const primaryGradient = ctx.createLinearGradient(0, 0, 0, 240);
-        primaryGradient.addColorStop(0, '#3182ce');
-        primaryGradient.addColorStop(1, '#2b6cb0');
+        primaryGradient.addColorStop(0, '#543030');
+        primaryGradient.addColorStop(1, '#7a4949');
 
         new Chart(ctx, {
             type: 'bar',
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         label: 'Active Onboarded',
                         data: joinedTrend,
                         backgroundColor: primaryGradient,
-                        hoverBackgroundColor: '#2c5282',
+                        hoverBackgroundColor: '#3d2222',
                         borderRadius: 6,
                         borderSkipped: false,
                         maxBarThickness: 16

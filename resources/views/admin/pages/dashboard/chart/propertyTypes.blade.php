@@ -1,15 +1,15 @@
 <div class="w-100">
     <div class="d-flex justify-content-between align-items-center">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+            <div class="d-flex align-items-center gap-2">
+                <h5 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
                     Top Property Categories
-                </h6>
-                <span class="badge bg-light text-secondary border fw-medium px-2 py-0.5 rounded-pill" style="font-size: 0.65rem;">
+                </h5>
+                <span  class="badge rounded-pill fw-semibold" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.68rem; padding: 4px 10px;">
                     Active Assets
                 </span>
             </div>
-            <p class="text-muted mb-0" style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.775rem;">
+            <p class="text-secondary mb-0">
                 Volumetric distribution across property classifications
             </p>
         </div>
@@ -36,7 +36,7 @@
                 <div class="d-flex flex-column gap-2 border-start ps-md-3 border-light">
                     @php 
                         $totalListings = $propertyTypeCounts->sum() ?: 1;
-                        $colorPalette = ['#0a2540', '#3182ce', '#4299e1', '#63b3ed', '#90cdf4'];
+                        $colorPalette = ['#3d2222', '#543030', '#7a4545', '#9e6363', '#c48a8a', '#e6c5c5'];
                     @endphp
 
                     @forelse($propertyTypes as $i => $type)

@@ -8,8 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const counts = JSON.parse(canvas.dataset.counts || '[]');
 
         const gradient = ctx.createLinearGradient(0, 0, 0, 240);
-        gradient.addColorStop(0, '#3182ce');
-        gradient.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+        gradient.addColorStop(0, '#b4909097');
+        gradient.addColorStop(1, 'rgba(117, 70, 70, 0)');
 
         const crosshairPlugin = {
             id: 'crosshair',
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ctx.moveTo(x, topY);
                     ctx.lineTo(x, bottomY);
                     ctx.lineWidth = 1;
-                    ctx.strokeStyle = '#93c5fd';
+                    ctx.strokeStyle = '#c48a8a';
                     ctx.stroke();
                     ctx.restore();
                 }
@@ -42,16 +42,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     data: counts,
                     fill: true,
                     backgroundColor: gradient,
-                    borderColor: '#3182ce',
-                    borderWidth: 0,
+                    borderColor: '#543030',
+                    borderWidth: 2,
                     tension: 0.38,
                     pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#3b82f6',
+                    pointBorderColor: '#543030',
                     pointBorderWidth: 2,
                     pointRadius: 0,
                     pointHoverRadius: 6,
                     pointHitRadius: 20,
-                    pointHoverBackgroundColor: '#3b82f6',
+                    pointHoverBackgroundColor: '#543030',
                     pointHoverBorderColor: '#ffffff',
                     pointHoverBorderWidth: 2.5,
                 }]
@@ -67,9 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     tooltip: {
                         mode: 'index',
                         intersect: false,
-                        backgroundColor: '#1e293b',
+                        backgroundColor: '#3d2222',
                         titleColor: '#ffffff',
-                        bodyColor: '#93c5fd',
+                        bodyColor: '#e6c5c5',
                         padding: 12,
                         cornerRadius: 8,
                         titleFont: { size: 12, family: 'Inter, system-ui, sans-serif', weight: '600' },

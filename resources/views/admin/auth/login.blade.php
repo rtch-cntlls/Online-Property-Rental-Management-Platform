@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/auth/adminLogin.css">
 </head>
-<body class="d-flex align-items-center justify-content-center py-4">
+<body class="d-flex align-items-center justify-content-center">
 
     @php
         $logoPath = $siteSettings && $siteSettings->site_logo 
@@ -25,59 +25,41 @@
         $redPart = substr($siteName, -5);
     @endphp
 
-    <div class="container auth-container d-flex align-items-center justify-content-center px-3 ">
-        <div class="row auth-card w-100 m-0 p-2 p-lg-0 rounded-3">
+    <div class="container-fluid auth-wrapper p-0">
+        <div class="row g-0 min-vh-100">
             
-            <div class="col-lg-6 auth-sidebar d-none d-lg-flex flex-column justify-content-between p-5 text-white">
-                <div>
+            <div class="col-lg-7 auth-sidebar d-none d-lg-flex flex-column justify-content-between p-5 text-white">
+                <div class="sidebar-overlay"></div>
+                <div class="position-relative z-1">
                     <div class="d-flex align-items-center gap-3">
-                        <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="38" height="38" class="rounded-2 bg-white object-fit-contain p-1 shadow-sm">
-                        <span class="fs-5 fw-bold tracking-tight text-white">
-                            {{ $normalPart }}<span class="text-orange">{{ $redPart }}</span>
-                        </span>
+                        <div class="d-flex flex-column lh-1">
+                            <span class="text-brand">{{ $normalPart }}<span class="text-brand">{{ $redPart }}</span></span>
+                            <small class="mt-1 fw-normal font-monospace text-uppercase brand-subtitle">Property Rental Marketplace</small>
+                        </div>
                     </div>
                 </div>
 
-                <div class="my-5 position-relative z-1">
-                    <span class="badge feature-pill mb-3 px-3 py-2 rounded-pill stats-badge fw-semibold">
-                        <i class="bi bi-shield-check text-orange me-1.5"></i> Platform Administration Portal
-                    </span>
-                    <h1 class="fw-bold tracking-tight text-white mb-3 lh-sm" style="font-size: 2.25rem;">
+                <div class="my-5 position-relative z-1" style="max-width: 600px;">
+                    <h1 class="fw-bold text-white mb-3 lh-sm" style="font-size: 2.75rem;">
                         Manage properties, hosts, and rental operations.
                     </h1>
-                    <p class="text-white-50 fs-6 lh-base mb-4" style="max-width: 90%;">
+                    <p class="text-white-50 fs-6 lh-base mb-4">
                         Oversee independent host listings, review guest bookings, regulate platform transactions, and maintain absolute structural control over the entire rental marketplace ecosystem.
                     </p>
-
-                    <div class="d-flex flex-column gap-2 text-white-50 small">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-check-circle-fill text-orange"></i>
-                            <span>Host listing validation & approval oversight</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-check-circle-fill text-orange"></i>
-                            <span>Comprehensive user profile and reservation auditing</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-white-50 small border-top border-white/10 pt-4 d-flex justify-content-between align-items-center">
-                    <span>Authorized Personnel Only</span>
-                    <span class="font-monospace text-white fw-semibold">v2.4.0-stable</span>
                 </div>
             </div>
-            <div class="col-lg-6 bg-white p-4 p-lg-0 d-flex flex-column justify-content-center">
-                
-                <div class="w-100 mx-auto" style="max-width: 400px;">
+
+            <div class="col-lg-5 bg-white p-4 p-lg-5 d-flex flex-column justify-content-center">
+                <div class="w-100 mx-auto" style="max-width: 420px;">
                     <div class="d-flex d-lg-none align-items-center gap-2 mb-4">
-                        <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="32" height="32" class="rounded bg-light p-1 border">
-                        <span class="fw-bold fs-5 text-dark">
-                            {{ $normalPart }}<span class="text-orange">{{ $redPart }}</span>
-                        </span>
+                         <div class="d-flex flex-column lh-1">
+                            <span class="text-brand-mobile">{{ $normalPart }}<span class="text-brand-mobile">{{ $redPart }}</span></span>
+                            <small class="mt-1 fw-normal font-monospace text-uppercase brand-subtitle">Property Rental Marketplace</small>
+                        </div>
                     </div>
 
                     <div class="mb-4">
-                        <h2 class="fw-bold text-dark tracking-tight mb-1 login-title">Admin Sign In</h2>
+                        <h2 class="text-dark mb-1 login-title fs-3">Admin Sign In</h2>
                         <p class="text-muted small mb-0 login-description">Authenticate with your management credentials.</p>
                     </div>
 
@@ -92,9 +74,10 @@
                         @csrf
                         
                         <div class="mb-3">
-                            <label for="email" class="form-label small mb-2">Administrator Email</label>
+                            <label for="email" class="form-label small fw-semibold text-secondary mb-2">Email</label>
                             <div class="position-relative">
-                                <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                <span class="input-icon"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control form-control-sm ps-5 py-2 @error('email') is-invalid @enderror"
                                        id="email" name="email" value="{{ old('email') }}" placeholder="admin@marketplace.com" required autocomplete="email" autofocus>
                             </div>
                             @error('email')
@@ -102,44 +85,34 @@
                             @enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="mb-5">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="password" class="form-label small mb-1">Password</label>
-                                <a href="#" class="text-decoration-none small fw-semibold text-muted hover-dark transition-all" style="font-size: 0.78rem;">Reset credentials?</a>
+                                <label for="password" class="form-label small fw-semibold text-secondary mb-1">Password</label>
                             </div>
                             <div class="position-relative">
-                                <input type="password" class="form-control @error('password') is-invalid @enderror"
+                                <span class="input-icon"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control form-control-sm ps-5 py-2 @error('password') is-invalid @enderror"
                                        id="password" name="password" placeholder="••••••••••••" required autocomplete="current-password">
                             </div>
                             @error('password')
                                 <div class="invalid-feedback d-block small mt-1"><i class="bi bi-x-circle"></i> {{ $message }}</div>
                             @enderror
-                        </div>
-
-                        <div class="mb-4">
-                            <div class="form-check">
-                                <input class="form-check-input border-secondary-subtle" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                                <label class="form-check-label small text-muted user-select-none" for="remember">
-                                    Trust this device for 30 days
-                                </label>
-                            </div>
-                        </div>
+                        </div><hr>
 
                         <div>
-                            <button type="submit" class="btn btn-dark btn-sm w-100 rounded-3 py-2" id="loginBtn">
-                                <span id="btnText">Access Control Center</span> 
+                            <button type="submit" class="btn btn-sm btn-dark w-100 rounded-3 py-2 fw-semibold shadow-sm" id="loginBtn">
+                                <span id="btnText">Access Admin Dashboard</span> 
                                 <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                             </button>                        
                         </div>
                     </form>
 
                     <div class="mt-4 pt-4 border-top text-center">
-                        <p class="text-muted small mb-0" style="font-size: 0.8rem;">
+                        <p class="text-muted small mb-0" style="font-size: 0.75rem;">
                             Protected by multi-factor security protocols. Unauthorized login attempts are tracked and logged.
                         </p>
                     </div>
                 </div>
-
             </div>
 
         </div>

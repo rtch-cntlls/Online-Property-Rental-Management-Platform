@@ -9,12 +9,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const unverifiedTrend = JSON.parse(canvas.dataset.unverifiedTrend || '[]');
 
         const verifiedGrad = ctx.createLinearGradient(0, 0, 0, 240);
-        verifiedGrad.addColorStop(0, '#3182ce');
-        verifiedGrad.addColorStop(1, 'rgba(49, 130, 206, 0.0)');
+        verifiedGrad.addColorStop(0, 'rgba(84, 48, 48, 0.28)');
+        verifiedGrad.addColorStop(1, 'rgba(84, 48, 48, 0.02)');
 
         const unverifiedGrad = ctx.createLinearGradient(0, 0, 0, 240);
-        unverifiedGrad.addColorStop(0, '#3182ce');
-        unverifiedGrad.addColorStop(1, '#2b6cb0');
+        unverifiedGrad.addColorStop(0, 'rgba(148, 163, 184, 0.15)');
+        unverifiedGrad.addColorStop(1, 'rgba(148, 163, 184, 0.01)');
 
         new Chart(ctx, {
             type: 'line',
@@ -24,14 +24,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     {
                         label: 'Verified Accounts',
                         data: verifiedTrend,
-                        borderColor: '#3182ce',
+                        borderColor: '#543030',
                         backgroundColor: verifiedGrad,
-                        borderWidth: 0,
+                        borderWidth: 2.5,
                         fill: true,
                         tension: 0.35,
                         pointRadius: 0,
                         pointHoverRadius: 6,
-                        pointHoverBackgroundColor: '#3182ce',
+                        pointHoverBackgroundColor: '#543030',
                         pointHoverBorderColor: '#ffffff',
                         pointHoverBorderWidth: 2,
                         pointHitRadius: 16

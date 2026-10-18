@@ -4,35 +4,35 @@
 @section('content')
 @include('components.sweetAlert')
 
-<div>
+<div class="px-md-3 px-0">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <h4 class="fw-bold m-0 tracking-tight app-title">Users Directory</h4>
+            <div class="d-flex align-items-center gap-2">
+                <h5 class="fw-bold m-0 text-dark text-uppercase">Users Directory</h5>
                 <span class="badge fw-semibold rounded-pill px-2 py-1 app-badge-count">
                     {{ $users->total() }} total
                 </span>
             </div>
-            <p class="m-0 app-subtitle">
+           <p class="m-0 text-secondary small">
                 Manage platform-wide user accounts, roles, verification statuses, and authentication records.
             </p>
         </div>
-    </div>
+    </div><hr>
     @include('admin.pages.users.includes.filter')
 
-    <div class="card border-0 rounded-3 bg-white overflow-hidden shadow-sm">
+    <div class="card border rounded-3 bg-white overflow-hidden shadow-sm">
         <div class="card-body p-0">
             @if($users->count())
                 <div class="table-responsive">
                     <table class="table align-middle mb-0 app-table">
                         <thead>
                             <tr>
-                                <th class="ps-3 ps-md-4 py-3 text-uppercase fw-bold">User Profile</th>
-                                <th class="py-3 text-uppercase fw-bold">Role</th>
-                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Verification Status</th>
-                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Authentication</th>
-                                <th class="py-3 text-uppercase fw-bold d-none d-md-table-cell">Joined Date</th>
-                                <th class="pe-3 pe-md-4 py-3 text-end text-uppercase fw-bold d-md-none">Action</th>
+                                <th class="ps-3 ps-md-4 py-3 text-uppercase text-dark fw-bold">User Profile</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold">Role</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold text-dark d-none d-md-table-cell">Verification Status</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold d-none d-md-table-cell">Authentication</th>
+                                <th class="py-3 text-uppercase text-dark fw-bold d-none d-md-table-cell">Joined Date</th>
+                                <th class="pe-3 pe-md-4 py-3 text-end text-uppercase text-dark fw-bold d-md-none">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -95,13 +95,13 @@
                                         @endif
                                     </td>
                                     <td class="py-3 d-none d-md-table-cell">
-                                        <span class= app-date">
+                                        <span class="app-date">
                                             {{ $user->created_at->format('Y-m-d') }}
                                         </span>
                                     </td>
 
                                     <td class="pe-3 py-3 text-end d-md-none">
-                                        <button class="btn btn-sm btn-dark  py-1 px-2 text-nowrap" 
+                                        <button class="btn btn-sm btn-primary  py-1 px-2 text-nowrap" 
                                                 type="button" 
                                                 data-bs-toggle="collapse" 
                                                 data-bs-target="#user-details-{{ $user->id }}" 
@@ -115,7 +115,7 @@
                                 <tr class="d-md-none border-0">
                                     <td colspan="3" class="p-0 border-0">
                                         <div class="collapse" id="user-details-{{ $user->id }}">
-                                            <div class="p-3 bg-light border-top border-bottom">
+                                            <div class="p-3 bg-white border-top border-bottom">
                                                 <div class="row g-2 fs-7">
                                                     <div class="col-6">
                                                         <span class="text-muted d-block small fw-bold text-uppercase head-title">Verification</span>

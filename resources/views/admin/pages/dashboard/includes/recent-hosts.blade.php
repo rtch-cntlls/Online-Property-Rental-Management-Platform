@@ -1,9 +1,9 @@
 <div class="d-flex align-items-center justify-content-between px-1 mb-3">
     <div>
-        <h6 class="fw-bold text-dark mb-1" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <h5 class="fw-bold text-dark mb-1">
             Recent Registered Hosts
-        </h6>
-        <p class="text-muted mb-0" style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.775rem;">
+        </h5>
+        <p class="text-secondary mb-0">
             Newly onboarded account managers awaiting credential review
         </p>
     </div>
@@ -12,7 +12,7 @@
     </span>
 </div>
 
-<div class="card border-0 shadow-xs rounded-3 overflow-hidden" style="border: 1px solid #e2e8f0 !important; background-color: #ffffff;">
+<div class="card border shadow-xs rounded-3 overflow-hidden" style="border: 1px solid #e2e8f0 !important; background-color: #ffffff;">
     <div class="card-body p-0">
         @if(!empty($recenthosts) && $recenthosts->count())
             <div class="d-flex flex-column">
@@ -44,11 +44,11 @@
 
                             <div>
                                 @if($host->is_verified)
-                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-success border-opacity-25 fw-medium px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-success border-opacity-25 fw-medium px-2.5 py-1 rounded-pill" >
                                         Verified
                                     </span>
                                 @else
-                                    <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 fw-medium px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">
+                                    <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 fw-medium px-2.5 py-1 rounded-pill" >
                                         Pending
                                     </span>
                                 @endif

@@ -8,10 +8,9 @@ document.addEventListener('DOMContentLoaded', function () {
         const total = verified + unverified;
         const ctx = canvas.getContext('2d');
 
-        // Modern Blue Gradient (#3182ce to #63b3ed)
         const verifiedGrad = ctx.createLinearGradient(0, 0, 180, 180);
-        verifiedGrad.addColorStop(0, '#3182ce');
-        verifiedGrad.addColorStop(1, '#63b3ed');
+        verifiedGrad.addColorStop(0, '#543030');
+        verifiedGrad.addColorStop(1, '#7a4949');
 
         new Chart(ctx, {
             type: 'doughnut',
@@ -24,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         '#e2e8f0'
                     ],
                     hoverBackgroundColor: [
-                        '#2b6cb0',
+                        '#3d2222',
                         '#cbd5e1'
                     ],
                     borderWidth: 0,
