@@ -14,7 +14,7 @@
     <div class="row g-3 mb-4">
         @foreach($cards as $card)
             <div class="col-12 col-sm-6 col-xl-4">
-                <div class="card border-0 rounded-3 bg-white p-4 h-100 shadow-sm">
+                <div class="card border-0 rounded-4 bg-white p-4 h-100 shadow-sm">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <span class="text-dark fw-semibold small text-uppercase tracking-wider" style="font-size: 0.8rem;">
                             {{ $card['title'] }}
@@ -52,7 +52,7 @@
         @endforeach
     </div>
 
-    <div class="border-0 bg-light rounded-3 mb-4">
+    <div class="border-0 bg-light rounded-4 mb-4">
         <div>
             <form method="GET" action="{{ route('host.reviews') }}" class="row g-2 align-items-center">
                 <div class="col-md-4">
@@ -74,7 +74,7 @@
         </div>
     </div>
 
-    <div class="card border border-light-subtle rounded-3 overflow-hidden bg-white shadow-sm mb-4">
+    <div class="card border border-light-subtle rounded-4 overflow-hidden bg-white shadow-sm mb-4">
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0" style="font-size: 0.84rem;">

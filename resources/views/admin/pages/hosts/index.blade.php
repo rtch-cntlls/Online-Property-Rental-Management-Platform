@@ -22,7 +22,7 @@
     <x-cards :cards="$cards" />
     @include('admin.pages.hosts.includes.filter')
 
-    <div class="card border rounded-3 bg-white overflow-hidden shadow-sm">
+    <div class="card border-0 rounded-4 bg-white overflow-hidden shadow-sm">
         <div class="card-body p-0">
             @if($hosts->count())
                 <div class="table-responsive">
@@ -47,10 +47,10 @@
                                         <div class="d-flex align-items-center gap-2">
                                             <div class="position-relative">
                                                 <img src="{{ $host->avatar ? asset($host->avatar) : ($host->hostProfile->selfie_with_id ? asset($host->hostProfile->selfie_with_id) : asset('images/NewLogo.png')) }}"
-                                                     class="rounded-circle border app-avatar">
+                                                    class="rounded-circle border app-avatar">
                                             </div>
                                             <div class="d-flex flex-column app-col-detail">
-                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="fw-semibold text-decoration-none text-truncate app-link-primary" title="{{ $host->name }}">
+                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="fw-semibold text-decoration-none text-truncate app-link-primary" title="{{ $host->name }}" style="color: #543030;">
                                                     @php
                                                         $nameParts = explode(' ', trim($host->name), 2);
                                                     @endphp
@@ -83,14 +83,21 @@
                                             $cfg = $badgeConfig[$status] ?? ['class' => 'app-badge-default', 'dot' => 'app-dot-default', 'label' => ucfirst($status)];
                                         @endphp
                                         
-                                        <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge {{ $cfg['class'] }}">
-                                            <span class="d-inline-block rounded-circle app-status-dot {{ $cfg['dot'] }}"></span>
-                                            {{ $cfg['label'] }}
-                                        </span>
+                                        @if($status === 'approved')
+                                            <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge" style="background-color: #f9f4f4; color: #543030; border-color: #d1b8b8 !important;">
+                                                <span class="d-inline-block rounded-circle app-status-dot" style="width: 6px; height: 6px; background-color: #543030;"></span>
+                                                {{ $cfg['label'] }}
+                                            </span>
+                                        @else
+                                            <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge {{ $cfg['class'] }}">
+                                                <span class="d-inline-block rounded-circle app-status-dot {{ $cfg['dot'] }}"></span>
+                                                {{ $cfg['label'] }}
+                                            </span>
+                                        @endif
                                     </td>
 
                                     <td class="text-center py-3 d-none d-md-table-cell">
-                                        <span class="badge rounded-2 px-2 py-1 app-tag">
+                                        <span class="badge rounded-2 px-2 py-1 app-tag" style="background-color: #f8f9fa; color: #543030; border: 1px solid #e2e8f0;">
                                             {{ $host->properties_count ?? 0 }}
                                         </span>
                                     </td>
@@ -104,13 +111,14 @@
                                     <td class="pe-4 py-3 text-end">
                                         <div class="d-flex justify-content-end align-items-center gap-1">
                                             @if($status === 'pending')
-                                                <button type="button" class="btn btn-primary btn-sm fw-semibold px-4 py-2 rounded-3 m-0" 
+                                                <button type="button" class="btn btn-sm fw-semibold px-4 rounded-3 m-0 text-white" 
+                                                        style="background-color: #543030; border-color: #543030;"
                                                         data-bs-toggle="modal" 
                                                         data-bs-target="#approveModal{{ $host->id }}">
                                                     Approve
                                                 </button>
                                             @else
-                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="btn btn-primary btn-sm fw-semibold px-4 py-2 rounded-3 m-0" >
+                                                <a href="{{ route('admin.hosts.show', $host->id) }}" class="btn btn-sm fw-semibold px-4 rounded-3 m-0 text-white" style="background-color: #543030; border-color: #543030;">
                                                     View Details
                                                 </a>
                                             @endif
@@ -128,7 +136,7 @@
             @else
                 <div class="text-center py-5 bg-white">
                     <div class="py-4">
-                        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle app-empty-icon-wrap">
+                        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle app-empty-icon-wrap" style="color: #543030;">
                             <i class="bi bi-person-x app-empty-icon"></i>
                         </div>
                         <h6 class="fw-bold mb-1 app-empty-title">No matching hosts found</h6>
@@ -136,7 +144,7 @@
                             We couldn't find any host records matching your active filter criteria or search query.
                         </p>
                         @if(request('status') || request('search'))
-                            <a href="{{ route('admin.hosts.index') }}" class="btn btn-sm bg-white fw-semibold px-3 app-btn-reset">
+                            <a href="{{ route('admin.hosts.index') }}" class="btn btn-sm bg-white fw-semibold px-3 app-btn-reset border" style="color: #543030; border-color: #543030 !important;">
                                 Reset all filters
                             </a>
                         @endif

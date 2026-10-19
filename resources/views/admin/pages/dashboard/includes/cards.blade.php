@@ -1,7 +1,7 @@
 <div class="row g-3">
     @foreach($cards as $card)
         <div class="col-md-12">
-            <div class="p-4 border rounded-3 h-100 shadow-sm position-relative overflow-hidden">
+            <div class="p-4 border-0 rounded-4 h-100 shadow-sm position-relative overflow-hidden">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <h6 class="text-dark text-uppercase fw-bold">
                         {{ $card['title'] }}

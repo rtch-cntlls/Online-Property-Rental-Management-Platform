@@ -26,10 +26,6 @@
                                                 <i class="bi bi-house-door fs-1 text-secondary"></i>
                                             </div>
                                         @endif
-                                        
-                                        <button class="btn btn-link position-absolute top-0 end-0 m-2 text-white p-0" style="z-index: 10;">
-                                            <i class="bi bi-heart fs-5 shadow-filter"></i>
-                                        </button>
 
                                         @if($property->created_at->diffInDays() < 7)
                                             <span class="badge bg-white text-dark position-absolute top-0 start-0 m-3 shadow-sm fw-bold">New</span>

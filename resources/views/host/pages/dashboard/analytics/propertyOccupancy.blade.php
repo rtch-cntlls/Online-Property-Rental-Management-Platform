@@ -1,4 +1,4 @@
-<div class="card border border-light rounded-3 bg-white p-3 shadow-sm position-relative">
+<div class="card border border-light rounded-4 bg-white p-3 shadow-sm position-relative">
     <div class="card-header bg-white border-0 pt-2 px-2 pb-1 d-flex align-items-center justify-content-between">
         <div>
             <h5 class="fw-bold mb-0" style="font-size: 1.05rem; color: #0f172a; letter-spacing: -0.01em;">Occupancy Rates (Last 30 Days)</h5>
@@ -18,13 +18,13 @@
             <div class="col-lg-5">
                 <div class="row g-2 mb-3">
                     <div class="col-6">
-                        <div class="p-3 p-3-md rounded-3 bg-light border border-light">
+                        <div class="p-3 p-3-md rounded-4 bg-light border border-light">
                             <span class="text-secondary d-block mb-1" style="font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Average Rate</span>
                             <h4 id="inlineAvgOccupancy" class="fw-bold text-dark mb-0" style="font-size: 1.25rem;">0%</h4>
                         </div>
                     </div>
                     <div class="col-6">
-                        <div class="p-3 p-3-md rounded-3 bg-light border border-light">
+                        <div class="p-3 p-3-md rounded-4 bg-light border border-light">
                             <span class="text-secondary d-block mb-1" style="font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Peak Performer</span>
                             <h6 id="inlinePeakAsset" class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.9rem; line-height: 1.4;">-</h6>
                         </div>
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
             peakTitle = label;
         }
         let itemHtml = `
-            <div class="p-2 rounded-3 bg-light border border-light">
+            <div class="p-2 rounded-4 bg-light border border-light">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span class="fw-semibold text-dark text-truncate me-2" style="font-size: 11px;">${label}</span>
                     <span class="fw-bold text-dark font-monospace" style="font-size: 11px;">${rate}%</span>

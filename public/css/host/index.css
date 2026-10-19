@@ -14,5 +14,9 @@
 .fs-8 { font-size: 0.72rem !important; }
 
 .btn-primary{
-    background-color: #1463ece9 !important;
+    background-color: #4f4141 !important;
+    border: #4f4141;
+}
+.text-dark{
+    color: #543030 !important;
 }

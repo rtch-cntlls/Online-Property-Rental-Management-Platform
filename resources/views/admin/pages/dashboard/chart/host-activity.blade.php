@@ -5,7 +5,7 @@
     $avgMonthly = $monthCount > 0 ? round($totalYtd / $monthCount, 1) : 0;
 @endphp
 
-<div class="w-100 overflow-hidden bg-white rounded-3 border-0">
+<div class="w-100 overflow-hidden bg-white rounded-4 border-0">
     <div class="pt-4 px-4 pb-3 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 border-bottom">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">

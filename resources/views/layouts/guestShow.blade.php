@@ -160,10 +160,10 @@
                     @guest
                         <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 w-100">
                             <a href="{{ route('guest.login') }}" class="btn btn-outline-dark btn-sm px-3 fw-semibold text-center transition-all shadow-none">
-                                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                                Login
                             </a>
                             <a href="{{ route('guest.register') }}" class="btn btn-primary btn-sm px-3 fw-semibold text-center transition-all shadow-sm">
-                                <i class="bi bi-person-plus me-1"></i> Sign Up
+                                Sign Up
                             </a>
                         </div>
                     @endguest

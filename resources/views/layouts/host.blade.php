@@ -39,9 +39,8 @@
         @endphp
     
         <div class="d-flex align-items-center justify-content-center">
-            <a href="{{ route('admin.dashboard') }}" class="app-sidebar-brand logo text-decoration-none flex-grow-1">
-                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="40" class="rounded me-1">
-                <span class="mb-0 brand-text">{{ $normalPart }}<span style="color: var(--sidebar-active-accent);">{{ $redPart }}</span></span>
+            <a href="{{ route('admin.dashboard') }}" class="app-sidebar-brand logo text-center text-decoration-none flex-grow-1">
+                <span class="mb-0 brand-text">{{ $normalPart }}<span class="mb-0 brand-text">{{ $redPart }}</span></span>
             </a>
             <button type="button" class="btn-close d-lg-none shadow-none mb-3" id="sidebarCloseBtn" aria-label="Close"></button>
         </div>
@@ -83,13 +82,6 @@
                     <i class="bi bi-star"></i> <span>Reviews & Ratings</span>
                 </a>
             </div>
-
-            {{-- <div class="sidebar-group-label">Business</div>
-            <div class="sidebar-nav-list mb-2">
-                <a class="sidebar-nav-link {{ request()->routeIs('host.maintenance*') ? 'active' : '' }}" href="#">
-                    <i class="bi bi-tools"></i> <span>Maintenance & Tasks</span>
-                </a>
-            </div> --}}
         </div>
     
         <div class="app-sidebar-footer">

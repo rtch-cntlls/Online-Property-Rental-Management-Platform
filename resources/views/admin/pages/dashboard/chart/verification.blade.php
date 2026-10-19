@@ -6,7 +6,7 @@
     $unverifiedPct = $totalRegistry > 0 ? round(($unverifiedCount / $totalRegistry) * 100, 1) : 0;
 @endphp
 
-<div class="w-100 overflow-hidden bg-white rounded-3">
+<div class="w-100 overflow-hidden bg-white rounded-4">
     <div class="pt-4 px-4 pb-2 d-flex justify-content-between align-items-center border-bottom">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">

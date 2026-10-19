@@ -1,5 +1,5 @@
-<div class="card border-0 rounded-3 overflow-hidden bg-white">
-    <div class="pt-4 px-4 pb-2 d-flex justify-content-between align-items-start">
+<div class="w-100 overflow-hidden bg-white rounded-4">
+    <div class="pt-4 px-4 pb-2 d-flex justify-content-between align-items-center border-bottom">
         <div>
             <h5 class="fw-bold text-dark mb-1" style="font-size: 0.95rem; letter-spacing: -0.01em;">
                 Host Verification Trends

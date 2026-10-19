@@ -1,4 +1,4 @@
-<div class="w-100 rounded-3 bg-white overflow-hidden">
+<div class="w-100 rounded-4 bg-white overflow-hidden">
     <div class="p-4 d-flex justify-content-between align-items-start border-bottom">
         <div>
             <div class="d-flex align-items-center gap-2">

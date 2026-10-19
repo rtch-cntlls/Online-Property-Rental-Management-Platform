@@ -27,7 +27,7 @@
             <p class="text-muted mx-auto mb-4 small" style="max-width: 380px;">
                 Your portfolio is empty. Get started by creating your first listing to reach guests and manage bookings.
             </p>
-            <a href="{{ route('host.properties.create') }}" class="btn btn-dark rounded-3 px-4 py-2 btn-sm fw-semibold">
+            <a href="{{ route('host.properties.create') }}" class="btn btn-dark rounded-4 px-4 py-2 btn-sm fw-semibold">
                 <i class="bi bi-plus-lg me-1"></i> Add Your First Property
             </a>
         </div>
@@ -35,7 +35,7 @@
         <div class="row g-4">
             @foreach($properties as $property)
                 <div class="col-xl-4 col-md-6">
-                    <div class="card glass-card rounded-3 h-100 border-0 overflow-hidden">
+                    <div class="card glass-card rounded-4 h-100 border-0 overflow-hidden">
                         
                         <div class="position-relative ratio ratio-16x9 img-zoom-container bg-light">
                             <a href="{{ route('host.properties.show', $property->id) }}" class="d-block w-100 h-100">
@@ -79,7 +79,7 @@
                                 <span>{{ $property->full_address }}</span>
                             </p>
 
-                            <div class="bg-light bg-opacity-50 rounded-3 p-2 mb-3 d-flex justify-content-between align-items-center" style="font-size: 0.78rem;">
+                            <div class="bg-light bg-opacity-50 rounded-4 p-2 mb-3 d-flex justify-content-between align-items-center" style="font-size: 0.78rem;">
                                 <span class="text-muted d-flex align-items-center gap-1">
                                     <i class="bi bi-calendar-check text-primary"></i> Minimum Stay
                                 </span>
@@ -87,7 +87,7 @@
                             </div>
 
                             <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
-                               <a href="{{ route('host.properties.show', $property->id) }}" class="btn btn-primary btn-sm rounded-3 px-3 fw-semibold d-inline-flex align-items-center gap-1" style="font-size: 0.8rem;">
+                               <a href="{{ route('host.properties.show', $property->id) }}" class="btn btn-primary btn-sm rounded-4 px-3 fw-semibold d-inline-flex align-items-center gap-1" style="font-size: 0.8rem;">
                                     <span>Manage Listing</span>
                                     <i class="bi bi-arrow-right-short fs-6"></i>
                                 </a>

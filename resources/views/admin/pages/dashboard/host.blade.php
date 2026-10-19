@@ -35,19 +35,19 @@
     </div><hr>
     <div class="row g-4 mb-4">
         <div class="col-md-12 d-flex">
-            <div class="w-100 card border shadow-sm">
+            <div class="w-100 card border rounded-4 shadow-sm">
                 @include('admin.pages.dashboard.chart.verification')
             </div>
         </div>
         <div class="col-md-12 d-flex">
-            <div class="w-100 card border shadow-sm">
+            <div class="w-100 card border rounded-4 shadow-sm">
                 @include('admin.pages.dashboard.chart.host-trends')
             </div>
         </div>
     </div>
     <div class="row g-4">
         <div class="col-12">
-            <div class="card border shadow-sm overflow-hidden">
+           <div class="w-100 card border rounded-4 shadow-sm">
                 @include('admin.pages.dashboard.chart.host-activity')
             </div>
         </div>

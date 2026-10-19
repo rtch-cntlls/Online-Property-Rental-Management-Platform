@@ -1,11 +1,11 @@
-<div class="card border-0 rounded bg-white shadow-sm">
+<div class="card border-0 rounded-4 bg-white shadow-sm">
     <div class="card-header chart-card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 pt-4 px-4 pb-2">
         <div>
             <h5 class="fw-bold mb-0 chart-card-title">Earnings & Booking Volume</h5>
         </div>
         
         <div class="d-flex align-items-center gap-2">
-            <div class="btn-group border rounded-3 p-1 bg-light time-range-group" role="group" aria-label="Time Range Filter">
+            <div class="btn-group border rounded-4 p-1 bg-light time-range-group" role="group" aria-label="Time Range Filter">
                 <button type="button" class="btn btn-sm border-0 fw-semibold px-3 text-secondary time-range-btn" onclick="updateChartRange('thirty_days', this)">30 Days</button>
                 <button type="button" class="btn btn-sm border-0 fw-semibold px-3 active text-dark bg-white shadow-sm time-range-btn" onclick="updateChartRange('this_year', this)">This Year</button>
                 <button type="button" class="btn btn-sm border-0 fw-semibold px-3 text-secondary time-range-btn" onclick="updateChartRange('last_year', this)">Last Year</button>
@@ -14,7 +14,7 @@
     </div>
     
     <div class="px-4 pb-2">
-        <div class="row g-2 py-2 border-top border-bottom bg-light rounded-3 px-2 mx-0 my-2">
+        <div class="row g-2 py-2 border-top border-bottom bg-light rounded-4 px-2 mx-0 my-2">
             <div class="col-4 border-end">
                 <span class="text-secondary d-block metric-label">Total Payout</span>
                 <span class="fw-bold text-dark font-monospace metric-value" id="stripTotalEarnings">₱0</span>

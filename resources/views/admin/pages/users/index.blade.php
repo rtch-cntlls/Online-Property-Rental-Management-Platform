@@ -20,7 +20,7 @@
     </div><hr>
     @include('admin.pages.users.includes.filter')
 
-    <div class="card border rounded-3 bg-white overflow-hidden shadow-sm">
+    <div class="card border-0 rounded-4 bg-white overflow-hidden shadow-sm">
         <div class="card-body p-0">
             @if($users->count())
                 <div class="table-responsive">
@@ -43,15 +43,15 @@
                                             <div class="position-relative flex-shrink-0">
                                                 @if($user->avatar)
                                                     <img src="{{ $user->avatar ? ($user->google_id ? $user->avatar : asset('storage/' . $user->avatar)) : ($user->hostProfile && $user->hostProfile->selfie_with_id ? asset($user->hostProfile->selfie_with_id) : asset('images/NewLogo.png')) }}" 
-                                                         alt="" class="rounded-circle border app-avatar" width="36" height="36" style="object-fit: cover;">
+                                                        alt="" class="rounded-circle border app-avatar" width="36" height="36" style="object-fit: cover;">
                                                 @else
-                                                    <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center fw-bold app-avatar" style="width: 36px; height: 36px; font-size: 0.85rem;">
+                                                    <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold app-avatar" style="width: 36px; height: 36px; font-size: 0.85rem; background-color: #543030;">
                                                         {{ strtoupper(substr($user->name, 0, 1)) }}
                                                     </div>
                                                 @endif
                                             </div>
                                             <div class="d-flex flex-column app-col-detail">
-                                                <a href="{{ route('admin.hosts.show', $user->id) }}" class="fw-semibold text-decoration-none text-truncate app-link-primary" title="{{ $user->name }}">
+                                                <a href="{{ route('admin.hosts.show', $user->id) }}" class="fw-semibold text-decoration-none text-truncate app-link-primary" title="{{ $user->name }}" style="color: #543030;">
                                                     @php
                                                         $nameParts = explode(' ', trim($user->name), 2);
                                                     @endphp
@@ -65,15 +65,15 @@
                                     </td>
 
                                     <td class="py-3">
-                                        <span class="badge px-2 py-1 text-capitalize {{ $user->role === 'host' ? 'app-badge-success' : 'app-badge-default' }}">
+                                        <span class="badge px-2 py-1 text-capitalize" style="{{ $user->role === 'host' ? 'background-color: #543030; color: #ffffff;' : 'background-color: #f8f9fa; color: #3d2222; border: 1px solid #e2e8f0;' }}">
                                             {{ $user->role }} Account
                                         </span>
                                     </td>
 
                                     <td class="py-3 d-none d-md-table-cell">
                                         @if($user->is_verified)
-                                            <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge app-badge-success">
-                                                <span class="d-inline-block rounded-circle app-status-dot app-dot-success"></span>
+                                            <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge" style="background-color: #f9f4f4; color: #543030; border-color: #d1b8b8 !important;">
+                                                <span class="d-inline-block rounded-circle app-status-dot" style="width: 6px; height: 6px; background-color: #543030;"></span>
                                                 Verified
                                             </span>
                                         @else
@@ -101,7 +101,8 @@
                                     </td>
 
                                     <td class="pe-3 py-3 text-end d-md-none">
-                                        <button class="btn btn-sm btn-primary  py-1 px-2 text-nowrap" 
+                                        <button class="btn btn-sm py-1 px-2 text-nowrap text-white" 
+                                                style="background-color: #543030; border-color: #543030;"
                                                 type="button" 
                                                 data-bs-toggle="collapse" 
                                                 data-bs-target="#user-details-{{ $user->id }}" 
@@ -120,8 +121,8 @@
                                                     <div class="col-6">
                                                         <span class="text-muted d-block small fw-bold text-uppercase head-title">Verification</span>
                                                         @if($user->is_verified)
-                                                            <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge app-badge-success">
-                                                                <span class="d-inline-block rounded-circle app-status-dot app-dot-success"></span>
+                                                            <span class="badge border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 app-status-badge" style="background-color: #f9f4f4; color: #543030; border-color: #d1b8b8 !important;">
+                                                                <span class="d-inline-block rounded-circle app-status-dot" style="width: 6px; height: 6px; background-color: #543030;"></span>
                                                                 Verified
                                                             </span>
                                                         @else
@@ -151,7 +152,7 @@
                                                     </div>
                                                     <div class="col-6 mt-1">
                                                         <span class="text-muted d-block small fw-bold text-uppercase head-title">User ID & Email</span>
-                                                        <span class= "text-dark small email">
+                                                        <span class="text-dark small email">
                                                             {{ $user->email }}
                                                         </span>
                                                     </div>
@@ -167,7 +168,7 @@
             @else
                 <div class="text-center py-5 bg-white">
                     <div class="py-4">
-                        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle app-empty-icon-wrap">
+                        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle app-empty-icon-wrap" style="color: #543030;">
                             <i class="bi bi-people app-empty-icon"></i>
                         </div>
                         <h6 class="fw-bold mb-1 app-empty-title">No matching users found</h6>
@@ -175,7 +176,7 @@
                             We couldn't find any user records matching your active filter criteria or search query.
                         </p>
                         @if(request('role') || request('search'))
-                            <a href="{{ route('admin.users.index') }}" class="btn btn-sm bg-white fw-semibold px-3 app-btn-reset">
+                            <a href="{{ route('admin.users.index') }}" class="btn btn-sm bg-white fw-semibold px-3 app-btn-reset border" style="color: #543030; border-color: #543030 !important;">
                                 Reset all filters
                             </a>
                         @endif

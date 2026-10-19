@@ -14,7 +14,7 @@
     <div class="row g-3">
 
         <div class="col-12 col-md-7">
-            <div class="card border rounded-3 bg-white shadow-sm p-3">
+            <div class="card border rounded-4 bg-white shadow-sm p-3">
                 <div class="card-header bg-white border-bottom-0 pt-3 px-3 pb-0">
                     <h6 class="fw-bold text-dark mb-1"><i class="bi bi-wallet2 text-secondary me-1"></i> Merchant Channel Gateway</h6>
                     <p class="text-muted small mb-0">Select your default configuration channel to receive automated direct guest payout values.</p>
@@ -26,7 +26,7 @@
 
                         <div class="d-flex flex-column gap-2 mb-3">
 
-                            <label class="channel-card border rounded-3 p-2 d-flex align-items-center justify-content-between cursor-pointer bg-white m-0" onclick="togglePlatformInputs('gcash')">
+                            <label class="channel-card border rounded-4 p-2 d-flex align-items-center justify-content-between cursor-pointer bg-white m-0" onclick="togglePlatformInputs('gcash')">
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="brand-badge d-flex align-items-center justify-content-center rounded-2" style="width: 36px; height: 36px; background: #e0f2fe;">
                                         <i class="bi bi-phone-fill text-primary fs-6"></i>
@@ -36,7 +36,7 @@
                                 <input type="radio" name="payout_method" value="gcash" {{ $profile->payout_method == 'gcash' ? 'checked' : '' }} class="form-check-input border-secondary custom-radio">
                             </label>
 
-                            <label class="channel-card border rounded-3 p-2 d-flex align-items-center justify-content-between cursor-pointer bg-white m-0" onclick="togglePlatformInputs('maya')">
+                            <label class="channel-card border rounded-4 p-2 d-flex align-items-center justify-content-between cursor-pointer bg-white m-0" onclick="togglePlatformInputs('maya')">
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="brand-badge d-flex align-items-center justify-content-center rounded-2" style="width: 36px; height: 36px; background: #f0fdf4;">
                                         <i class="bi bi-lightning-charge-fill text-success fs-6"></i>
@@ -80,10 +80,10 @@
         </div>
 
         <div class="col-12 col-md-5">
-            <div class="card border rounded-3 bg-light shadow-sm text-center p-4 d-flex flex-column align-items-center justify-content-center h-100" style="border-color: #e4e4e7 !important; min-height: 280px;">
+            <div class="card border rounded-4 bg-light shadow-sm text-center p-4 d-flex flex-column align-items-center justify-content-center h-100" style="border-color: #e4e4e7 !important; min-height: 280px;">
                 <div class="mb-2 text-dark small fw-bold text-uppercase tracking-wider" style="font-size: 0.72rem; color: #71717a !important;">Live Display Asset</div>
                 
-                <div class="position-relative bg-white border p-3 rounded-3 shadow-sm d-inline-block mb-2" style="border-color: #cbd5e1 !important;">
+                <div class="position-relative bg-white border p-3 rounded-4 shadow-sm d-inline-block mb-2" style="border-color: #cbd5e1 !important;">
                     @if($profile->payout_qr_image)
                         <img id="dashboard-qr-preview-element" 
                              src="{{ asset($profile->payout_qr_image) }}" 

@@ -1,4 +1,4 @@
-<div class="card border border-light rounded-3 bg-white p-3 shadow-sm position-relative">
+<div class="card border border-light rounded-4 bg-white p-3 shadow-sm position-relative">
     <div class="card-header bg-white border-0 pt-2 px-2 pb-0">
         <h5 class="fw-bold mb-0" style="font-size: 1.05rem; color: #0f172a; letter-spacing: -0.01em;">Property Performance Split</h5>
     </div>
@@ -10,7 +10,7 @@
             </div>
         </div>
 
-        <div class="p-3 rounded-3 bg-light border border-light mb-3">
+        <div class="p-3 rounded-4 bg-light border border-light mb-3">
             <h6 class="fw-bold text-dark mb-2" style="font-size: 0.95rem;">
                 <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Performance Summary
             </h6>

@@ -21,7 +21,7 @@
     @include('host.pages.billing.card')
 
     @include('host.pages.billing.filter')
-    <div class="card rounded-3 overflow-hidden bg-white shadow-sm mb-4">
+    <div class="card rounded-4 overflow-hidden bg-white shadow-sm mb-4">
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0" style="white-space: nowrap; font-size: 0.84rem;">

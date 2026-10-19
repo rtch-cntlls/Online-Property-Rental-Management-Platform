@@ -3,7 +3,7 @@
 <div class="row g-2 g-sm-3 g-xl-4">
     @foreach($cards as $card)
         <div class="col-6 col-xl-4 mb-md-5 mb-0">
-            <div class="card border mt-md-3 mt-0 rounded-3 p-2 px-md-4 px-3 shadow-sm position-relative overflow-hidden h-100 shadow-sm">
+            <div class="card border-0 mt-md-3 mt-0 rounded-4 p-2 px-md-4 px-3 position-relative overflow-hidden h-100 shadow-sm">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="text-uppercase text-truncate app-metric-title text-dark">{{ $card['title'] }}</span>
                     <div class="rounded-2 p-1 p-sm-2 text-dark fs-5">

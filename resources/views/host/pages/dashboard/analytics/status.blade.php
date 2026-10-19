@@ -1,4 +1,4 @@
-<div class="card rounded-3 bg-white p-4 shadow-sm">
+<div class="card rounded-4 bg-white p-4 shadow-sm">
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between pb-3 mb-4 border-bottom gap-2">
         <div>
             <span class="text-uppercase d-block mb-1 font-monospace" style="font-size: 10px; font-weight: 700; color: #64748b; letter-spacing: 0.08em;">Operational Tracking</span>
@@ -13,7 +13,7 @@
 
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-4">
-            <div class="p-3 rounded-3 bg-light border border-light d-flex align-items-center justify-content-between">
+            <div class="p-3 rounded-4 bg-light border border-light d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-secondary d-block mb-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.05em;">Total Volume</span>
                     <h4 id="statTotalBookings" class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">0</h4>
@@ -24,7 +24,7 @@
             </div>
         </div>
         <div class="col-12 col-sm-4">
-            <div class="p-3 rounded-3 bg-light border border-light d-flex align-items-center justify-content-between">
+            <div class="p-3 rounded-4 bg-light border border-light d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-secondary d-block mb-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.05em;">Avg Confirmed / Mo</span>
                     <h4 id="statAvgConfirmed" class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">0</h4>
@@ -35,7 +35,7 @@
             </div>
         </div>
         <div class="col-12 col-sm-4">
-            <div class="p-3 rounded-3 bg-light border border-light d-flex align-items-center justify-content-between">
+            <div class="p-3 rounded-4 bg-light border border-light d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-secondary d-block mb-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.05em;">Conversion Rate</span>
                     <h4 id="statConversionRate" class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">0%</h4>
@@ -49,7 +49,7 @@
 
     <div class="row g-4 align-items-center">
         <div class="col-12 col-xl-7">
-            <div class="p-3 bg-light rounded-3 border border-light">
+            <div class="p-3 bg-light rounded-4 border border-light">
                 <div class="d-flex align-items-center justify-content-between mb-3 px-1">
                     <span class="fw-semibold text-dark" style="font-size: 12px;">Monthly Distribution</span>
                     <div class="d-flex align-items-center gap-3" style="font-size: 11px;">
@@ -74,7 +74,7 @@
         </div>
 
         <div class="col-12 col-xl-5">
-            <div class="border rounded-3 overflow-hidden bg-white">
+            <div class="border rounded-4 overflow-hidden bg-white">
                 <div class="chart-scroll-wrapper" style="max-height: 350px;">
                     <div style="min-width: 450px; width: 100%;">
                         <table class="table table-borderless align-middle mb-0" style="font-size: 12px;">

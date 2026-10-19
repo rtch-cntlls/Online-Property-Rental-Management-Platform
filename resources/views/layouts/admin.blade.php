@@ -96,7 +96,7 @@
             <a href="#" class="sidebar-nav-link text-danger mt-1" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="bi bi-box-arrow-right text-danger"></i> <span>Log Out</span>
             </a>
-            <form id="logout-form" action="#" method="POST" class="d-none">@csrf</form>
+            <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">@csrf</form>
         </div>
     </aside>
 

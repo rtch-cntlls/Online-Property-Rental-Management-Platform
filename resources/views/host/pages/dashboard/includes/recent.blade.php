@@ -1,4 +1,4 @@
-<div class="card border-0 rounded-3 shadow-sm bg-white mb-2 p-3">
+<div class="card border-0 rounded-4 shadow-sm bg-white mb-2 p-3">
     <div class="card-header bg-white border-0 pt-3 px-3 pb-1 d-flex align-items-center justify-content-between">
         <div>
             <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; color: #0f172a; letter-spacing: -0.02em;">Recent Activity</h6>

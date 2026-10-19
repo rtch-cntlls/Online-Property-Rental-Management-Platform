@@ -19,7 +19,7 @@
     <x-cards :cards="$cards" />
     @include('admin.pages.properties.includes.filter')
 
-    <div class="card border rounded-3 bg-white overflow-hidden shadow-sm">
+    <div class="card border-0 rounded-4 bg-white overflow-hidden shadow-sm">
         <div class="card-body p-0">
             @if($properties->count())
                 <div class="table-responsive">

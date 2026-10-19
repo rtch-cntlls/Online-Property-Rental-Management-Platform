@@ -189,7 +189,7 @@
                                         <input type="number" name="service_fee" class="form-control form-control-sm" value="{{ old('service_fee', 0) }}" placeholder="0">
                                     </div>
                                 </div>
-                                <div class="p-3 bg-light rounded-3 mt-1 border" style="border-color: #e2e8f0 !important;">
+                                <div class="p-3 bg-light rounded-4 mt-1">
                                     <div class="d-flex justify-content-between mb-1" style="font-size: 0.75rem;">
                                         <span class="text-secondary">Platform Fee (3%)</span>
                                         <span class="text-danger fw-medium" id="fee-amount">- ₱0.00</span>

@@ -91,7 +91,7 @@
                         <span>{{ $property->bathrooms }} bathroom(s)</span>
                     </p>
                 </div>
-                <img src="https://ui-avatars.com/api/?name={{ urlencode($property->user->name ?? 'H') }}&background=df512e&color=fff&size=42" 
+                <img src="https://ui-avatars.com/api/?name={{ urlencode($property->user->name ?? 'H') }}&background=6c6363&color=fff&size=42" 
                      class="rounded-circle border flex-shrink-0 ms-2" width="42" height="42" alt="Host Profile">
             </div>
             <div class="table-responsive mb-4 pb-1" style="scrollbar-width: none;">
@@ -99,7 +99,7 @@
                     <li class="nav-item flex-shrink-0" role="presentation">
                         <button class="nav-link active fw-semibold fs-7 px-3 py-2 rounded-2 text-dark bg-light border border-light-subtle" 
                                 id="desc-tab" data-bs-toggle="pill" data-bs-target="#desc-content" type="button" role="tab" aria-controls="desc-content" aria-selected="true"
-                                style="background-color: #df512e !important; color: #fff !important; border-color: #df512e !important;">
+                                style="background-color: #6c6363 !important; color: #fff !important; border-color: #6c6363 !important;">
                             <i class="bi bi-info-circle me-1"></i> Description
                         </button>
                     </li>
@@ -123,7 +123,7 @@
                 <div class="tab-pane fade show active" id="desc-content" role="tabpanel" aria-labelledby="desc-tab">
                     <div class="mb-4 py-2">
                         <div class="d-flex align-items-start gap-3 mb-3">
-                            <div class="p-2 bg-light border rounded text-secondary flex-shrink-0"><i class="bi bi-clock-history fs-7 text-orange"></i></div>
+                            <div class="p-2 bg-light border rounded text-secondary flex-shrink-0"><i class="bi bi-clock-history fs-7 text-dark"></i></div>
                             <div>
                                 <span class="d-block fw-bold text-dark fs-7 mb-0">Check-in & Check-out Times</span>
                                 <p class="text-muted fs-7 mb-0">
@@ -135,7 +135,7 @@
 
                         @if($property->fixed_days)
                         <div class="d-flex align-items-start gap-3 mb-3">
-                            <div class="p-2 bg-light border rounded text-secondary flex-shrink-0"><i class="bi bi-calendar-check fs-7 text-orange"></i></div>
+                            <div class="p-2 bg-light border rounded text-secondary flex-shrink-0"><i class="bi bi-calendar-check fs-7 text-dark"></i></div>
                             <div>
                                 <span class="d-block fw-bold text-dark fs-7 mb-0">Minimum Stay Requirement</span>
                                 <p class="text-muted fs-7 mb-0">This place requires a minimum stay of <span class="text-dark fw-bold">{{ $property->fixed_days }} night(s)</span>.</p>
@@ -144,7 +144,7 @@
                         @endif
 
                         <div class="d-flex align-items-start gap-3">
-                            <div class="p-2 bg-light border rounded text-secondary flex-shrink-0"><i class="bi bi-key-fill fs-7 text-orange"></i></div>
+                            <div class="p-2 bg-light border rounded text-secondary flex-shrink-0"><i class="bi bi-key-fill fs-7 text-dark"></i></div>
                             <div>
                                 <span class="d-block fw-bold text-dark fs-7 mb-0">Self Check-In</span>
                                 <p class="text-muted fs-7 mb-0">You can easily check yourself in using a digital keypad or lockbox setup.</p>
@@ -173,7 +173,7 @@
                                 @foreach($amenityList as $amenity)
                                     <div class="col-12 col-sm-6">
                                         <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-2 border border-light">
-                                            <i class="bi bi-check-circle-fill text-orange fs-7 flex-shrink-0"></i>
+                                            <i class="bi bi-check-circle-fill text-dark fs-7 flex-shrink-0"></i>
                                             <span class="text-dark fs-7 fw-medium text-truncate">{{ trim($amenity) }}</span>
                                         </div>
                                     </div>
@@ -251,18 +251,18 @@
                         <div class="col-12">
                             <div class="d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 text-secondary fs-7 text-break">
-                                    <i class="bi bi-envelope text-orange style-width-15 text-center flex-shrink-0"></i>
+                                    <i class="bi bi-envelope text-dark style-width-15 text-center flex-shrink-0"></i>
                                     <span>{{ $property->user->email }}</span>
                                 </div>
                                 @if(!empty($property->user->hostProfile->phone))
                                     <div class="d-flex align-items-center gap-2 text-secondary fs-7">
-                                        <i class="bi bi-telephone text-orange style-width-15 text-center flex-shrink-0"></i>
+                                        <i class="bi bi-telephone text-dark style-width-15 text-center flex-shrink-0"></i>
                                         <span>{{ $property->user->hostProfile->phone }}</span>
                                     </div>
                                 @endif
                                 @if(!empty($property->user->hostProfile->nationality))
                                     <div class="d-flex align-items-center gap-2 text-secondary fs-7">
-                                        <i class="bi bi-globe text-orange style-width-15 text-center flex-shrink-0"></i>
+                                        <i class="bi bi-globe text-dark style-width-15 text-center flex-shrink-0"></i>
                                         <span>{{ $property->user->hostProfile->nationality }}</span>
                                     </div>
                                 @endif
@@ -309,7 +309,7 @@
                     </button>
                     <p class="text-center text-muted fs-8 mb-3">Your request has been sent and is waiting for the host's approval.</p>
                 @else
-                    <button class="btn btn-orange w-100 py-2 rounded-2 fw-semibold fs-7 mb-2 shadow-sm border-0"
+                    <button class="btn btn-primary w-100 py-2 rounded-2 fw-semibold fs-7 mb-2 shadow-sm border-0"
                             data-bs-toggle="modal"
                             data-bs-target="#reserveModal"
                             style="background-color: #18181b; color: #fff;">
@@ -385,9 +385,9 @@
                     btn.style.color = '';
                     btn.style.borderColor = '';
                 });
-                event.target.style.backgroundColor = '#df512e';
+                event.target.style.backgroundColor = '#6c6363';
                 event.target.style.color = '#fff';
-                event.target.style.borderColor = '#df512e';
+                event.target.style.borderColor = '#6c6363';
             });
         });
     });

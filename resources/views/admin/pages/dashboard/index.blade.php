@@ -26,7 +26,7 @@
         </div>
         
         <div class="col-md-8 d-flex">
-            <div class="card border shadow-sm w-100 overflow-hidden">
+            <div class="card border rounded-4 shadow-sm w-100 overflow-hidden">
                 <div class="card-body p-4">
                     @include('admin.pages.dashboard.includes.recent-hosts')
                 </div>
@@ -35,7 +35,7 @@
     </div>
     <div class="row g-4 mb-4">
         <div class="col-md-12">
-            <div class="card border shadow-sm w-100 overflow-hidden">
+            <div class="card border rounded-4 shadow-sm w-100 overflow-hidden">
                 <div class="card-body p-4">
                     @include('admin.pages.dashboard.includes.recent-property')
                 </div>
@@ -43,7 +43,7 @@
         </div>
 
         <div class="col-md-12">
-            <div class="card border shadow-sm w-100 overflow-hidden">
+            <div class="card border rounded-4 shadow-sm w-100 overflow-hidden">
                 <div class="card-body p-4">
                     @include('admin.pages.dashboard.chart.growth')
                 </div>
@@ -52,7 +52,7 @@
     </div>
     <div class="row g-4 mb-4">
         <div class="col-md-6 d-flex">
-            <div class="card border shadow-sm w-100 overflow-hidden">
+            <div class="card border rounded-4 shadow-sm w-100 overflow-hidden">
                 <div class="card-body p-4">
                     @include('admin.pages.dashboard.includes.property-distribution')
                 </div>
@@ -60,7 +60,7 @@
         </div>
 
         <div class="col-md-6 d-flex">
-            <div class="card border shadow-sm w-100 overflow-hidden">
+            <div class="card border rounded-4 shadow-sm w-100 overflow-hidden">
                 <div class="card-body p-4">
                     @include('admin.pages.dashboard.chart.propertyTypes')
                 </div>
