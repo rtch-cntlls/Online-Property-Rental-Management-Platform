@@ -1,242 +1,246 @@
-:root {
-    --bs-primary: #111827;
-    --bs-primary-rgb: 17, 24, 39;
-    --accent: #374151;
-    --bg-color: #ffffff;
-    --text-main: #111827;
-    --text-muted: #6b7280;
-}
-.btn-primary{
-    background-color: #4f4141 !important;
-    border: #4f4141;
-}
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+/* Surface & Muted Text Helpers (Inherits tokens from layout.css) */
+.bg-brand-surface {
+    background-color: #f7faf8 !important;
 }
 
-.modern-filter-container {
-    max-width: 1060px;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 10px;
+.text-brand-muted {
+    color: var(--brand-ink-muted) !important;
 }
 
-.filter-input-wrapper {
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    background: rgba(255, 255, 255, 0.9) !important;
-    transition: all 0.2s ease;
-}
-
-.filter-input-wrapper:hover {
-    border-color: rgba(0, 0, 0, 0.2);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
-}
-
-@keyframes pulseGlow {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.05); }
-}
-
-.animate-glow {
-    animation: pulseGlow 8s ease-in-out infinite;
-}
-
-.form-control:focus, .form-select:focus {
-    box-shadow: none;
-    border-color: #111827;
-}
-
-.hero-bg {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    top: 0;
-    left: 0;
-    background: linear-gradient(90deg, rgb(246, 246, 246) 0%, rgba(248, 248, 248, 0.973) 40%, rgba(255, 255, 255, 0.192) 50%), 
-                url('../../images/landing/hero.avif') no-repeat right center;
-    background-size: cover;
-}
-
-.hero-container {
-    z-index: 2;
-}
-
-.hero-title{
-    font-size: 2.8rem;
-    line-height: 1.15;
-    letter-spacing: -1px;
-}
-.about {
-    font-size: 2rem;
-}
-.text-dark{
-    color: #543030 !important;
-}
-
-.hero-gradient-text {
-    background: linear-gradient(135deg, #95673a 30%, #543030 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+/* Hero Typography */
+.hero-title {
+    font-size: 2.2rem;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
 }
 
 .hero-subtitle {
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 520px;
-    text-align: justify;
-    text-justify: inter-word;
-    color: dark !important;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 500px;
 }
 
-
-
-.hero-trust-text {
-    font-size: 0.875rem;
+/* Hero Showcase Gallery (Main Image + 5 Right Side Thumbnails) */
+.hero-gallery-container {
+    height: 390px;
+    background: transparent;
+    box-shadow: none;
+    display: grid;
+    grid-template-columns: 1fr 84px;
+    gap: 0.5rem;
 }
 
-.hero-input-label {
-    font-size: 0.6rem;
-    letter-spacing: 0.05em;
+.hero-gallery-main {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: var(--brand-primary-tint);
 }
 
-.hero-input-field {
-    font-size: 0.85rem;
+.hero-main-img {
+    transition: opacity 0.25s ease;
+    opacity: 1;
 }
 
-.hero-select-field {
-    font-size: 0.85rem;
+.hero-main-img.is-fading {
+    opacity: 0.35;
+}
+
+.hero-gallery-thumbs {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 0.4rem;
+    height: 100%;
+}
+
+.hero-thumb-btn {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-color: var(--brand-border) !important;
+    background-color: #ffffff;
+    opacity: 0.68;
+    transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     cursor: pointer;
 }
 
-.hero-submit-btn {
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
+.hero-thumb-btn:hover {
+    opacity: 0.95;
+    border-color: var(--brand-primary) !important;
 }
 
-.hero-submit-btn:hover {
-    transform: translateY(-1px);
-    background-color: #1f2937;
+.hero-thumb-btn.is-active {
+    opacity: 1;
+    border: 2px solid var(--brand-primary) !important;
+    box-shadow: 0 0 0 1px var(--brand-primary);
 }
 
-.marketplace-editorial-section {
-    background: #ffffff !important;
+/* CTA Circular Arrow Badge */
+.btn-arrow-circle {
+    width: 22px;
+    height: 22px;
+    background-color: rgba(250, 250, 250, 0.96);
+    color: #090909;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.editorial-image-container {
-    height: 520px;
-    border-color: rgba(0, 0, 0, 0.08) !important;
+.btn-brand-primary:hover .btn-arrow-circle {
+    background-color: #ffffff;
+    transform: translateX(2px);
 }
 
-.editorial-img {
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* Pill Search Bar */
+.hero-search-bar {
+    border-radius: 999px;
+    border-color: var(--brand-border) !important;
+    padding: 0.45rem 0.5rem 0.45rem 1.5rem;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.editorial-image-container:hover .editorial-img {
-    transform: scale(1.02);
+.hero-search-bar:hover {
+    border-color: #b8c9c1 !important;
+    box-shadow: 0 12px 32px rgba(29, 100, 70, 0.1);
 }
 
-.editorial-timeline-line {
-    top: 20px;
-    bottom: 20px;
-    left: 20px;
-    width: 2px;
-    background-color: rgba(0, 0, 0, 0.08);
-    z-index: 0;
+.hero-search-segment {
+    padding: 0.45rem 1.25rem;
+    border-radius: 999px;
+    transition: background-color 0.15s ease;
 }
 
-.editorial-icon-box {
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
-    z-index: 1;
+.hero-search-segment:hover {
+    background-color: var(--brand-primary-tint);
 }
 
-.editorial-item-title {
-    font-size: 1rem;
-    letter-spacing: -0.01em;
+.hero-search-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 1px;
 }
 
-.editorial-item-text {
+.hero-search-input {
     font-size: 0.875rem;
-    line-height: 1.5;
+    color: var(--brand-ink) !important;
+    cursor: pointer;
 }
 
-.property-gallery-wrapper {
-    height: 240px;
-}
-.btn-explore{
-    background-color: #543030;
-}
-.btn-explore:hover{
-    background-color: #4f4141;
+.hero-search-input::placeholder {
+    color: var(--brand-ink-muted);
 }
 
+@media (min-width: 992px) {
+    .hero-search-divider {
+        border-left: 1px solid var(--brand-border) !important;
+        border-radius: 0;
+    }
 
-@media (min-width: 768px) {
-    .property-gallery-wrapper {
-        height: 380px !important;
+    .hero-search-divider:hover {
+        border-radius: 999px;
     }
 }
 
+/* Custom Pill Dropdown */
+.hero-dropdown-trigger {
+    min-height: 21px;
+    cursor: pointer;
+}
+
+.hero-dropdown-value.is-placeholder {
+    color: var(--brand-ink-muted);
+}
+
+.hero-dropdown-chevron {
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+}
+
+[data-hero-dropdown].is-open .hero-dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+.hero-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    border-radius: 16px;
+    border-color: var(--brand-border) !important;
+    padding: 0.4rem;
+    max-height: 240px;
+    overflow-y: auto;
+    box-shadow: 0 14px 32px rgba(19, 33, 27, 0.12) !important;
+}
+
+[data-hero-dropdown].is-open .hero-dropdown-menu {
+    display: block;
+}
+
+.hero-dropdown-option {
+    border: 0;
+    background: transparent;
+    color: var(--brand-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.hero-dropdown-option:hover {
+    background-color: var(--brand-primary-tint);
+    color: var(--brand-primary);
+}
+
+.hero-dropdown-option.is-selected {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Mobile Responsive Adjustments */
 @media (max-width: 991.98px) {
-    .btn-sm {
-        padding: 0.25rem 0.6rem !important;
-        font-size: 13px;
+    .hero-title {
+        font-size: 2rem;
     }
 
-    .modern-filter-container {
-        background: transparent !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        border: none !important;
-        border-radius: 0 !important;
-        max-width: 100% !important;
-        color: white !important;
+    .hero-subtitle {
+        font-size: 0.9rem;
     }
-    .btn-outline-light {
-        background-color: white !important;
-        color: rgb(55, 55, 55);
+
+    .hero-gallery-container {
+        height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: 230px 52px;
     }
-    .hero-bg {
-        background: url('../../images/landing/hero.avif') no-repeat left center !important;
-        background-size: cover !important;
+
+    .hero-gallery-thumbs {
+        grid-template-rows: 1fr;
+        grid-template-columns: repeat(6, 1fr);
     }
-    .about-main-title, .property-title, .upgrade-title{
-        font-size: 1.2rem !important;
+
+    .hero-search-bar {
+        border-radius: 20px;
+        padding: 0.75rem;
     }
-    .hero-title{
-        font-size: 2rem !important;
+
+    .hero-search-segment {
+        border-radius: 12px;
+        padding: 0.65rem 0.85rem;
+        border-bottom: 1px solid var(--brand-border);
     }
-    .profile{
-        width: 30px !important;
-        height: 30px !important;
+
+    .hero-search-segment:last-child {
+        border-bottom: none;
     }
-    .profile-account h5{
-        font-size: 1rem !important;
-        line-height: 0.3 !important;
-    }
-    .hero-subtitle, .filter{
-         font-size: 14px;
-    }
-    .hero-select-field, .hero-input-field {
-        font-size: 0.8rem !important;
-    }
-    .modern-filter-container i, .icon, .upgrade-icon-box i, .about-icon-box i, .upgrade-item-title, .about-feature-title {
-        font-size: 0.8rem !important;
-    }
-    .upgrade-desc, .about-desc, .upgrade-item-text, .about-feature-text{
-        font-size: 0.8rem !important;
-        text-align: justify !important;
-    }
-    .upgrade-icon-box, .about-icon-box{
-        width: 30px !important;
-        height: 30px !important;
+
+    .hero-dropdown-menu {
+        top: calc(100% + 4px);
+        border-radius: 14px;
     }
 }

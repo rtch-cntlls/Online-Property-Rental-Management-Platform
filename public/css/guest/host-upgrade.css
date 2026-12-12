@@ -1,0 +1,237 @@
+/* Host Upgrade Wizard (Inherits tokens from layout.css) */
+.host-upgrade-page {
+    min-height: calc(100vh - 4.25rem);
+    background-color: #f7faf8;
+}
+
+.host-upgrade-container {
+    max-width: 820px;
+}
+
+.host-upgrade-back-link {
+    font-size: 0.84rem;
+    color: var(--brand-ink-muted);
+    transition: color 0.15s ease;
+}
+
+.host-upgrade-back-link:hover {
+    color: var(--brand-primary);
+}
+
+.host-upgrade-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+.host-upgrade-heading {
+    font-size: 1.8rem;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+}
+
+.host-upgrade-subtitle {
+    max-width: 520px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Stepper */
+.host-upgrade-stepper {
+    max-width: 560px;
+}
+
+.host-upgrade-progress-track {
+    position: absolute;
+    top: 17px;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    background-color: var(--brand-border);
+    z-index: 0;
+}
+
+.host-upgrade-step-node {
+    z-index: 1;
+    flex: 1;
+}
+
+.host-upgrade-step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 0.84rem;
+    background-color: #ffffff;
+    color: var(--brand-ink-muted);
+    border: 1.5px solid var(--brand-border);
+    transition: all 0.2s ease;
+}
+
+.host-upgrade-step-node.is-active .host-upgrade-step-circle {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(29, 100, 70, 0.14);
+}
+
+.host-upgrade-step-node.is-completed .host-upgrade-step-circle {
+    background-color: var(--brand-primary-tint);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.host-upgrade-step-label {
+    font-size: 0.76rem;
+    color: var(--brand-ink-muted);
+}
+
+.host-upgrade-step-node.is-active .host-upgrade-step-label,
+.host-upgrade-step-node.is-completed .host-upgrade-step-label {
+    color: var(--brand-ink);
+}
+
+/* Form Card & Inputs */
+.host-upgrade-card {
+    border-color: var(--brand-border) !important;
+    box-shadow: 0 14px 36px rgba(19, 33, 27, 0.06);
+}
+
+.host-upgrade-step-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+}
+
+.host-upgrade-step-desc {
+    font-size: 0.86rem;
+}
+
+.host-upgrade-label {
+    font-size: 0.8rem;
+}
+
+.host-upgrade-field-group {
+    background-color: #ffffff;
+    border-color: var(--brand-border) !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.host-upgrade-field-group:focus-within {
+    border-color: var(--brand-primary) !important;
+    box-shadow: 0 0 0 3px rgba(29, 100, 70, 0.12);
+}
+
+.host-upgrade-field-group.has-error {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.host-upgrade-field-icon {
+    color: var(--brand-primary);
+    font-size: 0.9rem;
+}
+
+.host-upgrade-input {
+    font-size: 0.88rem;
+    color: var(--brand-ink);
+}
+
+.host-upgrade-input::placeholder {
+    color: #8a9b93;
+}
+
+.host-upgrade-hint {
+    font-size: 0.76rem;
+}
+
+.host-upgrade-client-error,
+.host-upgrade-error-msg {
+    font-size: 0.76rem;
+}
+
+.host-upgrade-terms-box {
+    background-color: #f7faf8;
+    border-color: var(--brand-border) !important;
+    border-style: dashed !important;
+}
+
+.host-upgrade-terms-label {
+    font-size: 0.82rem;
+    color: var(--brand-ink-muted);
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+.host-upgrade-checkbox {
+    width: 16px;
+    height: 16px;
+    border-color: #b8c9c1;
+    cursor: pointer;
+}
+
+.host-upgrade-checkbox:checked {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.host-upgrade-footer-bar {
+    border-color: var(--brand-border) !important;
+}
+
+/* Pending Status Card */
+.host-upgrade-status-card {
+    max-width: 620px;
+}
+
+.host-upgrade-tracker {
+    max-width: 460px;
+    border-color: var(--brand-border) !important;
+}
+
+.host-upgrade-tracker-line {
+    position: absolute;
+    top: 18px;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    background-color: var(--brand-border);
+    z-index: 0;
+}
+
+.host-upgrade-tracker-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    z-index: 1;
+}
+
+.host-upgrade-tracker-dot.is-done {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+.host-upgrade-tracker-dot.is-review {
+    background-color: var(--brand-primary-tint);
+    color: var(--brand-primary);
+    border: 1.5px solid var(--brand-primary);
+}
+
+.host-upgrade-tracker-dot.is-pending {
+    background-color: #ffffff;
+    color: var(--brand-ink-muted);
+    border: 1.5px solid var(--brand-border);
+}
+
+.host-upgrade-tracker-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 575.98px) {
+    .host-upgrade-heading {
+        font-size: 1.45rem;
+    }
+
+    .host-upgrade-step-label {
+        font-size: 0.7rem;
+    }
+}

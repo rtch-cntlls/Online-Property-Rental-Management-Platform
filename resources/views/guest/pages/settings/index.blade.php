@@ -1,124 +1,183 @@
 @extends('layouts.guest')
 @section('title', 'Account Settings & Profile')
+
 @section('content')
-<div class="container p-3 p-lg-0 px-lg-5 mt-4 mb-4">
-    <div>
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center bg-white p-4 rounded-3 border border-light-subtle shadow-sm mb-4 gap-3">
+@include('components.sweetAlert')
+
+@php
+    $accountUser = $user ?? auth()->user();
+    $initial = strtoupper(substr((string) ($accountUser->name ?? 'U'), 0, 1));
+    $avatarPath = $accountUser->avatar ?? null;
+    $avatarSrc = $avatarPath
+        ? (\Illuminate\Support\Str::startsWith($avatarPath, ['http://', 'https://', '/'])
+            ? $avatarPath
+            : asset($avatarPath))
+        : null;
+@endphp
+
+<section class="settings-section py-5">
+    <div class="container px-3 px-lg-5 my-lg-2">
+
+        <!-- Profile Header Card -->
+        <div class="settings-header-card rounded-4 bg-white border p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div class="d-flex align-items-center gap-3">
-                @if(auth()->user()->avatar)
-                    <img src="{{ auth()->user()->avatar }}" alt="Avatar" class="rounded-circle border profile" width="60" height="60" style="object-fit: cover;">
+                @if($avatarSrc)
+                    <img src="{{ $avatarSrc }}"
+                         alt="{{ $accountUser->name }} Avatar"
+                         class="settings-avatar rounded-circle border object-fit-cover flex-shrink-0">
                 @else
-                    <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold profile" style="width: 60px; height: 60px;">
-                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    <div class="settings-avatar settings-avatar-fallback rounded-circle fw-bold d-flex align-items-center justify-content-center flex-shrink-0">
+                        {{ $initial }}
                     </div>
                 @endif
-                <div>
-                    <div class="d-flex align-items-center gap-2 mb-1 profile-account">
-                        <h5 class="fw-bold text-dark mb-0">{{ auth()->user()->name }}</h5>
-                        @if(auth()->user()->is_verified)
-                            <span class="badge bg-success-subtle text-success border border-success-subtle">Verified</span>
+
+                <div class="overflow-hidden">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <h1 class="settings-name fw-bold text-brand-ink text-truncate mb-0">
+                            {{ $accountUser->name }}
+                        </h1>
+
+                        @if(!empty($accountUser->is_verified))
+                            <span class="settings-verified-pill rounded-pill fw-semibold d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-patch-check-fill"></i>
+                                <span>Verified</span>
+                            </span>
                         @endif
                     </div>
-                    <p class="text-muted small mb-0">{{ auth()->user()->email }} · <span class="text-uppercase fw-semibold text-secondary fs-8">{{ auth()->user()->role }}</span></p>
+
+                    <p class="settings-meta text-brand-muted text-truncate mb-0">
+                        <span>{{ $accountUser->email }}</span>
+                        <span class="mx-1">·</span>
+                        <span class="settings-role-tag text-uppercase fw-semibold text-brand-primary">
+                            {{ $accountUser->role ?? 'user' }}
+                        </span>
+                    </p>
                 </div>
             </div>
-            <div>
-                <button class="btn btn-dark btn-sm fw-semibold" 
-                        data-bs-toggle="modal" data-bs-target="#editProfileModal">
-                    <i class="fas fa-user-edit me-2"></i> Edit Profile
+
+            <div class="d-flex align-items-center gap-2">
+                <button type="button"
+                        class="btn btn-brand-primary btn-sm rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 settings-edit-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editProfileModal">
+                    <i class="bi bi-pencil-square"></i>
+                    <span>Edit Profile</span>
                 </button>
             </div>
         </div>
 
         <div class="row g-4">
+
+            <!-- Left Column: Account Details -->
             <div class="col-lg-4">
-                <div class="card bg-white border border-light-subtle shadow-sm rounded-3 h-100">
-                    <div class="card-body p-4">
-                        <h6 class="fw-bold text-dark mb-3 fs-7 text-uppercase tracking-wider">Account Information</h6>
-                        
-                        <div class="d-flex flex-column gap-3">
-                            <div>
-                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Full Name</span>
-                                <p class="mb-0 fw-semibold text-dark fs-7">{{ auth()->user()->name }}</p>
-                            </div>
-                            
-                            <div class="border-top pt-2 border-light-subtle">
-                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Email Address</span>
-                                <p class="mb-0 fw-semibold text-dark text-break fs-7">{{ auth()->user()->email }}</p>
-                            </div>
+                <div class="settings-panel rounded-4 bg-white border p-4 h-100">
+                    <span class="settings-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-1">
+                        Profile Summary
+                    </span>
+                    <h2 class="settings-panel-title fw-bold text-brand-ink mb-3">
+                        Account Information
+                    </h2>
 
-                            <div class="border-top pt-2 border-light-subtle">
-                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Account Role</span>
-                                <p class="mb-0 text-secondary text-capitalize fs-7 font-monospace fw-semibold">{{ auth()->user()->role }}</p>
-                            </div>
+                    <div class="d-flex flex-column gap-3">
+                        <div>
+                            <span class="settings-field-label text-uppercase fw-bold text-brand-muted d-block mb-1">Full Name</span>
+                            <p class="settings-field-value fw-semibold text-brand-ink mb-0">{{ $accountUser->name }}</p>
+                        </div>
 
-                            <div class="border-top pt-2 border-light-subtle">
-                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Authentication Type</span>
-                                <p class="mb-0 text-secondary fs-7">
-                                    @if(auth()->user()->google_id)
-                                        <i class="fab fa-google text-danger me-1"></i> Google Sign-In
-                                    @else
-                                        <i class="fas fa-envelope text-dark me-1"></i> Email & Password
-                                    @endif
-                                </p>
-                            </div>
+                        <div class="border-top pt-3 settings-divider">
+                            <span class="settings-field-label text-uppercase fw-bold text-brand-muted d-block mb-1">Email Address</span>
+                            <p class="settings-field-value fw-semibold text-brand-ink text-break mb-0">{{ $accountUser->email }}</p>
+                        </div>
 
-                            <div class="border-top pt-2 border-light-subtle">
-                                <span class="text-uppercase text-muted fw-bold d-block mb-1 fs-8">Member Since</span>
-                                <p class="mb-0 text-secondary fs-7">{{ auth()->user()->created_at->format('F d, Y') }}</p>
-                            </div>
+                        <div class="border-top pt-3 settings-divider">
+                            <span class="settings-field-label text-uppercase fw-bold text-brand-muted d-block mb-1">Account Role</span>
+                            <p class="settings-field-value fw-semibold text-brand-primary text-capitalize mb-0">
+                                {{ $accountUser->role ?? 'user' }}
+                            </p>
+                        </div>
+
+                        <div class="border-top pt-3 settings-divider">
+                            <span class="settings-field-label text-uppercase fw-bold text-brand-muted d-block mb-1">Authentication Type</span>
+                            <p class="settings-field-value text-brand-ink mb-0 d-inline-flex align-items-center gap-2">
+                                @if(!empty($accountUser->google_id))
+                                    <i class="bi bi-google text-brand-primary"></i>
+                                    <span>Google Sign-In</span>
+                                @else
+                                    <i class="bi bi-envelope text-brand-primary"></i>
+                                    <span>Email &amp; Password</span>
+                                @endif
+                            </p>
+                        </div>
+
+                        <div class="border-top pt-3 settings-divider">
+                            <span class="settings-field-label text-uppercase fw-bold text-brand-muted d-block mb-1">Member Since</span>
+                            <p class="settings-field-value text-brand-ink mb-0">
+                                {{ optional($accountUser->created_at)->format('F d, Y') ?? '—' }}
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
 
+            <!-- Right Column: Hosting & Security -->
             <div class="col-lg-8">
                 <div class="d-flex flex-column gap-4">
 
-                    @if(auth()->user()->role !== 'host')
-                        <div class="card border-0 overflow-hidden position-relative shadow-sm rounded-3" style="background: #0f172a;">
-                            <div class="card-body p-4 position-relative">
-                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
-                                    <div>
-                                        <h5 class="fw-bold text-white mb-1 fs-6">Become a Host</h5>
-                                        <p class="mb-0 text-muted small fs-7" style="color: #94a3b8 !important;">List your properties, manage your availability calendar, and start earning rental income.</p>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('guest.upgrade.form') }}" class="btn btn-light fw-bold rounded-3 fs-7 px-3 py-2 text-nowrap">
-                                            Register as Host
-                                        </a>
-                                    </div>
+                    @if(($accountUser->role ?? 'user') !== 'host')
+                        <div class="settings-host-banner rounded-4 p-4 p-sm-4">
+                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                                <div>
+                                    <span class="settings-banner-eyebrow text-uppercase fw-semibold d-block mb-1">
+                                        Host Program
+                                    </span>
+                                    <h2 class="settings-banner-title fw-bold text-white mb-1">Become a Host</h2>
+                                    <p class="settings-banner-copy mb-0">
+                                        List your properties, manage booking calendars, and earn rental income on your schedule.
+                                    </p>
+                                </div>
+
+                                <div class="flex-shrink-0">
+                                    <a href="{{ route('guest.upgrade.form') }}"
+                                       class="btn settings-banner-btn fw-semibold rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2">
+                                        <span>Register as Host</span>
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     @endif
 
-                    <div class="card bg-white border border-light-subtle shadow-sm rounded-3">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <div class="d-flex align-items-center justify-content-center rounded-2 border text-secondary bg-light" style="width: 28px; height: 28px;">
-                                    <i class="fas fa-shield-alt fs-8"></i>
+                    <div class="settings-panel rounded-4 bg-white border p-4">
+                        <div class="mb-3">
+                            <span class="settings-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-1">
+                                Credentials
+                            </span>
+                            <h2 class="settings-panel-title fw-bold text-brand-ink mb-0">
+                                Security &amp; Access
+                            </h2>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2">
+                            <a href="#"
+                               class="settings-action-row text-decoration-none rounded-3 border p-3 d-flex align-items-center justify-content-between gap-3"
+                               data-bs-toggle="modal"
+                               data-bs-target="#editProfileModal">
+                                <div>
+                                    <span class="settings-row-title fw-semibold text-brand-ink d-block">Profile &amp; Sign-In Details</span>
+                                    <span class="settings-row-desc text-brand-muted d-block">Update your display name or review account security settings.</span>
                                 </div>
-                                <h6 class="fw-bold mb-0 text-dark fs-7">Security & Access</h6>
-                            </div>
-                            
-                            <div class="d-flex flex-column gap-2">
-                                <a href="#" class="list-item-link text-decoration-none">
-                                    <div>
-                                        <span class="d-block text-dark fw-medium fs-7">Update Password</span>
-                                        <span class="text-muted d-block fs-8">Manage your account sign-in credentials.</span>
-                                    </div>
-                                    <i class="fas fa-chevron-right icon-arrow"></i>
-                                </a>
-                            </div>
+                                <i class="bi bi-chevron-right settings-row-chevron"></i>
+                            </a>
                         </div>
                     </div>
 
                 </div>
             </div>
+
         </div>
+
     </div>
-</div>
+</section>
 
 @include('guest.pages.settings.edit')
 @endsection

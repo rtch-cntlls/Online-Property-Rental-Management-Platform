@@ -1,85 +1,91 @@
-<section id="properties" class="py-5">
-    <div class="container p-3 p-lg-0 px-lg-5">
+<section id="properties" class="property-section py-5">
+    <div class="container px-3 px-lg-5 my-lg-2">
+
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
-                <h4 class="fw-bold text-dark mb-1 tracking-tight property-title" style="font-size: 1.75rem; letter-spacing: -0.5px;">Latest Properties</h4>
+                <span class="property-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-1">
+                    Featured Listings
+                </span>
+                <h2 class="property-heading fw-bold text-brand-ink mb-0">
+                    Latest Properties
+                </h2>
             </div>
-            <a href="{{ route('guest.properties.index') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-medium transition-all" style="font-size: 0.8rem;">
-                View all
+
+            <a href="{{ route('guest.properties.index') }}" class="btn btn-brand-outline btn-sm rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1 property-view-all">
+                <span>View all</span>
+                <i class="bi bi-arrow-right"></i>
             </a>
         </div>
 
         @if($properties->isEmpty())
-            <div class="text-center py-5 rounded-3 border border-dashed border-secondary-subtle" style="background: #fafafa; --bs-border-opacity: 0.4;">
-                <img src="{{ asset('images/house.svg') }}" alt="No properties available" width="140" class="mb-3 opacity-50">
-                <h5 class="text-dark fw-semibold mb-1" style="font-size: 1rem;">No properties available</h5>
-                <p class="text-muted small mb-0">Check back later or adjust your active filtering options.</p>
+            <div class="property-empty-state text-center py-5 px-3 rounded-4 border border-dashed bg-brand-surface">
+                <img src="{{ asset('images/house.svg') }}" alt="No properties available" width="128" class="mb-3 property-empty-img">
+                <h3 class="property-empty-title fw-semibold text-brand-ink mb-1">No properties available</h3>
+                <p class="property-empty-copy text-brand-muted mb-0">Check back later or adjust your active filtering options.</p>
             </div>
         @else
-        <div class="row g-4">
-            @foreach($properties->take(8) as $property)
-                <div class="col-6 col-md-3">
-                    <a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none property-card-wrapper d-block h-100">
-                        <div class="card h-100 border-0 bg-transparent">
-                            
-                            <div class="position-relative overflow-hidden rounded-2 mb-2 shadow-sm aspect-ratio-box" style="aspect-ratio: 1 / 1; background-color: #f3f4f6;">
-                                @if($property->images->isNotEmpty())
-                                    <img src="{{ asset($property->images->first()->image_path) }}" 
-                                         class="w-100 h-100 object-fit-cover property-card-img" 
-                                         alt="{{ $property->title }}">
-                                @else
-                                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-light-subtle text-secondary-subtle">
-                                        <i class="fas fa-home fs-3 opacity-25"></i>
-                                        <span class="small opacity-50 mt-1" style="font-size: 0.7rem;">No Preview</span>
-                                    </div>
-                                @endif
-                            </div>
-        
-                            <div class="card-body p-0 pt-1">
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h6 class="text-dark fw-bold mb-0 text-truncate flex-grow-1" style="font-size: 0.9rem;" title="{{ $property->address ?? 'Cebu City' }}">
-                                        {{ $property->full_address ?? 'Cebu City' }}
-                                    </h6>
+            <div class="row g-4">
+                @foreach($properties->take(8) as $property)
+                    @php
+                        $firstImage = $property->images->first();
+                        $rawPath = $firstImage->image_path ?? $firstImage->path ?? null;
+                        $imageUrl = $rawPath
+                            ? (\Illuminate\Support\Str::startsWith($rawPath, ['http://', 'https://', '/'])
+                                ? ltrim($rawPath, '/')
+                                : $rawPath)
+                            : null;
+                    @endphp
+
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none property-card-link d-block h-100">
+                            <article class="property-card h-100 d-flex flex-column">
+
+                                <div class="property-media-box position-relative overflow-hidden rounded-3 border mb-2.5">
+                                    @if($imageUrl)
+                                        <img src="{{ asset($imageUrl) }}"
+                                             class="w-100 h-100 object-fit-cover property-card-img"
+                                             alt="{{ $property->title ?? 'Rental property' }}">
+                                    @else
+                                        <div class="property-placeholder w-100 h-100 d-flex flex-column align-items-center justify-content-center text-brand-muted">
+                                            <i class="bi bi-house-door fs-3 mb-1 property-placeholder-icon"></i>
+                                            <span class="property-placeholder-text">No Preview</span>
+                                        </div>
+                                    @endif
                                 </div>
-                                
-                                <p class="text-muted small mb-1 text-truncate" style="font-size: 0.8rem;">
-                                    {{ ucfirst($property->type) }} · {{ $property->bedrooms }} {{ Str::plural('bed', $property->bedrooms) }}
-                                </p>
-                                
-                                <div class="d-flex align-items-baseline flex-wrap gap-1">
-                                    <span class="fw-bold text-dark" style="font-size: 0.95rem;">₱{{ number_format($property->price_per_night) }}</span>
-                                    <span class="text-muted small fw-normal" style="font-size: 0.75rem;">/ night</span>
-                                </div>
-                                
-                                @if($property->fixed_days)
-                                    <div class="mt-1.5">
-                                        <span class="badge bg-light text-secondary border fw-normal px-2 py-1" style="font-size: 0.65rem; border-color: rgba(0,0,0,0.06) !important;">
-                                            <i class="far fa-calendar-alt me-1"></i> Min stay: {{ $property->fixed_days }} {{ Str::plural('day', $property->fixed_days) }}
+
+                                <div class="property-card-body pt-0.5">
+                                    <h3 class="property-location fw-bold text-brand-ink text-truncate mb-1"
+                                        title="{{ $property->full_address ?? ($property->address ?? 'Cebu City') }}">
+                                        {{ $property->full_address ?? ($property->address ?? 'Cebu City') }}
+                                    </h3>
+
+                                    <p class="property-meta text-brand-muted text-truncate mb-1.5">
+                                        {{ ucfirst($property->type ?? 'Residence') }} · {{ $property->bedrooms ?? 1 }} {{ \Illuminate\Support\Str::plural('bed', (int) ($property->bedrooms ?? 1)) }}
+                                    </p>
+
+                                    <div class="d-flex align-items-baseline flex-wrap gap-1">
+                                        <span class="property-price fw-bold text-brand-ink">
+                                            ₱{{ number_format((float) ($property->price_per_night ?? 0)) }}
                                         </span>
+                                        <span class="property-price-unit text-brand-muted">/ night</span>
                                     </div>
-                                @endif
-                            </div>
-        
-                        </div>
-                    </a>
-                </div>
-            @endforeach
-        </div>    
+
+                                    @if(!empty($property->fixed_days))
+                                        <div class="mt-2">
+                                            <span class="property-min-stay rounded-pill d-inline-flex align-items-center gap-1">
+                                                <i class="bi bi-calendar3"></i>
+                                                <span>Min stay: {{ $property->fixed_days }} {{ \Illuminate\Support\Str::plural('day', (int) $property->fixed_days) }}</span>
+                                            </span>
+                                        </div>
+                                    @endif
+                                </div>
+
+                            </article>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
         @endif
+
     </div>
 </section>
-
-<style>
-    .property-card-wrapper {
-        perspective: 1000px;
-    }
-    .property-card-img {
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .property-card-wrapper:hover .property-card-img {
-        transform: scale(1.06);
-    }
-    .border-dashed {
-        border-style: dashed !important;
-    }
-</style>

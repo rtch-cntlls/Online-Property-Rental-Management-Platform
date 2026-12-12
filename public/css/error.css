@@ -1,0 +1,85 @@
+/* Custom Error Pages (Inherits tokens from layout.css) */
+.error-page-wrapper {
+    background-color: #f7faf8;
+}
+
+.error-topbar {
+    border-color: var(--brand-border) !important;
+}
+
+.error-card {
+    border-color: var(--brand-border) !important;
+    box-shadow: 0 14px 36px rgba(19, 33, 27, 0.06);
+}
+
+.error-code-pill {
+    background-color: var(--brand-primary-tint);
+    border: 1px solid var(--brand-border);
+    color: var(--brand-primary);
+}
+
+.error-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--brand-primary);
+}
+
+.error-code-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.error-heading {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.error-message {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--brand-ink-muted);
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.error-hint {
+    font-size: 0.82rem;
+    color: var(--brand-ink-muted);
+}
+
+.error-btn-circle {
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.96);
+    color: var(--brand-ink);
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.btn-brand-primary:hover .error-btn-circle {
+    transform: translateX(2px);
+}
+
+.error-footer {
+    border-color: var(--brand-border) !important;
+}
+
+.error-footer-text,
+.error-footer-link {
+    font-size: 0.8rem;
+    color: var(--brand-ink-muted);
+}
+
+.error-footer-link:hover {
+    color: var(--brand-primary);
+}
+
+@media (max-width: 575.98px) {
+    .error-heading {
+        font-size: 1.45rem;
+    }
+}

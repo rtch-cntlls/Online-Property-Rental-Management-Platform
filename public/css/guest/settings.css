@@ -1,0 +1,205 @@
+/* Account Settings & Profile (Inherits tokens from layout.css) */
+.settings-section {
+    position: relative;
+}
+
+.settings-header-card,
+.settings-panel {
+    border-color: var(--brand-border) !important;
+    box-shadow: 0 12px 30px rgba(19, 33, 27, 0.05);
+}
+
+.settings-avatar {
+    width: 60px;
+    height: 60px;
+    border-color: var(--brand-border) !important;
+}
+
+.settings-avatar-fallback {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+.settings-name {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+.settings-verified-pill {
+    font-size: 0.72rem;
+    padding: 0.22rem 0.6rem;
+    background-color: var(--brand-primary-tint);
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-border);
+}
+
+.settings-meta {
+    font-size: 0.84rem;
+}
+
+.settings-role-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+}
+
+.settings-edit-btn {
+    font-size: 0.82rem;
+}
+
+.settings-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+.settings-panel-title {
+    font-size: 1.05rem;
+    letter-spacing: -0.015em;
+}
+
+.settings-divider {
+    border-color: var(--brand-border) !important;
+}
+
+.settings-field-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+}
+
+.settings-field-value {
+    font-size: 0.86rem;
+}
+
+/* Luxury Forest Callout Banner */
+.settings-host-banner {
+    background: linear-gradient(135deg, #0e241b 0%, var(--brand-primary) 100%);
+    box-shadow: 0 14px 32px rgba(14, 36, 27, 0.16);
+}
+
+.settings-banner-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: #a7f3d0;
+}
+
+.settings-banner-title {
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+}
+
+.settings-banner-copy {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #d8e7e0;
+    max-width: 500px;
+}
+
+.settings-banner-btn {
+    background-color: #ffffff;
+    color: var(--brand-ink);
+    font-size: 0.84rem;
+    border: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.settings-banner-btn:hover {
+    background-color: var(--brand-primary-tint);
+    color: var(--brand-primary);
+    transform: translateY(-1px);
+}
+
+/* Action Row */
+.settings-action-row {
+    background-color: #ffffff;
+    border-color: var(--brand-border) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.settings-action-row:hover {
+    background-color: var(--brand-primary-tint);
+    border-color: var(--brand-primary) !important;
+}
+
+.settings-row-title {
+    font-size: 0.88rem;
+}
+
+.settings-row-desc {
+    font-size: 0.8rem;
+}
+
+.settings-row-chevron {
+    color: var(--brand-primary);
+    font-size: 0.9rem;
+    transition: transform 0.15s ease;
+}
+
+.settings-action-row:hover .settings-row-chevron {
+    transform: translateX(3px);
+}
+
+@media (max-width: 575.98px) {
+    .settings-name {
+        font-size: 1.1rem;
+    }
+}
+
+/* Edit Profile Modal */
+.profile-modal-dialog {
+    max-width: 450px;
+}
+
+.profile-modal-content {
+    border-color: var(--brand-border) !important;
+}
+
+.profile-modal-header,
+.profile-modal-footer {
+    border-color: var(--brand-border) !important;
+}
+
+.profile-modal-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+.profile-modal-title {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+.profile-modal-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.profile-modal-label {
+    font-size: 0.8rem;
+}
+
+.profile-modal-input {
+    font-size: 0.88rem;
+    color: var(--brand-ink);
+    background-color: #ffffff;
+    border-color: var(--brand-border);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.profile-modal-input::placeholder {
+    color: #8a9b93;
+}
+
+.profile-modal-input:focus {
+    color: var(--brand-ink);
+    background-color: #ffffff;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(29, 100, 70, 0.12);
+}
+
+.profile-modal-error {
+    font-size: 0.76rem;
+}
+
+.profile-modal-btn {
+    font-size: 0.86rem;
+}

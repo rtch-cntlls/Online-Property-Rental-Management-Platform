@@ -1,0 +1,88 @@
+/* Search Results Page (Inherits tokens from layout.css) */
+.search-results-section {
+    position: relative;
+}
+
+.search-header-bar {
+    border-color: var(--brand-border) !important;
+}
+
+.search-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+.search-heading {
+    font-size: 1.8rem;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+}
+
+.search-summary {
+    font-size: 0.88rem;
+}
+
+.search-filter-caption {
+    font-size: 0.76rem;
+}
+
+.search-filter-chip {
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.28rem 0.7rem;
+    background-color: var(--brand-primary-tint);
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-border);
+}
+
+/* Empty State */
+.search-empty-box {
+    border-color: var(--brand-border) !important;
+    border-style: dashed !important;
+}
+
+.search-empty-img {
+    opacity: 0.55;
+}
+
+.search-empty-title {
+    font-size: 1.05rem;
+}
+
+.search-empty-copy {
+    max-width: 440px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+/* Pagination Styling */
+.search-pagination .page-link {
+    color: var(--brand-ink);
+    border-color: var(--brand-border);
+    font-size: 0.84rem;
+    padding: 0.45rem 0.8rem;
+}
+
+.search-pagination .page-link:hover {
+    background-color: var(--brand-primary-tint);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.search-pagination .page-item.active .page-link {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+.search-pagination .page-item.disabled .page-link {
+    color: var(--brand-ink-muted);
+    background-color: #f7faf8;
+    border-color: var(--brand-border);
+}
+
+@media (max-width: 991.98px) {
+    .search-heading {
+        font-size: 1.45rem;
+    }
+}

@@ -1,91 +1,88 @@
-.upgrade-account-section {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
-    overflow: hidden;
-    background-color: #ffffff;
-    border-top: 1px solid rgba(0, 0, 0, 0.153);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+/* Host Upgrade Section (Inherits tokens from layout.css) */
+.upgrade-section {
+    position: relative;
 }
 
-.upgrade-account-section .container {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
+.upgrade-media-frame {
+    height: 340px;
+    border-color: var(--brand-border) !important;
+    box-shadow: 0 12px 28px rgba(19, 33, 27, 0.06);
 }
 
-.upgrade-account-section .upgrade-image-container {
-    max-height: 340px;
+.upgrade-media-img {
+    transition: transform 0.35s ease;
 }
 
-.upgrade-account-section .upgrade-img {
-    min-height: 280px;
-    max-height: 340px;
+.upgrade-media-frame:hover .upgrade-media-img {
+    transform: scale(1.02);
 }
 
-.upgrade-account-section .upgrade-badge {
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 700;
-    color: #4f4141;
-    font-size: 0.875rem;
-    margin-bottom: 0.5rem;
-    display: block;
+.upgrade-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
 }
 
-.upgrade-account-section .upgrade-title {
-    font-weight: 700;
-    color: #4f4141;
-    margin-bottom: 1rem;
-    letter-spacing: -1px;
-    font-size: 1.85rem;
-    line-height: 1.2;
+.upgrade-title {
+    font-size: 1.95rem;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
 }
 
-.upgrade-account-section .upgrade-title-highlight {
-    color: #4f4141;
-    border-bottom: 2px solid #4f4141;
-    padding-bottom: 0.25rem;
+.upgrade-title-accent {
+    border-bottom: 2px solid var(--brand-primary);
+    padding-bottom: 0.1rem;
 }
 
-.upgrade-account-section .upgrade-desc {
-    color: #4f4141 !important;
+.upgrade-copy {
+    font-size: 0.96rem;
     line-height: 1.7;
-    margin-bottom: 1.5rem;
-    text-align: justify;
-    text-justify: inter-word;
+    max-width: 540px;
 }
 
-.upgrade-account-section .upgrade-steps-container {
-    border-color: #dee2e6 !important;
+/* 4-Column Step Strip */
+.upgrade-steps-row {
+    border-color: var(--brand-border) !important;
+}
+
+.upgrade-step-col {
+    border-bottom: 1px solid var(--brand-border);
+    transition: background-color 0.16s ease;
+}
+
+.upgrade-step-col:hover {
+    background-color: var(--brand-primary-tint);
+}
+
+.upgrade-step-title {
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+}
+
+.upgrade-step-copy {
+    font-size: 0.86rem;
+    line-height: 1.55;
 }
 
 @media (min-width: 992px) {
-    .upgrade-account-section .upgrade-step-item:not(:last-child) {
-        border-right: 1px solid #dee2e6;
+    .upgrade-step-col {
+        border-bottom: none;
+    }
+
+    .upgrade-step-col:not(:last-child) {
+        border-right: 1px solid var(--brand-border);
     }
 }
 
-.upgrade-account-section .upgrade-icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 0.375rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #4f4141;
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
-    margin-bottom: 0.75rem;
-    flex-shrink: 0;
-}
+@media (max-width: 991.98px) {
+    .upgrade-media-frame {
+        height: 240px;
+    }
 
-.upgrade-account-section .upgrade-item-title {
-    font-weight: 700;
-    color: #4f4141;
-    margin-bottom: 0.5rem;
-}
+    .upgrade-title {
+        font-size: 1.55rem;
+    }
 
-.upgrade-account-section .upgrade-item-text {
-    color: #4f4141 !important;
-    margin-bottom: 0;
-    font-size: 0.875rem;
+    .upgrade-copy {
+        font-size: 0.9rem;
+    }
 }

@@ -1,119 +1,134 @@
-.login-heading {
-    letter-spacing: -0.8px; 
+/* Auth Pages (Inherits tokens from layout.css) */
+.auth-wrapper {
+    min-height: calc(100vh - 4.25rem);
+    background-color: #f7faf8;
+}
+
+.auth-card {
+    border-color: var(--brand-border) !important;
+    box-shadow: 0 14px 36px rgba(19, 33, 27, 0.06);
+}
+
+.auth-heading {
     font-size: 1.6rem;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
 }
 
-.login-subtext, 
-.login-remember-label {
-    font-size: 0.8rem; 
-    color: #64748b !important;
+.auth-subtext,
+.auth-remember-label {
+    font-size: 0.82rem;
+    color: var(--brand-ink-muted);
 }
 
-.login-google-btn {
-    font-size: 0.82rem; 
-    background: #ffffff; 
-    border-color: rgba(0,0,0,0.08) !important; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.015);
-}
-
-.login-divider-line {
-    color: #64748b;
-}
-
-.login-divider-text {
-    font-size: 0.65rem; 
-    color: #94a3b8 !important;
-}
-
-.login-label {
-    font-size: 0.78rem; 
-    letter-spacing: -0.1px;
-}
-
-.login-input {
-    font-size: 0.85rem; 
-    border-color: rgba(0,0,0,0.1); 
-    background: #ffffff;
-}
-
-.login-error-msg {
-    font-size: 0.75rem;
-}
-
-.login-checkbox {
-    width: 14px; 
-    height: 14px;
-}
-
-.login-remember-label {
+.auth-remember-label {
     user-select: none;
+    cursor: pointer;
 }
 
-.login-forgot-link {
-    font-size: 0.78rem;
-}
-
-.login-submit-btn {
+.auth-google-btn {
     font-size: 0.85rem;
+    background-color: #ffffff;
+    border-color: var(--brand-border) !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
 }
 
-.login-image-overlay {
-    background: linear-gradient(220deg, rgba(253, 126, 20, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%); 
-    mix-blend-mode: multiply; 
+.auth-google-btn:hover {
+    background-color: var(--brand-primary-tint);
+    border-color: var(--brand-primary) !important;
+    color: var(--brand-ink);
+}
+
+.auth-divider-line {
+    border-color: var(--brand-border);
+    opacity: 1;
+}
+
+.auth-divider-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--brand-ink-muted);
+}
+
+.auth-label {
+    font-size: 0.8rem;
+}
+
+.auth-input {
+    font-size: 0.875rem;
+    color: var(--brand-ink);
+    background-color: #ffffff;
+    border-color: var(--brand-border);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.auth-input::placeholder {
+    color: #8a9b93;
+}
+
+.auth-input:focus {
+    color: var(--brand-ink);
+    background-color: #ffffff;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(29, 100, 70, 0.12);
+}
+
+.auth-checkbox {
+    width: 15px;
+    height: 15px;
+    border-color: #b8c9c1;
+    cursor: pointer;
+}
+
+.auth-checkbox:checked {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.auth-checkbox:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(29, 100, 70, 0.12);
+}
+
+.auth-link {
+    font-size: 0.82rem;
+}
+
+.auth-link:hover {
+    color: var(--brand-primary-hover) !important;
+    text-decoration: underline !important;
+}
+
+.auth-error-msg {
+    font-size: 0.76rem;
+}
+
+.auth-submit-btn {
+    font-size: 0.88rem;
+}
+
+.auth-media-col {
+    min-height: 540px;
+    background-color: var(--brand-primary-tint);
+}
+
+.auth-image-overlay {
+    background: linear-gradient(180deg, rgba(14, 36, 27, 0.04) 0%, rgba(29, 100, 70, 0.14) 100%);
     pointer-events: none;
 }
 
-.register-wrapper-section {
-    background: #fafafa;
-}
+@media (max-width: 991.98px) {
+    .auth-wrapper {
+        min-height: auto;
+        background-color: #ffffff;
+    }
 
-.register-heading {
-    letter-spacing: -0.8px; 
-    font-size: 1.6rem;
-}
+    .auth-card {
+        box-shadow: none;
+        border: none !important;
+    }
 
-.register-subtext {
-    font-size: 0.8rem; 
-    color: #64748b !important;
-}
-
-.register-google-btn {
-    font-size: 0.82rem; 
-    background: #ffffff; 
-    border-color: rgba(0,0,0,0.08) !important; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.015);
-}
-
-.register-divider-line {
-    color: #64748b;
-}
-
-.register-divider-text {
-    font-size: 0.65rem; 
-    color: #94a3b8 !important;
-}
-
-.register-label {
-    font-size: 0.78rem; 
-    letter-spacing: -0.1px;
-}
-
-.register-input {
-    font-size: 0.85rem; 
-    border-color: rgba(0,0,0,0.1); 
-    background: #ffffff;
-}
-
-.register-error-msg {
-    font-size: 0.75rem;
-}
-
-.register-submit-btn {
-    font-size: 0.85rem;
-}
-
-.register-image-overlay {
-    background: linear-gradient(220deg, rgba(13, 110, 253, 0.08) 0%, rgba(253, 126, 20, 0.03) 100%); 
-    mix-blend-mode: multiply; 
-    pointer-events: none;
+    .auth-heading {
+        font-size: 1.4rem;
+    }
 }

@@ -2,193 +2,246 @@
 @section('title', 'My Trips & Bookings')
 
 @section('content')
-<div class="container p-4 p-lg-0 mt-4 mb-4">
-    <div> 
-        @if(session('success'))
-            <div class="alert alert-success border border-success-subtle shadow-sm rounded-3 py-2 px-3 mb-4 fs-7 text-success bg-success-subtle d-flex align-items-center gap-2" role="alert">
-                <i class="fas fa-check-circle flex-shrink-0"></i> 
-                <div>{{ session('success') }}</div>
-            </div>
-        @endif
+@include('components.sweetAlert')
 
-        @if(session('error'))
-            <div class="alert alert-danger border border-danger-subtle shadow-sm rounded-3 py-2 px-3 mb-4 fs-7 text-danger bg-danger-subtle d-flex align-items-center gap-2" role="alert">
-                <i class="fas fa-exclamation-circle flex-shrink-0"></i> 
-                <div>{{ session('error') }}</div>
-            </div>
-        @endif
+<section class="trips-section py-5">
+    <div class="container px-3 px-lg-5 my-lg-2">
 
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center bg-white p-4 rounded shadow-sm gap-3">
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 pb-3 border-bottom trips-header">
             <div>
-                <h1 class="h4 fw-bold text-dark mb-1">My Trips & Reservations</h1>
-                <p class="text-muted small mb-0">Manage upcoming stays, process secure payments, and review past travel experiences.</p>
+                <span class="trips-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-1">
+                    Traveler Ledger
+                </span>
+                <h1 class="trips-heading fw-bold text-brand-ink mb-1">
+                    My Trips &amp; Reservations
+                </h1>
+                <p class="trips-subtitle text-brand-muted mb-0">
+                    Track booking approvals, complete payments, and leave reviews after checkout.
+                </p>
             </div>
+
             <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-light text-secondary border border-light-subtle px-3 py-2 fw-semibold rounded-3 fs-7">
-                    <i class="fas fa-suitcase me-2 text-dark"></i> {{ count($reservations) }} Total {{ Str::plural('Booking', count($reservations)) }}
+                <span class="trips-count-pill rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-suitcase2"></i>
+                    <span>{{ $reservations->count() }} {{ \Illuminate\Support\Str::plural('Booking', $reservations->count()) }}</span>
                 </span>
             </div>
         </div>
 
+        <!-- Bookings Grid -->
         <div class="row g-4">
             @forelse($reservations as $res)
                 @continue(!$res->property)
+
+                @php
+                    $firstImage = $res->property->images->first() ?? null;
+                    $rawImgPath = $firstImage->image_path ?? $firstImage->path ?? null;
+                    $imgUrl = $rawImgPath
+                        ? (\Illuminate\Support\Str::startsWith($rawImgPath, ['http://', 'https://', '/'])
+                            ? ltrim($rawImgPath, '/')
+                            : $rawImgPath)
+                        : 'images/no-image.png';
+
+                    $checkIn = \Carbon\Carbon::parse($res->check_in);
+                    $checkOut = \Carbon\Carbon::parse($res->check_out);
+                    $now = now();
+
+                    if (!empty($res->paid_at)) {
+                        $statusVariant = 'is-confirmed';
+                        $statusLabel = 'Confirmed Stay';
+                    } elseif (in_array($res->status, ['rejected', 'cancelled'], true)) {
+                        $statusVariant = 'is-cancelled';
+                        $statusLabel = 'Cancelled';
+                    } elseif ($res->status === 'confirmed') {
+                        $statusVariant = 'is-payment';
+                        $statusLabel = 'Payment Required';
+                    } else {
+                        $statusVariant = 'is-pending';
+                        $statusLabel = 'Awaiting Approval';
+                    }
+
+                    if ($now->between($checkIn->copy()->startOfDay(), $checkOut->copy()->endOfDay())) {
+                        $timelineText = 'Happening Now';
+                        $timelineClass = 'text-brand-primary';
+                    } elseif ($now->lt($checkIn->copy()->startOfDay())) {
+                        $daysUntil = $now->copy()->startOfDay()->diffInDays($checkIn->copy()->startOfDay());
+                        $timelineText = 'Starts in ' . $daysUntil . ' ' . \Illuminate\Support\Str::plural('day', $daysUntil);
+                        $timelineClass = 'text-brand-ink';
+                    } else {
+                        $timelineText = 'Completed Stay';
+                        $timelineClass = 'text-brand-muted';
+                    }
+
+                    $canReview = !empty($res->paid_at) && $now->gt($checkOut->copy()->endOfDay());
+                @endphp
+
                 <div class="col-md-6 col-lg-4">
-                    <div class="card bg-white border border-light-subtle shadow-sm rounded-3 overflow-hidden h-100 d-flex flex-column transition-hover">
-                        
-                        <div class="position-relative overflow-hidden" style="height: 180px;">
-                            <img src="{{ asset($res->property->images[0]->image_path ?? 'images/no-image.png') }}"
-                                 class="w-100 h-100 object-fit-cover"
-                                 alt="{{ $res->property->title }}">
-                            
-                            <div class="position-absolute top-0 end-0 m-3">
-                                @php
-                                    if (!empty($res->paid_at)) {
-                                        $badgeClass = 'bg-success text-white border-success';
-                                        $badgeText = 'Confirmed Stay';
-                                    } elseif ($res->status === 'rejected' || $res->status === 'cancelled') {
-                                        $badgeClass = 'bg-danger text-white border-danger';
-                                        $badgeText = 'Cancelled';
-                                    } elseif ($res->status === 'confirmed') {
-                                        $badgeClass = 'bg-warning text-dark border-warning';
-                                        $badgeText = 'Payment Required';
-                                    } else {
-                                        $badgeClass = 'bg-dark text-white border-dark';
-                                        $badgeText = 'Awaiting Host Approval';
-                                    }
-                                @endphp
-                                <span class="badge {{ $badgeClass }} px-2.5 py-1 rounded-2 fw-bold shadow-sm fs-8 text-uppercase tracking-wider">
-                                    {{ $badgeText }}
-                                </span>
-                            </div>
+                    <article class="trip-card rounded-4 bg-white border overflow-hidden h-100 d-flex flex-column">
+
+                        <!-- Property Cover -->
+                        <div class="trip-media position-relative overflow-hidden">
+                            <a href="{{ route('guest.property.show', $res->property->id) }}" class="d-block w-100 h-100">
+                                <img src="{{ asset($imgUrl) }}"
+                                     class="w-100 h-100 object-fit-cover trip-media-img"
+                                     alt="{{ $res->property->title }}">
+                            </a>
+
+                            <span class="trip-status-badge position-absolute top-0 end-0 m-3 rounded-pill fw-semibold {{ $statusVariant }}">
+                                {{ $statusLabel }}
+                            </span>
                         </div>
 
-                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
-                            
+                        <!-- Card Body -->
+                        <div class="p-4 d-flex flex-column flex-grow-1">
                             <div class="mb-3">
-                                <h5 class="fw-bold text-dark text-truncate mb-1 fs-6" title="{{ $res->property->title }}">
-                                    {{ $res->property->title }}
-                                </h5>
-                                <p class="text-muted d-flex align-items-center gap-1 mb-0 text-truncate fs-8">
-                                    <i class="fas fa-map-marker-alt text-secondary"></i> {{ $res->property->full_address }}
+                                <h2 class="trip-property-title fw-bold text-brand-ink text-truncate mb-1" title="{{ $res->property->title }}">
+                                    <a href="{{ route('guest.property.show', $res->property->id) }}" class="text-decoration-none text-brand-ink">
+                                        {{ $res->property->title }}
+                                    </a>
+                                </h2>
+                                <p class="trip-address text-brand-muted text-truncate mb-0">
+                                    <i class="bi bi-geo-alt me-1"></i>{{ $res->property->full_address ?? ($res->property->address ?? 'Cebu City') }}
                                 </p>
                             </div>
 
-                            <div class="rounded-3 bg-light border border-light-subtle p-3 mb-4 mt-auto">
-                                <div class="d-flex justify-content-between align-items-center mb-2 fs-8">
-                                    <span class="text-muted fw-medium"><i class="fas fa-sign-in-alt me-1 text-secondary"></i> Check-In</span>
-                                    <span class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($res->check_in)->format('M d, Y') }}</span>
+                            <!-- Booking Summary Box -->
+                            <div class="trip-summary-box rounded-3 border p-3 mb-4 mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2 trip-meta-row">
+                                    <span class="text-brand-muted">Check-In</span>
+                                    <span class="fw-semibold text-brand-ink">{{ $checkIn->format('M d, Y') }}</span>
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center mb-2 fs-8">
-                                    <span class="text-muted fw-medium"><i class="fas fa-sign-out-alt me-1 text-secondary"></i> Check-Out</span>
-                                    <span class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($res->check_out)->format('M d, Y') }}</span>
+
+                                <div class="d-flex justify-content-between align-items-center mb-2 trip-meta-row">
+                                    <span class="text-brand-muted">Check-Out</span>
+                                    <span class="fw-semibold text-brand-ink">{{ $checkOut->format('M d, Y') }}</span>
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center mb-2 fs-8">
-                                    <span class="text-muted fw-medium"><i class="fas fa-user-friends me-1 text-secondary"></i> Guests</span>
-                                    <span class="fw-semibold text-dark">{{ $res->guests }} {{ Str::plural('Guest', $res->guests) }}</span>
+
+                                <div class="d-flex justify-content-between align-items-center mb-2 trip-meta-row">
+                                    <span class="text-brand-muted">Guests</span>
+                                    <span class="fw-semibold text-brand-ink">{{ $res->guests }} {{ \Illuminate\Support\Str::plural('Guest', (int) $res->guests) }}</span>
                                 </div>
-                                
-                                @if(!empty($res->paid_at))
-                                    <div class="d-flex justify-content-between align-items-center mb-2 fs-8 pt-2 border-top border-light-subtle">
-                                        <span class="text-muted fw-medium"><i class="fas fa-receipt me-1 text-secondary"></i> Ref Code</span>
-                                        <span class="font-monospace text-dark fw-bold text-uppercase fs-8">{{ $res->transaction_reference }}</span>
+
+                                @if(!empty($res->transaction_reference))
+                                    <div class="d-flex justify-content-between align-items-center mb-2 pt-2 border-top trip-meta-row">
+                                        <span class="text-brand-muted">Reference</span>
+                                        <span class="font-monospace fw-semibold text-brand-ink text-uppercase">{{ $res->transaction_reference }}</span>
                                     </div>
                                 @endif
 
-                                @if(isset($res->check_in) && isset($res->check_out))
-                                    <div class="d-flex justify-content-between align-items-center mb-2 pt-2 border-top border-light-subtle fs-8">
-                                        <span class="text-muted fw-medium"><i class="fas fa-stopwatch me-1 text-secondary"></i> Timeline</span>
-                                        <span class="fw-semibold">
-                                            @if(now()->between($res->check_in, $res->check_out))
-                                                <span class="text-success">Happening Now</span>
-                                            @elseif(now()->lt($res->check_in))
-                                                <span class="text-primary">Starts in {{ now()->startOfDay()->diffInDays($res->check_in) }} days</span>
-                                            @else
-                                                <span class="text-muted">Completed Stay</span>
-                                            @endif
-                                        </span>
-                                    </div>
-                                @endif
+                                <div class="d-flex justify-content-between align-items-center mb-2 pt-2 border-top trip-meta-row">
+                                    <span class="text-brand-muted">Status</span>
+                                    <span class="fw-semibold {{ $timelineClass }}">{{ $timelineText }}</span>
+                                </div>
 
-                                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-light-subtle mt-2">
-                                    <span class="fw-bold text-dark fs-8 text-uppercase">{{ !empty($res->paid_at) ? 'Paid Amount' : 'Total Cost' }}</span>
-                                    <span class="fw-bold text-dark fs-6">₱{{ number_format($res->total_price, 2) }}</span>
+                                <div class="d-flex justify-content-between align-items-baseline pt-2 border-top mt-2">
+                                    <span class="trip-total-label fw-bold text-uppercase text-brand-muted">
+                                        {{ !empty($res->paid_at) ? 'Paid Total' : 'Estimated Total' }}
+                                    </span>
+                                    <span class="trip-total-amount fw-bold text-brand-ink">
+                                        ₱{{ number_format((float) $res->total_price, 2) }}
+                                    </span>
                                 </div>
                             </div>
 
+                            <!-- Primary Action -->
                             <div>
                                 @if(!empty($res->paid_at))
-                                    @if(now()->gt(\Carbon\Carbon::parse($res->check_out)))
-                                        <button type="button" class="btn btn-outline-dark w-100 rounded-3 fw-semibold py-2 fs-7 shadow-sm d-flex align-items-center justify-content-center gap-2"
-                                                data-bs-toggle="modal" 
+                                    @if($canReview)
+                                        <button type="button"
+                                                class="btn btn-brand-outline w-100 rounded-3 fw-semibold py-2 d-inline-flex align-items-center justify-content-center gap-2 trip-action-btn"
+                                                data-bs-toggle="modal"
                                                 data-bs-target="#reviewModal{{ $res->id }}">
-                                            <i class="fas fa-star text-warning"></i> Leave a Review
+                                            <i class="bi bi-star"></i>
+                                            <span>Leave a Review</span>
                                         </button>
                                     @else
-                                        <button class="btn btn-light text-success w-100 rounded-3 py-2 border border-success-subtle d-flex align-items-center justify-content-center gap-2 bg-white fs-7 fw-semibold" disabled>
-                                            <i class="fas fa-shield-check"></i>
+                                        <button type="button"
+                                                class="btn trip-state-btn is-secured w-100 rounded-3 fw-semibold py-2 d-inline-flex align-items-center justify-content-center gap-2 trip-action-btn"
+                                                disabled>
+                                            <i class="bi bi-shield-check"></i>
                                             <span>Booking Secured</span>
                                         </button>
                                     @endif
-                                @elseif($res->status === 'rejected' || $res->status === 'cancelled')
-                                    <button class="btn btn-light text-danger w-100 rounded-3 py-2 border border-danger-subtle d-flex align-items-center justify-content-center gap-2 bg-white fs-7 fw-semibold" disabled>
-                                        <i class="fas fa-ban"></i>
+                                @elseif(in_array($res->status, ['rejected', 'cancelled'], true))
+                                    <button type="button"
+                                            class="btn trip-state-btn is-cancelled w-100 rounded-3 fw-semibold py-2 d-inline-flex align-items-center justify-content-center gap-2 trip-action-btn"
+                                            disabled>
+                                        <i class="bi bi-x-circle"></i>
                                         <span>Trip Cancelled</span>
                                     </button>
                                 @elseif($res->status === 'confirmed')
-                                    <button type="button" class="btn btn-dark w-100 rounded-3 fw-semibold py-2 fs-7 shadow-sm d-flex align-items-center justify-content-center gap-2" 
-                                            data-bs-toggle="modal" 
+                                    <button type="button"
+                                            class="btn btn-brand-primary w-100 rounded-3 fw-semibold py-2 d-inline-flex align-items-center justify-content-center gap-2 trip-action-btn"
+                                            data-bs-toggle="modal"
                                             data-bs-target="#paymentModal{{ $res->id }}">
-                                        <i class="fas fa-credit-card"></i> Complete Payment
+                                        <i class="bi bi-credit-card"></i>
+                                        <span>Complete Payment</span>
                                     </button>
                                 @else
-                                    <button class="btn btn-light text-secondary w-100 rounded-3 py-2 d-flex align-items-center justify-content-center gap-2 border border-light-subtle fs-7 fw-medium" disabled>
-                                        <span class="spinner-border spinner-border-sm text-secondary" style="width: 0.8rem; height: 0.8rem;" role="status"></span>
+                                    <button type="button"
+                                            class="btn trip-state-btn is-waiting w-100 rounded-3 fw-semibold py-2 d-inline-flex align-items-center justify-content-center gap-2 trip-action-btn"
+                                            disabled>
+                                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                                         <span>Waiting for Host Review</span>
                                     </button>
                                 @endif
                             </div>
                         </div>
-                    </div>
+
+                    </article>
                 </div>
 
                 @if(empty($res->paid_at) && $res->status === 'confirmed')
                     @include('guest.pages.reservations.payment')
                 @endif
 
-                @if(!empty($res->paid_at) && now()->gt(\Carbon\Carbon::parse($res->check_out)))
+                @if($canReview)
                     <div class="modal fade" id="reviewModal{{ $res->id }}" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
-                            <div class="modal-content border-0 shadow-lg rounded-3">
+                        <div class="modal-dialog modal-dialog-centered trip-modal-dialog">
+                            <div class="modal-content border rounded-4 shadow-lg trip-modal-content">
                                 <form action="{{ route('guest.reservations.review', $res->id) }}" method="POST">
                                     @csrf
-                                    <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex justify-content-between align-items-start">
+                                    <div class="modal-header border-bottom px-4 pt-4 pb-3 d-flex justify-content-between align-items-start">
                                         <div>
-                                            <h5 class="fw-bold mb-1 text-dark">Rate Your Stay</h5>
-                                            <p class="text-muted fs-8 mb-0">Share your experience at <strong>{{ $res->property->title }}</strong></p>
+                                            <h3 class="modal-title fw-bold text-brand-ink mb-1 trip-modal-title">Rate Your Stay</h3>
+                                            <p class="text-brand-muted mb-0 trip-modal-subtitle">
+                                                Share feedback on <strong class="text-brand-ink">{{ $res->property->title }}</strong>
+                                            </p>
                                         </div>
-                                        <button type="button" class="btn-close shadow-none m-0 p-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
+
                                     <div class="modal-body p-4">
                                         <div class="mb-3">
-                                            <label class="form-label fw-bold text-uppercase text-muted fs-8 mb-1">Overall Rating</label>
-                                            <select name="rating" class="form-select bg-light border rounded-3 py-2 shadow-none text-dark fw-medium fs-7" required>
-                                                <option value="5">⭐⭐⭐⭐⭐ (5 - Exceptional)</option>
-                                                <option value="4">⭐⭐⭐⭐ (4 - Great)</option>
-                                                <option value="3">⭐⭐⭐ (3 - Average)</option>
-                                                <option value="2">⭐⭐ (2 - Below Expectations)</option>
-                                                <option value="1">⭐ (1 - Poor)</option>
+                                            <label class="form-label fw-semibold text-brand-ink trip-field-label">Overall Rating</label>
+                                            <select name="rating" class="form-select rounded-3 py-2 trip-input" required>
+                                                <option value="5">5 — Exceptional</option>
+                                                <option value="4">4 — Great</option>
+                                                <option value="3">3 — Good</option>
+                                                <option value="2">2 — Fair</option>
+                                                <option value="1">1 — Poor</option>
                                             </select>
                                         </div>
 
-                                        <div class="mb-1">
-                                            <label class="form-label fw-bold text-uppercase text-muted fs-8 mb-1">Review Comments</label>
-                                            <textarea name="comment" rows="4" class="form-control bg-light border rounded-3 py-2 shadow-none text-dark fs-7" placeholder="Highlight what you loved about this stay..." required maxlength="500"></textarea>
+                                        <div class="mb-0">
+                                            <label class="form-label fw-semibold text-brand-ink trip-field-label">Review Comments</label>
+                                            <textarea name="comment"
+                                                      rows="4"
+                                                      class="form-control rounded-3 py-2 trip-input"
+                                                      placeholder="What stood out about the space, location, or host?"
+                                                      required
+                                                      maxlength="500"></textarea>
                                         </div>
                                     </div>
-                                    <div class="modal-footer border-0 p-4 pt-0 d-flex gap-2">
-                                        <button type="button" class="btn btn-light text-secondary fw-semibold py-2 flex-grow-1 border rounded-3 fs-7" data-bs-dismiss="modal">Cancel</button>
-                                        <button type="submit" class="btn btn-dark fw-semibold py-2 flex-grow-1 shadow-sm rounded-3 fs-7">Submit Review</button>
+
+                                    <div class="modal-footer border-top px-4 py-3 d-flex gap-2">
+                                        <button type="button" class="btn btn-brand-outline fw-semibold py-2 flex-grow-1 rounded-3 trip-action-btn" data-bs-dismiss="modal">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="btn btn-brand-primary fw-semibold py-2 flex-grow-1 rounded-3 trip-action-btn">
+                                            Submit Review
+                                        </button>
                                     </div>
                                 </form>
                             </div>
@@ -197,23 +250,23 @@
                 @endif
 
             @empty
-                <div class="col-12 py-5">
-                    <div class="card bg-white border border-light-subtle shadow-sm rounded-3 text-center p-5 mx-auto" style="max-width: 500px;">
-                        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-secondary border border-light-subtle mx-auto" 
-                             style="width: 64px; height: 64px;">
-                            <i class="fas fa-suitcase-rolling fs-4"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-2">No trips booked yet</h5>
-                        <p class="text-muted small mb-4">You haven't reserved any stays yet. Explore our curated portfolio of spaces and plan your next getaway.</p>
-                        <div>
-                            <a href="{{ url('/') }}" class="btn btn-dark fw-semibold px-4 py-2 rounded-3 fs-7 shadow-sm">
-                                Find a Place to Stay
-                            </a>
-                        </div>
+                <div class="col-12 py-4">
+                    <div class="trip-empty-card rounded-4 bg-white border text-center p-5 mx-auto">
+                        <span class="trips-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-1">
+                            No Trips Yet
+                        </span>
+                        <h2 class="trip-empty-title fw-bold text-brand-ink mb-2">No trips booked yet</h2>
+                        <p class="trip-empty-copy text-brand-muted mb-4">
+                            Explore verified apartments, condos, and stays to plan your next trip.
+                        </p>
+                        <a href="{{ route('guest.properties.index') }}" class="btn btn-brand-primary fw-semibold px-4 py-2 rounded-pill trip-action-btn">
+                            Explore Properties
+                        </a>
                     </div>
                 </div>
             @endforelse
         </div>
+
     </div>
-</div>
+</section>
 @endsection
