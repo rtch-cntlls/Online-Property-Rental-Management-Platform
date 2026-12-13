@@ -40,12 +40,13 @@
     <link rel="stylesheet" href="{{ asset('css/admin/overview/dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/overview/property-overview.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/host-analytics/activity.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/user/user.css') }}">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @stack('styles')
 </head>
-<body class="admin-panel-body bg-light">
+<body class="admin-panel-body bg-white">
 
     <div class="admin-backdrop d-lg-none" id="adminSidebarBackdrop"></div>
 

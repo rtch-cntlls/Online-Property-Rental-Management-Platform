@@ -90,6 +90,8 @@ Route::prefix('admin')->group(function () {
         Route::get('Hosts', [DashboardController::class, 'hostAnalytics'])->name('admin.host');
         
         Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
+        Route::get('/users/export/csv', [UserController::class, 'exportCsv'])->name('admin.users.export.csv');
+        Route::get('/users/export/pdf', [UserController::class, 'exportPdf'])->name('admin.users.export.pdf');
 
         Route::get('hosts', [HostController::class, 'index'])->name('admin.hosts.index');
         Route::post('hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
