@@ -1,174 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    @php
+        $siteName = isset($siteSettings) && $siteSettings && $siteSettings->site_name
+            ? $siteSettings->site_name
+            : config('app.name', 'E-Rent');
+
+        $faviconPath = isset($siteSettings) && $siteSettings && $siteSettings->favicon
+            ? asset('settings/' . $siteSettings->favicon)
+            : asset('images/logo.png');
+
+        $logoPath = isset($siteSettings) && $siteSettings && $siteSettings->site_logo
+            ? asset('settings/' . $siteSettings->site_logo)
+            : asset('images/logo.png');
+
+        $adminUser = Auth::guard('admin')->user();
+        $adminInitial = strtoupper(substr((string) ($adminUser->name ?? 'A'), 0, 1));
+        $avatarPath = $adminUser->profile_image ?? null;
+        $avatarSrc = $avatarPath
+            ? (\Illuminate\Support\Str::startsWith($avatarPath, ['http://', 'https://', '/'])
+                ? $avatarPath
+                : asset('admins/' . $avatarPath))
+            : asset('images/profile.jpg');
+    @endphp
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Panel') - {{ $siteSettings->site_name ?? 'E-Rent' }}</title>
-    @php
-        $faviconPath = isset($siteSettings) && $siteSettings->favicon 
-            ? asset('settings/' . $siteSettings->favicon) 
-            : asset('images/NewLogo.png');
-    @endphp
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title', 'Admin Panel') - {{ $siteName }}</title>
+
     <link rel="icon" href="{{ $faviconPath }}" type="image/x-icon">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="preload" href="/font/font.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin/layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/custom.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/host-details.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/mobile.css') }}">
     <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/overview/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/overview/property-overview.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/host-analytics/activity.css') }}">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @stack('styles')
 </head>
-<body>
-    <div class="offcanvas-backdrop fade d-lg-none" id="sidebarBackdrop" style="display:none; z-index: 1055;"></div>
+<body class="admin-panel-body bg-light">
 
-    <aside class="app-sidebar" id="appSidebar">
-        @php
-            $logoPath = $siteSettings && $siteSettings->site_logo 
-                ? asset('settings/' . $siteSettings->site_logo) 
-                : asset('images/NewLogo.png');
-    
-            $siteName = $siteSettings && $siteSettings->site_name ? $siteSettings->site_name : 'E-Rent';
-            $nameLength = strlen($siteName);
-            $normalPart = $nameLength > 5 ? substr($siteName, 0, $nameLength - 5) : '';
-            $redPart = substr($siteName, -5);
-            $adminUser = Auth::guard('admin')->user();
-        @endphp
-    
-        <div class="d-flex align-items-center justify-content-center">
-            <a href="{{ route('admin.dashboard') }}" class="app-sidebar-brand logo text-center text-decoration-none flex-grow-1">
-                <span class="mb-0 brand-text">{{ $normalPart }}<span class="mb-0 brand-text">{{ $redPart }}</span></span>
+    <div class="admin-backdrop d-lg-none" id="adminSidebarBackdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+        <div class="admin-sidebar-header d-flex align-items-center justify-content-between">
+            <a href="{{ route('admin.dashboard') }}" class="admin-brand-link text-decoration-none d-flex align-items-center gap-2">
+                <img src="{{ $logoPath }}" alt="{{ $siteName }} Logo" width="30" height="30" class="admin-brand-logo object-fit-contain">
+                <div class="d-flex flex-column lh-1">
+                    <span class="admin-brand-name fw-bold text-uppercase">{{ $siteName }}</span>
+                    <span class="admin-brand-tag">Admin Console</span>
+                </div>
             </a>
-            <button type="button" class="btn-close d-lg-none shadow-none mb-3" id="sidebarCloseBtn" aria-label="Close"></button>
+
+            <button type="button" class="btn-close shadow-none d-lg-none" id="adminSidebarCloseBtn" aria-label="Close sidebar"></button>
         </div>
-        
-        <div class="app-sidebar-scroll-body">
-            
-            <div class="sidebar-group-label text-dark">Analytics</div>
-            <div class="sidebar-nav-list mb-2">
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                    <i class="bi bi-activity"></i> <span>Overview Metrics</span>
+
+        <div class="admin-sidebar-nav">
+            <div class="admin-nav-group">Analytics</div>
+            <div class="admin-nav-list">
+                <a href="{{ route('admin.dashboard') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Overview Metrics</span>
                 </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.host') ? 'active' : '' }}" href="{{ route('admin.host') }}">
-                    <i class="bi bi-bar-chart-steps"></i> <span>Hosts Analytics</span>
+                <a href="{{ route('admin.host') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.host') ? 'is-active' : '' }}">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Hosts Analytics</span>
                 </a>
-            </div>
-    
-            <div class="sidebar-group-label text-dark">Management</div>
-            <div class="sidebar-nav-list mb-2">
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
-                    <i class="bi bi-people-fill"></i> <span>Users Directory</span>
-                </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.properties.index') ? 'active' : '' }}" href="{{ route('admin.properties.index') }}">
-                    <i class="bi bi-building"></i> <span>Properties List</span>
-                </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.hosts.index') ? 'active' : '' }}" href="{{ route('admin.hosts.index') }}">
-                    <i class="bi bi-people"></i> <span>Hosts List</span>
-                </a>
-            </div>
-    
-            <div class="sidebar-group-label text-dark">Configuration</div>
-            <div class="sidebar-nav-list mb-2">
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.profile.index') ? 'active' : '' }}" href="{{ route('admin.profile.index') }}">
-                    <i class="bi bi-person-circle"></i> <span>Profile Settings</span>
-                </a>
-                <a class="sidebar-nav-link {{ request()->routeIs('admin.settings.index') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
-                    <i class="bi bi-sliders2-vertical"></i> <span>Site Settings</span>
-                </a>
-            </div>
-        </div>
-    
-        <div class="app-sidebar-footer">
-            <div class="sidebar-user-card">
-                <div class="sidebar-user-avatar">
-                    {{ strtoupper(substr($adminUser->name ?? 'A', 0, 1)) }}
-                </div>
-                <div class="overflow-hidden" style="line-height: 1.2;">
-                    <span class="d-block text-dark fw-semibold text-truncate" style="font-size: 0.8rem;">{{ $adminUser->name ?? 'System Admin' }}</span>
-                    <span class="d-block text-secondary text-truncate" style="font-size: 0.7rem;">Administrator</span>
-                </div>
             </div>
 
-            <a href="#" class="sidebar-nav-link text-danger mt-1" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                <i class="bi bi-box-arrow-right text-danger"></i> <span>Log Out</span>
-            </a>
-            <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">@csrf</form>
+            <div class="admin-nav-group">Management</div>
+            <div class="admin-nav-list">
+                <a href="{{ route('admin.users.index') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.users.index') ? 'is-active' : '' }}">
+                    <i class="bi bi-people"></i>
+                    <span>Users Directory</span>
+                </a>
+                <a href="{{ route('admin.properties.index') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.properties.index') ? 'is-active' : '' }}">
+                    <i class="bi bi-buildings"></i>
+                    <span>Properties List</span>
+                </a>
+                <a href="{{ route('admin.hosts.index') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.hosts.index') ? 'is-active' : '' }}">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Hosts List</span>
+                </a>
+            </div>
+
+            <div class="admin-nav-group">Configuration</div>
+            <div class="admin-nav-list">
+                <a href="{{ route('admin.profile.index') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.profile.index') ? 'is-active' : '' }}">
+                    <i class="bi bi-person-gear"></i>
+                    <span>Profile Settings</span>
+                </a>
+                <a href="{{ route('admin.settings.index') }}"
+                   class="admin-nav-link {{ request()->routeIs('admin.settings.index') ? 'is-active' : '' }}">
+                    <i class="bi bi-sliders"></i>
+                    <span>Site Settings</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="admin-sidebar-footer">
+            <div class="admin-user-card d-flex align-items-center gap-2">
+                <div class="admin-user-avatar flex-shrink-0">
+                    {{ $adminInitial }}
+                </div>
+                <div class="overflow-hidden lh-sm">
+                    <span class="admin-user-name fw-semibold text-truncate d-block">
+                        {{ $adminUser->name ?? 'System Admin' }}
+                    </span>
+                    <span class="admin-user-role text-truncate d-block">
+                        Administrator
+                    </span>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="admin-logout-btn w-100 d-flex align-items-center gap-2"
+                    onclick="event.preventDefault(); document.getElementById('adminLogoutForm').submit();">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Log Out</span>
+            </button>
+            <form id="adminLogoutForm" action="{{ route('admin.logout') }}" method="POST" class="d-none">
+                @csrf
+            </form>
         </div>
     </aside>
 
-    <div class="app-main-container">
-        
-        <header class="mobile-top-bar bg-white border-bottom px-3 py-2 d-flex align-items-center justify-content-between sticky-top shadow-sm">
-            <button class="btn btn-light border btn-sm px-2 py-1 shadow-none" id="sidebarToggleBtn" type="button">
-                <i class="bi bi-list fs-5"></i>
-            </button>
-            <span class="fw-bold text-dark fs-6">@yield('page_heading', 'Admin Dashboard Workspace')</span>
-            <a href="{{ url('/') }}" class="btn btn-light border btn-sm px-2 py-1 text-secondary">
-                <i class="bi bi-arrow-up-right-circle"></i>
+    <!-- Main Workspace -->
+    <div class="admin-main-shell">
+
+        <!-- Mobile Topbar -->
+        <header class="admin-mobile-topbar d-flex d-lg-none align-items-center justify-content-between px-3 py-2 sticky-top">
+            <div class="d-flex align-items-center gap-2">
+                <button type="button"
+                        class="btn admin-mobile-menu-btn border-0"
+                        id="adminSidebarToggleBtn"
+                        aria-label="Open menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <span class="admin-mobile-heading fw-bold text-truncate">
+                    @yield('page_heading', 'Admin Workspace')
+                </span>
+            </div>
+
+            <a href="{{ url('/') }}"
+               class="btn admin-mobile-site-btn d-inline-flex align-items-center gap-1"
+               title="View Marketplace">
+                <span>Site</span>
+                <i class="bi bi-arrow-up-right"></i>
             </a>
         </header>
 
-        <header class="app-topbar bg-light d-none d-lg-flex align-items-center justify-content-between">
-            <div>
-                <span class="topbar-view-heading fs-6">@yield('page_heading', 'Admin Dashboard Workspace')</span>
+        <!-- Desktop Topbar -->
+        <header class="admin-topbar d-none d-lg-flex align-items-center justify-content-between px-4 px-xl-5">
+            <div class="d-flex align-items-center gap-2">
+                <span class="admin-topbar-dot"></span>
+                <h1 class="admin-topbar-title fw-bold mb-0">
+                    @yield('page_heading', 'Admin Dashboard Workspace')
+                </h1>
             </div>
-            
-            <div class="d-flex align-items-center gap-3"> 
-                <a class="d-flex align-items-center text-decoration-none gap-2 ps-3 border-start" href="{{ route('admin.profile.index') }}" style="border-color: var(--sidebar-border) !important;">
-                    <div class="text-end d-none d-sm-block">
-                        <span class="d-block text-dark fw-bold text-uppercase" style="line-height: 1.1;">{{ $adminUser->name ?? 'System Admin' }}</span>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="{{ url('/') }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="admin-site-link text-decoration-none d-inline-flex align-items-center gap-1">
+                    <span>View Live Site</span>
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+
+                <div class="admin-topbar-divider"></div>
+
+                <a href="{{ route('admin.profile.index') }}"
+                   class="admin-profile-pill text-decoration-none d-flex align-items-center gap-2">
+                    <div class="text-end lh-sm">
+                        <span class="admin-profile-name fw-semibold d-block">
+                            {{ $adminUser->name ?? 'System Admin' }}
+                        </span>
+                        <span class="admin-profile-email d-block">
+                            {{ $adminUser->email ?? 'Admin Account' }}
+                        </span>
                     </div>
-                    <img id="profilePreview" src="{{ isset($adminUser->profile_image) ? asset('admins/' . $adminUser->profile_image) : asset('images/profile.jpg') }}"
-                        alt="User Avatar"
-                        class="rounded-circle border"
-                        width="32" height="32" style="object-fit: cover;">
-                </a> 
+                    <img id="profilePreview"
+                         src="{{ $avatarSrc }}"
+                         alt="{{ $adminUser->name ?? 'Admin' }}"
+                         width="34"
+                         height="34"
+                         class="admin-profile-avatar rounded-circle object-fit-cover">
+                </a>
             </div>
         </header>
- 
-        <main class="app-content-body bg-white">
+
+        <!-- Page Content -->
+        <main class="admin-content-area flex-grow-1">
             @yield('content')
-        </main> 
-             
+        </main>
+
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const sidebar = document.getElementById('appSidebar');
-            const toggleBtn = document.getElementById('sidebarToggleBtn');
-            const closeBtn = document.getElementById('sidebarCloseBtn');
-            const backdrop = document.getElementById('sidebarBackdrop');
-
-            function openSidebar() {
-                sidebar.classList.add('show');
-                backdrop.style.display = 'block';
-                setTimeout(() => backdrop.classList.add('show'), 10);
-            }
-
-            function closeSidebar() {
-                sidebar.classList.remove('show');
-                backdrop.classList.remove('show');
-                setTimeout(() => backdrop.style.display = 'none', 300);
-            }
-
-            if (toggleBtn) toggleBtn.addEventListener('click', openSidebar);
-            if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
-            if (backdrop) backdrop.addEventListener('click', closeSidebar);
-            
-            sidebar.querySelectorAll('.sidebar-nav-link').forEach(link => {
-                link.addEventListener('click', function() {
-                    if (window.innerWidth < 992) {
-                        closeSidebar();
-                    }
-                });
-            });
-        });
-    </script>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('script/admin/admin-layout.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>

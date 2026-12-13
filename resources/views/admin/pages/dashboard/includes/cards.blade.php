@@ -1,35 +1,38 @@
-<div class="row g-3">
-    @foreach($cards as $card)
-        <div class="col-md-12">
-            <div class="p-4 border-0 rounded-4 h-100 shadow-sm position-relative overflow-hidden">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-dark text-uppercase fw-bold">
-                        {{ $card['title'] }}
-                    </h6>
-                    <div class="d-flex align-items-center justify-content-center rounded-2">
-                        <i class="{{ $card['icon'] }} text-dark" style="font-size: 1.50rem;"></i>
-                    </div>
-                </div>
-                <div class="d-flex align-items-end gap-2">
-                    <h5 class="fw-bold text-dark mb-0" style="">
-                        {{ $card['value'] }}
-                    </h5>
-                    <span>
-                        @if($card['trend_is_up'])
-                            <span class="badge rounded-pill fw-semibold d-inline-flex align-items-center gap-1" 
-                                style="background-color: rgba(34, 197, 105, 0.1); color: #008b53; font-size: 0.7rem; padding: 3px 8px;">
-                                <i class="bi bi-arrow-up-right"></i>{{ $card['trend'] }}
-                            </span>
-                        @else
-                            <span class="badge rounded-pill fw-semibold d-inline-flex align-items-center gap-1" 
-                                style="background-color: rgba(68, 173, 239, 0.1); color: #38bdf8; font-size: 0.7rem; padding: 3px 8px;">
-                                <i class="bi bi-arrow-down-left"></i>{{ $card['trend'] }}
-                            </span>
-                        @endif
-                    </span>
-                </div>
-                <span class="text-muted" style="font-size: 0.7rem;">{{ $card['subtext'] }}</span>
+<div class="d-flex flex-column gap-3 w-100">
+    @foreach($cards ?? [] as $card)
+        @php
+            $isUp = (bool) ($card['trend_is_up'] ?? true);
+            $trendClass = $isUp ? 'is-up' : 'is-down';
+            $directionPrefix = $isUp ? 'Up ' : 'Down ';
+        @endphp
+
+        <article class="dash-kpi-card rounded-4 bg-white border-0 shadow-sm px-4 py-3 flex-fill d-flex flex-column justify-content-between">
+            <div class="d-flex align-items-center justify-content-between gap-2 pb-2 border-bottom dash-kpi-top">
+                <span class="dash-kpi-label text-uppercase fw-bold">
+                    {{ $card['title'] }}
+                </span>
+                <span class="dash-kpi-dot {{ $trendClass }}" aria-hidden="true"></span>
             </div>
-        </div>
+
+            <div class="my-1">
+                <div class="dash-kpi-value fw-bold">
+                    {{ $card['value'] }}
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between gap-2 pt-2 border-top dash-kpi-bottom">
+                @if(!empty($card['subtext']))
+                    <span class="dash-kpi-subtext">
+                        {{ $card['subtext'] }}
+                    </span>
+                @endif
+
+                @if(!empty($card['trend']))
+                    <span class="dash-kpi-trend rounded-pill fw-semibold {{ $trendClass }}">
+                        {{ $directionPrefix }}{{ $card['trend'] }}
+                    </span>
+                @endif
+            </div>
+        </article>
     @endforeach
 </div>

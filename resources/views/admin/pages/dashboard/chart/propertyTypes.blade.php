@@ -1,71 +1,94 @@
-<div class="w-100">
-    <div class="d-flex justify-content-between align-items-center">
+@php
+    $typesCollection = collect($propertyTypes ?? [])->values();
+    $countsCollection = collect($propertyTypeCounts ?? [])->values();
+    $totalListings = (int) $countsCollection->sum();
+    $safeListings = $totalListings > 0 ? $totalListings : 1;
+
+    $maxVal = $countsCollection->max();
+    $leaderIndex = $maxVal !== null ? $countsCollection->search($maxVal) : false;
+    $leaderName = ($leaderIndex !== false && isset($typesCollection[$leaderIndex]))
+        ? ucfirst((string) $typesCollection[$leaderIndex])
+        : 'N/A';
+    $leaderCount = (int) ($maxVal ?? 0);
+@endphp
+
+<div class="w-100 d-flex flex-column justify-content-between h-100">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 pb-3 mb-4 border-bottom dash-panel-header">
         <div>
-            <div class="d-flex align-items-center gap-2">
-                <h5 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; letter-spacing: -0.01em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <h3 class="dash-section-title fw-bold mb-0">
                     Top Property Categories
-                </h5>
-                <span  class="badge rounded-pill fw-semibold" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.68rem; padding: 4px 10px;">
+                </h3>
+                <span class="dash-live-pill rounded-pill fw-semibold">
                     Active Assets
                 </span>
             </div>
-            <p class="text-secondary mb-0">
-                Volumetric distribution across property classifications
+            <p class="dash-section-desc mb-0">
+                Category mix and volume share across indexed listings
             </p>
         </div>
-        
-        <div>
-            @php
-                $maxVal = $propertyTypeCounts->max() ?: 0;
-                $index = $propertyTypeCounts->search($maxVal);
-                $popularType = $propertyTypes[$index] ?? 'N/A';
-            @endphp
-        </div>
+
+        @if($totalListings > 0)
+            <span class="dash-leader-pill rounded-pill fw-semibold">
+                Top: {{ $leaderName }} ({{ number_format($leaderCount) }})
+            </span>
+        @endif
     </div>
 
-    <div class="py-3 px-4">
-        <div class="row align-items-center g-3">
+    @if($typesCollection->isNotEmpty() && $totalListings > 0)
+        <div class="row align-items-center g-4 my-auto">
             <div class="col-md-5">
-                <div class="position-relative mx-auto" style="height: 250px; width: 100%; max-width: 250px;">
+                <div class="dash-doughnut-wrap position-relative mx-auto">
                     <canvas id="propertyTypesChart"
-                            data-labels='@json($propertyTypes)'
-                            data-values='@json($propertyTypeCounts)'></canvas>
+                            data-labels='@json($typesCollection->all())'
+                            data-values='@json($countsCollection->all())'></canvas>
+                    <div class="dash-doughnut-center text-center">
+                        <span class="dash-center-label text-uppercase d-block">Total</span>
+                        <span class="dash-center-value fw-bold d-block">{{ number_format($totalListings) }}</span>
+                        <span class="dash-center-sub d-block">Listings</span>
+                    </div>
                 </div>
             </div>
+
             <div class="col-md-7">
-                <div class="d-flex flex-column gap-2 border-start ps-md-3 border-light">
-                    @php 
-                        $totalListings = $propertyTypeCounts->sum() ?: 1;
-                        $colorPalette = ['#3d2222', '#543030', '#7a4545', '#9e6363', '#c48a8a', '#e6c5c5'];
+                <div class="d-flex flex-column gap-2 ps-md-3 border-start-md dash-category-list">
+                    @php
+                        $chartColors = ['#1d6446', '#2e7d5b', '#4b9776', '#74b498', '#a3d1bc', '#cde5da'];
                     @endphp
 
-                    @forelse($propertyTypes as $i => $type)
-                        @if($i < 4)
-                            @php 
-                                $count = $propertyTypeCounts[$i] ?? 0;
-                                $share = round(($count / $totalListings) * 100, 1);
-                                $dotColor = $colorPalette[$i % count($colorPalette)];
-                            @endphp
-                            <div class="d-flex align-items-center justify-content-between py-1">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="rounded-circle d-inline-block" style="width: 7px; height: 7px; background-color: {{ $dotColor }};"></span>
-                                    <span class="text-dark fw-medium" style="font-size: 0.775rem;">{{ ucfirst($type) }}</span>
-                                </div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="text-muted" style="font-size: 0.7rem;">{{ $share }}%</span>
-                                    <span class="fw-bold text-dark px-2 py-0.5 bg-light border rounded-2" style="font-size: 0.725rem; min-width: 36px; text-align: center;">
-                                        {{ $count }}
+                    @foreach($typesCollection as $i => $type)
+                        @php
+                            $count = (int) ($countsCollection[$i] ?? 0);
+                            $share = round(($count / $safeListings) * 100, 1);
+                            $swatch = $chartColors[$i % count($chartColors)];
+                        @endphp
+
+                        <div class="dash-category-row d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 border">
+                            <div class="d-flex align-items-center gap-2.5 overflow-hidden">
+                                <span class="dash-color-swatch flex-shrink-0" style="background-color: {{ $swatch }};"></span>
+                                <div class="overflow-hidden lh-sm">
+                                    <span class="dash-cat-name fw-semibold text-truncate d-block">
+                                        {{ ucfirst((string) $type) }}
+                                    </span>
+                                    <span class="dash-cat-meta d-block">
+                                        {{ $share }}% of catalog
                                     </span>
                                 </div>
                             </div>
-                        @endif
-                    @empty
-                        <div class="text-muted small text-center py-3">No property categories indexed.</div>
-                    @endforelse
+
+                            <span class="dash-dist-count fw-bold rounded-2 px-2 py-0.5 flex-shrink-0">
+                                {{ number_format($count) }}
+                            </span>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
-    </div>
+    @else
+        <div class="dash-empty-box rounded-4 border text-center py-5 px-3 my-auto">
+            <p class="dash-empty-text fw-medium mb-0">No property categories indexed yet.</p>
+        </div>
+    @endif
 </div>
 
 <script src="{{ asset('script/admin/chart/propertyType.js') }}"></script>

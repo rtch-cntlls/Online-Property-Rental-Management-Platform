@@ -1,95 +1,108 @@
-<div class="d-flex justify-content-between align-items-end mb-5 pb-2 border-bottom" style="border-color: #f1f5f9 !important;">
+<div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 pb-3 mb-4 border-bottom dash-panel-header">
     <div>
-        <div class="d-flex align-items-center gap-2">
-            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 0.95rem; letter-spacing: -0.01em; font-family: Inter, system-ui, sans-serif;">
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <h3 class="dash-section-title fw-bold mb-0">
                 Property Distribution
-            </h5>
-            <span class="badge rounded-pill fw-semibold" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.68rem; padding: 4px 10px;">
+            </h3>
+            <span class="dash-live-pill rounded-pill fw-semibold">
                 Asset Density
             </span>
         </div>
-        <p class="mb-0 text-secondary">
-            Volumetric share across distinct asset classifications
+        <p class="dash-section-desc mb-0">
+            Volumetric share and unit counts across distinct asset classifications
         </p>
     </div>
-    
-    <span class="badge rounded-pill" style="background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; font-size: 0.68rem; font-weight: 500; padding: 5px 10px; font-family: Inter, system-ui, sans-serif;">
+
+    <span class="dash-meta-chip rounded-pill fw-semibold">
         Live Registry
     </span>
 </div>
 
-<div>
-    @if(!empty($commonProperties) && $commonProperties->count())
-        @php 
-            $totalUnits = $commonProperties->sum('count') ?: 1; 
-            
-            $colors = [
-                '#3d2222',
-                '#543030',
-                '#7a4545',
-                '#9e6363',
-                '#c48a8a'
-            ];
-        @endphp
+@php
+    $collection = collect($commonProperties ?? []);
+    $totalUnits = (int) $collection->sum('count');
+    $safeTotal = $totalUnits > 0 ? $totalUnits : 1;
+    $palette = ['#1d6446', '#2e7d5b', '#4b9776', '#74b498', '#a3d1bc'];
+@endphp
 
-        <div class="mb-5">
-            <div class="d-flex w-100 rounded-pill overflow-hidden" style="height: 8px; background-color: #f1f5f9; gap: 2px; padding: 1px;">
-                @foreach($commonProperties as $index => $property)
-                    @php 
-                        $percentage = ($property->count / $totalUnits) * 100;
-                        $barColor = $colors[$index % count($colors)];
-                    @endphp
-                    <div style="width: {{ $percentage }}%; background-color: {{ $barColor }}; border-radius: 4px; transition: width 0.6s ease;" 
-                         title="{{ ucfirst($property->type) }}: {{ round($percentage, 1) }}%"></div>
-                @endforeach
-            </div>
-        </div>
+@if($collection->isNotEmpty())
+    @php
+        $topItem = $collection->first();
+        $topType = ucfirst((string) ($topItem->type ?? 'Listing'));
+        $topCount = (int) ($topItem->count ?? 0);
+        $topShare = round(($topCount / $safeTotal) * 100, 1);
+    @endphp
 
-        <div class="d-flex flex-column gap-2">
-            @foreach($commonProperties as $index => $property)
-                @php 
-                    $percentage = ($property->count / $totalUnits) * 100;
-                    $dotColor = $colors[$index % count($colors)];
-                @endphp
-                <div class="d-flex align-items-center justify-content-between p-2 px-2 rounded-3 distribution-row-hover" 
-                     style="background-color: transparent; border: 1px solid #e2e8f0; transition: all 0.2s ease;">
-                    
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background-color: {{ $dotColor }}; box-shadow: 0 0 6px {{ $dotColor }}40;"></span>
-                        <span class="fw-semibold" style="color: #0f172a; font-size: 0.825rem;">{{ ucfirst($property->type) }}</span>
-                    </div>
-
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="fw-semibold" style="color: #64748b; font-size: 0.725rem; font-variant-numeric: tabular-nums;">
-                            {{ round($percentage, 1) }}%
-                        </span>
-                        <span class="fw-bold px-2 py-0 rounded-2" style="background-color: #f8fafc; color: #0f172a; border: 1px solid #e2e8f0; font-size: 0.75rem; min-width: 48px; text-align: center; font-variant-numeric: tabular-nums;">
-                            {{ number_format($property->count) }}
-                        </span>
-                    </div>
-
-                </div>
-            @endforeach
-        </div>
-
-        <div class="mt-3 pt-3 d-flex justify-content-between align-items-center border-top" style="border-color: #f1f5f9 !important; font-size: 0.75rem; font-family: Inter, system-ui, sans-serif;">
-            <span style="color: #64748b;">Total Tracked Inventory</span>
-            <span class="fw-bold px-2 py-1 rounded-2" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.75rem; font-variant-numeric: tabular-nums;">
-                {{ number_format($totalUnits) }} Units
+    <!-- Segmented Share Bar -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="dash-mini-caption text-uppercase fw-bold">
+                Category Share Breakdown
+            </span>
+            <span class="dash-insight-text fw-semibold">
+                Leading: {{ $topType }} ({{ $topShare }}%)
             </span>
         </div>
 
-    @else
-        <div class="text-center py-5 rounded-3" style="background-color: transparent; border: 1px dashed #cbd5e1; font-family: Inter, system-ui, sans-serif;">
-            <i class="bi bi-pie-chart mb-2 d-block" style="font-size: 1.75rem; color: #94a3b8;"></i>
-            <p class="mb-0 fw-medium" style="font-size: 0.8rem; color: #64748b;">No property distribution datasets available.</p>
+        <div class="dash-segmented-bar d-flex w-100 rounded-pill overflow-hidden p-1"
+             role="img"
+             aria-label="Property category share bar">
+            @foreach($collection as $index => $property)
+                @php
+                    $count = (int) ($property->count ?? 0);
+                    $percentage = round(($count / $safeTotal) * 100, 1);
+                    $segmentColor = $palette[$index % count($palette)];
+                    $label = ucfirst((string) ($property->type ?? 'Listing'));
+                @endphp
+                <div class="dash-segment-fill rounded-pill"
+                     style="width: {{ $percentage }}%; background-color: {{ $segmentColor }};"
+                     title="{{ $label }}: {{ number_format($count) }} units ({{ $percentage }}%)"></div>
+            @endforeach
         </div>
-    @endif
-</div>
+    </div>
 
-<style>
-    .distribution-row-hover:hover {
-        background-color: #f8fafc !important;
-        border-color: #cbd5e1 !important;
-    }
-</style>
+    <!-- Detailed Rows with Share Progress -->
+    <div class="d-flex flex-column gap-2.5">
+        @foreach($collection as $index => $property)
+            @php
+                $count = (int) ($property->count ?? 0);
+                $percentage = round(($count / $safeTotal) * 100, 1);
+                $dotColor = $palette[$index % count($palette)];
+                $label = ucfirst((string) ($property->type ?? 'Listing'));
+            @endphp
+
+            <div class="dash-dist-row rounded-3 border p-3">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <div class="d-flex align-items-center gap-2.5 overflow-hidden">
+                        <span class="dash-color-swatch flex-shrink-0" style="background-color: {{ $dotColor }};"></span>
+                        <span class="dash-dist-name fw-semibold text-truncate">{{ $label }}</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <span class="dash-dist-share fw-semibold">{{ $percentage }}%</span>
+                        <span class="dash-dist-count fw-bold rounded-2 px-2 py-0.5">
+                            {{ number_format($count) }} {{ \Illuminate\Support\Str::plural('unit', $count) }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="dash-row-track rounded-pill overflow-hidden">
+                    <div class="dash-row-fill rounded-pill"
+                         style="width: {{ min($percentage, 100) }}%; background-color: {{ $dotColor }};"></div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <!-- Summary Footer -->
+    <div class="mt-4 pt-3 border-top dash-panel-footer d-flex align-items-center justify-content-between gap-2">
+        <span class="dash-footer-label">Total Tracked Inventory</span>
+        <span class="dash-total-badge fw-bold rounded-2 px-2.5 py-1">
+            {{ number_format($totalUnits) }} Total {{ \Illuminate\Support\Str::plural('Unit', $totalUnits) }}
+        </span>
+    </div>
+@else
+    <div class="dash-empty-box rounded-4 border text-center py-5 px-3">
+        <p class="dash-empty-text fw-medium mb-0">No property distribution datasets available.</p>
+    </div>
+@endif

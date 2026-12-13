@@ -1,0 +1,117 @@
+/* Host Analytics & Compliance */
+.host-kpi-pill {
+    min-width: 148px;
+}
+
+.host-kpi-pill.is-accent {
+    background: linear-gradient(135deg, #143d2c 0%, var(--admin-primary, #1d6446) 100%);
+    border: 1px solid var(--admin-primary, #1d6446) !important;
+    color: #ffffff;
+}
+
+.host-kpi-pill-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-kpi-pill.is-accent .host-kpi-pill-label {
+    color: #b7e4cf;
+}
+
+.host-kpi-pill-value {
+    font-size: 1.3rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+    font-variant-numeric: tabular-nums;
+}
+
+.host-kpi-pill.is-accent .host-kpi-pill-value {
+    color: #ffffff;
+}
+
+.host-kpi-pill-meta {
+    font-size: 0.68rem;
+    color: var(--admin-ink-muted, #52635b);
+    margin-top: 2px;
+}
+
+.host-kpi-pill.is-accent .host-kpi-pill-meta {
+    color: #d8ece3;
+}
+
+.host-current-badge {
+    background-color: var(--admin-canvas, #f5f8f6);
+    border: 1px solid var(--admin-border, #dce5e0);
+    font-size: 0.76rem;
+}
+
+.host-current-label {
+    color: var(--admin-ink-muted, #52635b);
+    font-weight: 500;
+}
+
+.host-current-val {
+    color: var(--admin-ink, #13211b);
+}
+
+.host-activity-strip {
+    background-color: var(--admin-canvas, #f5f8f6);
+    border-color: var(--admin-border, #dce5e0) !important;
+}
+
+.host-strip-divider {
+    width: 1px;
+    height: 30px;
+    background-color: var(--admin-border, #dce5e0);
+}
+
+.host-legend-item {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.host-legend-dot.is-primary {
+    background-color: var(--admin-primary, #1d6446);
+}
+
+.host-legend-dot.is-pending {
+    background-color: #c2d6cb;
+}
+
+/* Verification Trends & Identity Distribution */
+.dash-legend-item {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.dash-identity-card {
+    border-color: var(--admin-border, #dce5e0) !important;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dash-identity-card.is-verified {
+    background-color: #f7fbf9;
+    border-color: #c6ddd1 !important;
+}
+
+.dash-identity-card:hover {
+    border-color: #b7cbc1 !important;
+}
+
+@media (min-width: 768px) {
+    .border-md-end {
+        border-right: 1px solid var(--admin-border, #dce5e0) !important;
+    }
+}

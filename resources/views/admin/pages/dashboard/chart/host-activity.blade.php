@@ -1,78 +1,81 @@
 @php
-    $latestTrend = !empty($joinedTrend) ? end($joinedTrend) : 0;
-    $totalYtd = array_sum($joinedTrend ?? []);
-    $monthCount = count($joinedTrend ?? []);
-    $avgMonthly = $monthCount > 0 ? round($totalYtd / $monthCount, 1) : 0;
+    $monthsList = is_array($months ?? null) ? $months : collect($months ?? [])->all();
+    $joinedList = array_map(fn ($v) => (int) $v, is_array($joinedTrend ?? null) ? $joinedTrend : collect($joinedTrend ?? [])->all());
+    $pendingList = array_map(fn ($v) => (int) $v, is_array($unverifiedTrend ?? null) ? $unverifiedTrend : collect($unverifiedTrend ?? [])->all());
+
+    $latestJoined = !empty($joinedList) ? (int) end($joinedList) : 0;
+    $totalYtdJoined = array_sum($joinedList);
+    $totalYtdPending = array_sum($pendingList);
+    $activeMonths = count(array_filter($joinedList, fn ($v) => $v > 0));
+    $avgMonthlyPace = $activeMonths > 0 ? round($totalYtdJoined / $activeMonths, 1) : 0.0;
 @endphp
 
-<div class="w-100 overflow-hidden bg-white rounded-4 border-0">
-    <div class="pt-4 px-4 pb-3 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 border-bottom">
+<div class="w-100 d-flex flex-column justify-content-between">
+    <!-- Section Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-start justify-content-between gap-3 pb-3 mb-3 border-bottom dash-panel-header">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <h5 class="fw-bold mb-0 text-dark fs-6" style="letter-spacing: -0.01em;">
+                <h3 class="dash-section-title fw-bold mb-0">
                     Host Growth Activity
-                </h5>
-                <span class="badge rounded-pill fw-semibold" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.7rem; padding: 4px 10px;">
-                    Monthly Growth
+                </h3>
+                <span class="dash-live-pill rounded-pill fw-semibold">
+                    Monthly Breakdown
                 </span>
             </div>
-            <p class="mb-0 text-muted small">
-                Track monthly host registration and pending review trends
+            <p class="dash-section-desc mb-0">
+                Monthly onboarded hosts compared against pending verification volume
             </p>
         </div>
 
-        <div>
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill border bg-light small fw-medium text-secondary">
-                <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background-color: #543030;"></span>
-                Current Month: <span class="fw-bold text-dark">+{{ number_format($latestTrend) }} Active</span>
-            </div>
+        <div class="host-current-badge d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1">
+            <span class="host-legend-dot is-primary"></span>
+            <span class="host-current-label">Latest Month:</span>
+            <strong class="host-current-val">+{{ number_format($latestJoined) }} Onboarded</strong>
         </div>
     </div>
 
-    <div class="mx-4 my-3 p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <!-- Telemetry Strip & Legend -->
+    <div class="host-activity-strip rounded-3 border p-3 mb-3 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div class="d-flex flex-wrap align-items-center gap-4">
+            <div>
+                <span class="dash-stat-eyebrow text-uppercase fw-bold d-block">YTD Onboarded</span>
+                <span class="dash-stat-primary fw-bold">{{ number_format($totalYtdJoined) }}</span>
+            </div>
+
+            <div class="host-strip-divider d-none d-sm-block"></div>
+
+            <div>
+                <span class="dash-stat-eyebrow text-uppercase fw-bold d-block">YTD Pending Queue</span>
+                <span class="dash-stat-primary fw-bold">{{ number_format($totalYtdPending) }}</span>
+            </div>
+
+            <div class="host-strip-divider d-none d-sm-block"></div>
+
+            <div>
+                <span class="dash-stat-eyebrow text-uppercase fw-bold d-block">Active Monthly Pace</span>
+                <span class="dash-stat-primary dash-stat-accent fw-bold">{{ number_format($avgMonthlyPace, 1) }}/mo</span>
+            </div>
+        </div>
+
         <div class="d-flex align-items-center gap-4">
-            <div>
-                <span class="text-uppercase fw-semibold text-muted d-block" style="font-size: 0.65rem; letter-spacing: 0.05em;">YTD Onboarded</span>
-                <span class="fw-bold text-dark fs-6" style="font-variant-numeric: tabular-nums;">
-                    {{ number_format($totalYtd) }}
-                </span>
+            <div class="d-flex align-items-center gap-2 host-legend-item">
+                <span class="host-legend-dot is-primary"></span>
+                <span>Onboarded</span>
             </div>
-            <div class="vr bg-secondary opacity-25" style="height: 28px;"></div>
-            <div>
-                <span class="text-uppercase fw-semibold text-muted d-block" style="font-size: 0.65rem; letter-spacing: 0.05em;">Avg. Monthly Pace</span>
-                <span class="fw-bold text-dark fs-6" style="font-variant-numeric: tabular-nums;">
-                    {{ number_format($avgMonthly, 1) }}/mo
-                </span>
-            </div>
-        </div>
-
-        <div class="d-flex align-items-center gap-3">
-            <div class="d-flex align-items-center gap-2 small fw-medium text-secondary">
-                <span class="rounded-circle" style="width: 8px; height: 8px; background-color: #543030;"></span>
-                <span>Active Onboarded</span>
-            </div>
-            <div class="d-flex align-items-center gap-2 small fw-medium text-secondary">
-                <span class="rounded-circle" style="width: 8px; height: 8px; background-color: #cbd5e1;"></span>
-                <span>Pending Approvals</span>
+            <div class="d-flex align-items-center gap-2 host-legend-item">
+                <span class="host-legend-dot is-pending"></span>
+                <span>Pending Review</span>
             </div>
         </div>
     </div>
 
-    <div class="p-4 pt-1">
-        <div class="position-relative" style="height: 260px; width: 100%;">
-            <canvas id="hostActivityChart"
-                    data-months='@json($months ?? [])'
-                    data-joined-trend='@json($joinedTrend ?? [])'
-                    data-pending-trend='@json($unverifiedTrend ?? [])'></canvas>
-        </div>
+    <!-- Chart Canvas -->
+    <div class="dash-growth-canvas-wrap position-relative">
+        <canvas id="hostActivityChart"
+                data-months='@json($monthsList)'
+                data-joined-trend='@json($joinedList)'
+                data-pending-trend='@json($pendingList)'></canvas>
     </div>
 </div>
 
-<script>
-    window.hostChartData = {
-        months: @json($months ?? []),
-        joinedTrend: @json($joinedTrend ?? []),
-        pendingTrend: @json($unverifiedTrend ?? [])
-    };
-</script>
 <script src="{{ asset('script/admin/chart/activity.js') }}"></script>

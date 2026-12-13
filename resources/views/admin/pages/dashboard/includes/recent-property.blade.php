@@ -1,83 +1,115 @@
-<div class="d-flex align-items-center justify-content-between mb-3">
+<div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
     <div>
-        <h5 class="fw-bold text-dark">
+        <h3 class="dash-section-title fw-bold mb-1">
             Recent Properties Added
-        </h5>
-        <p class="text-secondary mb-0" style=" font-size: 0.775rem;">
-            Latest real estate workspace listings indexed on the platform
+        </h3>
+        <p class="dash-section-desc mb-0">
+            Latest listings indexed across the rental catalog
         </p>
     </div>
-    
+
     <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-light text-secondary border fw-medium px-2 py-1 rounded-2" style="font-size: 0.65rem;">
-            Real-time Feed
+        <span class="dash-live-pill rounded-pill fw-semibold">
+            Live Feed
         </span>
+        <a href="{{ route('admin.properties.index') }}" class="dash-view-all-link text-decoration-none fw-semibold">
+            View all &rarr;
+        </a>
     </div>
 </div>
 
 <div class="row g-3">
-    @forelse($recentProperties as $property)
-        <div class="col-md-3">
-            <div class="h-100 overflow-hidden border rounded-4">
-                
-                <div class="bg-light d-flex align-items-center justify-content-center border-bottom position-relative" style="height: 140px; border-color: #f0f4f8 !important;">
-                    @if($property->images && $property->images->count() >= 1)
-                        <img src="{{ asset($property->images->first()->image_path) }}" class="w-100 h-100 object-fit-cover">
+    @forelse($recentProperties ?? [] as $property)
+        @php
+            $firstImage = optional($property->images)->first();
+            $imgPath = $firstImage->image_path ?? $firstImage->path ?? null;
+            $imgUrl = $imgPath
+                ? (\Illuminate\Support\Str::startsWith($imgPath, ['http://', 'https://', '/'])
+                    ? $imgPath
+                    : asset($imgPath))
+                : null;
+            $hostName = $property->user->name ?? 'System';
+            $hostInitial = strtoupper(substr($hostName, 0, 1));
+            $statusBadge = $property->status ?? 'available';
+        @endphp
+
+        <div class="col-md-6 col-xl-4">
+            <article class="dash-prop-card rounded-4 bg-white border-0 h-100 overflow-hidden d-flex flex-column">
+                <div class="dash-prop-media position-relative overflow-hidden">
+                    @if($imgUrl)
+                        <img src="{{ $imgUrl }}"
+                             alt="{{ $property->title }}"
+                             class="w-100 h-100 object-fit-cover dash-prop-img">
                     @else
-                        <div class="text-center" style="opacity: 0.35;">
-                            <i class="bi bi-house-door fs-2 text-secondary"></i>
-                            <p class="mb-0 fw-medium" style=" font-size: 0.725rem; margin-top: 2px;">No preview file</p>
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center dash-prop-placeholder">
+                            <span class="dash-placeholder-label fw-semibold">No Preview Image</span>
                         </div>
                     @endif
 
-                    <div class="position-absolute top-0 end-0 m-2">
-                        <span class="badge text-white backdrop-blur px-2 py-1 rounded-pill" style="font-size: 0.625rem; font-weight: 500; background-color: #543030;">
-                            {{ ucfirst($property->type ?? 'Listing') }}
-                        </span>
-                    </div>
+                    <span class="dash-prop-type-badge position-absolute top-0 start-0 m-2 rounded-pill fw-semibold">
+                        {{ ucfirst($property->type ?? 'Listing') }}
+                    </span>
+
+                    <span class="dash-prop-status-badge position-absolute top-0 end-0 m-2 rounded-pill fw-semibold">
+                        {{ ucfirst($statusBadge) }}
+                    </span>
                 </div>
-                <div class="p-3 d-flex flex-column justify-content-between">
+
+                <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
                     <div>
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span class="text-muted" style="font-size: 0.7rem !important;">
-                                <i class="bi bi-clock me-1 text-secondary opacity-75"></i>{{ $property->created_at->diffForHumans() }}
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                            <span class="dash-prop-time">
+                                Added {{ optional($property->created_at)->diffForHumans() ?? 'recently' }}
                             </span>
                         </div>
 
-                        <h6 class="fw-bold text-dark mb-1 text-truncate" title="{{ $property->title }}" style="font-size: 0.85rem; letter-spacing: -0.01em;">
+                        <h4 class="dash-prop-title fw-bold text-truncate mb-1" title="{{ $property->title }}">
                             {{ $property->title }}
-                        </h6>
-                        
-                        <p class="text-muted mb-2 text-truncate" style="font-size: 0.75rem; color: #697386 !important;">
-                            <i class="bi bi-geo-alt me-1 text-secondary"></i>{{ $property->full_address }}
+                        </h4>
+
+                        <p class="dash-prop-address text-truncate mb-3">
+                            {{ $property->full_address ?? ($property->address ?? 'Address not specified') }}
                         </p>
-
-                        <div class="d-flex align-items-baseline mb-3">
-                            <span class="fw-bold" style="font-size: 1.1rem; letter-spacing: -0.02em; color: #543030;">
-                                ₱{{ number_format($property->price_per_night, 0) }}
-                            </span>
-                            <span class="text-muted ms-1" style="font-size: 0.725rem;">/ night</span>
-                        </div>
                     </div>
 
-                    <div class="pt-2 d-flex align-items-center gap-2 border-top border-light">
-                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 24px; height: 24px; font-size: 0.65rem; background-color: #543030;">
-                            {{ strtoupper(substr($property->user->name ?? 'S', 0, 1)) }}
+                    <div>
+                        <div class="d-flex align-items-baseline justify-content-between pb-3 mb-3 border-bottom dash-prop-divider">
+                            <span class="dash-prop-rate-label text-uppercase fw-semibold">Nightly Rate</span>
+                            <div>
+                                <span class="dash-prop-price fw-bold">
+                                    ₱{{ number_format((float) ($property->price_per_night ?? 0), 0) }}
+                                </span>
+                                <span class="dash-prop-per">/ night</span>
+                            </div>
                         </div>
-                        <div class="overflow-hidden" style="line-height: 1.2;">
-                            <span class="text-muted d-block" style="font-size: 0.625rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em;">Host</span>
-                            <span class="fw-semibold text-dark text-truncate d-block" style="font-size: 0.75rem;">{{ $property->user->name ?? 'System' }}</span>
+
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div class="d-flex align-items-center gap-2 overflow-hidden">
+                                <span class="dash-mini-avatar flex-shrink-0">
+                                    {{ $hostInitial }}
+                                </span>
+                                <div class="overflow-hidden lh-sm">
+                                    <span class="dash-mini-caption text-uppercase d-block">Host</span>
+                                    <span class="dash-mini-name fw-semibold text-truncate d-block">
+                                        {{ $hostName }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            @if(!empty($property->max_guests))
+                                <span class="dash-guest-cap rounded-pill fw-semibold flex-shrink-0">
+                                    Up to {{ $property->max_guests }} guests
+                                </span>
+                            @endif
                         </div>
                     </div>
-
                 </div>
-            </div>
+            </article>
         </div>
     @empty
         <div class="col-12">
-            <div class="text-center py-5 rounded-3 border bg-white" style="border-color: #e2e8f0 !important;">
-                <i class="bi bi-house-exclamation text-muted opacity-50" style="font-size: 1.75rem;"></i>
-                <p class="text-muted fw-medium mt-2 mb-0" style="font-size: 0.8rem; ">No properties have been listed yet.</p>
+            <div class="dash-empty-box rounded-4 border text-center py-4 px-3">
+                <p class="dash-empty-text fw-medium mb-0">No properties have been listed yet.</p>
             </div>
         </div>
     @endforelse

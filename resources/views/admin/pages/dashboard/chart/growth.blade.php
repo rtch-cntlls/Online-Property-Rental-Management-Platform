@@ -1,66 +1,101 @@
-<div class="w-100 rounded-4 bg-white overflow-hidden">
-    <div class="p-4 d-flex justify-content-between align-items-start border-bottom">
+@php
+    $monthsList = is_array($months ?? null) ? $months : collect($months ?? [])->all();
+    $countsList = array_map(fn ($v) => (int) $v, is_array($userCounts ?? null) ? $userCounts : collect($userCounts ?? [])->all());
+
+    $ytdTotal = array_sum($countsList);
+    $maxCount = !empty($countsList) ? max($countsList) : 0;
+    $maxIndex = ($maxCount > 0 && !empty($countsList)) ? (int) array_search($maxCount, $countsList, true) : 0;
+    $peakMonth = $monthsList[$maxIndex] ?? '—';
+
+    $activeMonthsCount = count(array_filter($countsList, fn ($v) => $v > 0));
+    $avgUsers = $activeMonthsCount > 0 ? round($ytdTotal / $activeMonthsCount, 1) : 0.0;
+
+    $latestCount = !empty($countsList) ? (int) end($countsList) : 0;
+    $previousCount = count($countsList) >= 2 ? (int) $countsList[count($countsList) - 2] : 0;
+    $momDelta = $latestCount - $previousCount;
+    $momLabel = $momDelta > 0 ? '+' . number_format($momDelta) . ' vs prev mo' : ($momDelta < 0 ? number_format($momDelta) . ' vs prev mo' : 'Flat vs prev mo');
+@endphp
+
+<div class="w-100 d-flex flex-column justify-content-between">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-sm-row align-items-sm-start justify-content-between gap-3 pb-3 mb-3 border-bottom dash-panel-header">
         <div>
-            <div class="d-flex align-items-center gap-2">
-                <h5 class="fw-bold mb-0 text-dark fs-6" style="letter-spacing: -0.01em;">
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <h3 class="dash-section-title fw-bold mb-0">
                     Monthly User Growth
-                </h5>
-                <span class="badge rounded-pill fw-semibold" style="background-color: rgba(84, 48, 48, 0.08); color: #543030; font-size: 0.7rem; padding: 4px 10px;">
-                    {{ Carbon\Carbon::now()->year }}
+                </h3>
+                <span class="dash-live-pill rounded-pill fw-semibold">
+                    {{ now()->year }}
                 </span>
             </div>
-            <p class="mb-0 text-secondary small">
-                New user registrations over time
+            <p class="dash-section-desc mb-0">
+                New user registrations and monthly acquisition pace
             </p>
         </div>
 
-        <div class="text-end">
-            <h4 class="fw-bold mb-0 text-dark fs-5" style="letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">
-                {{ number_format(array_sum($userCounts)) }}
-            </h4>
-            <span class="d-block fw-bold text-uppercase text-muted" style="font-size: 0.65rem; letter-spacing: 0.06em;">
-                YTD Total
+        <div class="text-sm-end">
+            <span class="dash-ytd-label text-uppercase fw-bold d-block">
+                YTD Registrations
+            </span>
+            <div class="dash-ytd-value fw-bold">
+                {{ number_format($ytdTotal) }}
+            </div>
+            <span class="dash-mom-tag fw-semibold d-block">
+                {{ $momLabel }}
             </span>
         </div>
     </div>
-    
-    <div class="px-3 pb-2 pt-3">
-        <div class="position-relative" style="height: 260px; width: 100%;">
-            <canvas id="userGrowthChart" 
-                    data-months='@json($months)' 
-                    data-counts='@json($userCounts)'></canvas>
-        </div>
+
+    <!-- Line Chart Canvas -->
+    <div class="dash-growth-canvas-wrap position-relative my-2">
+        <canvas id="userGrowthChart"
+                data-months='@json($monthsList)'
+                data-counts='@json($countsList)'></canvas>
     </div>
 
-    <div class="border-top py-3 px-4 bg-light">
-        <div class="row g-3">
-            @php
-                $maxCount = !empty($userCounts) ? max($userCounts) : 0;
-                $maxIndex = $maxCount > 0 ? array_search($maxCount, $userCounts) : 0;
-                $peakMonth = $months[$maxIndex] ?? 'N/A';
-                
-                $activeMonths = count(array_filter($userCounts, fn($v) => $v > 0));
-                $avgUsers = count($userCounts) > 0 ? round(array_sum($userCounts) / max(1, $activeMonths), 1) : 0;
-            @endphp
-
-            <div class="col-4 border-end">
-                <span class="d-block text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.65rem; letter-spacing: 0.05em;">Peak Month</span>
-                <span class="fw-bold text-dark d-block fs-6">{{ $peakMonth }}</span>
-                <span class="text-muted small">{{ number_format($maxCount) }} new users</span>
+    <!-- Summary Strip -->
+    <div class="dash-growth-stats rounded-3 border mt-3 p-3">
+        <div class="row g-3 text-start">
+            <div class="col-12 col-sm-4">
+                <div class="dash-stat-cell pe-sm-3 border-sm-end">
+                    <span class="dash-stat-eyebrow text-uppercase fw-bold d-block mb-1">
+                        Peak Month
+                    </span>
+                    <div class="dash-stat-primary fw-bold">
+                        {{ $maxCount > 0 ? $peakMonth : 'No Data' }}
+                    </div>
+                    <span class="dash-stat-sub">
+                        {{ number_format($maxCount) }} new {{ \Illuminate\Support\Str::plural('user', $maxCount) }}
+                    </span>
+                </div>
             </div>
 
-            <div class="col-4 border-end">
-                <span class="d-block text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.65rem; letter-spacing: 0.05em;">Monthly Avg</span>
-                <span class="fw-bold text-dark d-block fs-6" style="font-variant-numeric: tabular-nums;">{{ number_format($avgUsers, 1) }}</span>
-                <span class="text-muted small">Registrations / mo</span>
+            <div class="col-12 col-sm-4">
+                <div class="dash-stat-cell px-sm-2 border-sm-end">
+                    <span class="dash-stat-eyebrow text-uppercase fw-bold d-block mb-1">
+                        Active Monthly Avg
+                    </span>
+                    <div class="dash-stat-primary fw-bold">
+                        {{ number_format($avgUsers, 1) }}
+                    </div>
+                    <span class="dash-stat-sub">
+                        Across {{ $activeMonthsCount }} active {{ \Illuminate\Support\Str::plural('month', $activeMonthsCount) }}
+                    </span>
+                </div>
             </div>
 
-            <div class="col-4">
-                <span class="d-block text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.65rem; letter-spacing: 0.05em;">Status</span>
-                <span class="fw-semibold d-inline-flex align-items-center gap-1 fs-6" style="color: #543030;">
-                    <i class="bi bi-graph-up-arrow small"></i> Active Growth
-                </span>
-                <span class="text-muted d-block small">Steady acquisition</span>
+            <div class="col-12 col-sm-4">
+                <div class="dash-stat-cell ps-sm-2">
+                    <span class="dash-stat-eyebrow text-uppercase fw-bold d-block mb-1">
+                        Latest Month
+                    </span>
+                    <div class="dash-stat-primary dash-stat-accent fw-bold">
+                        {{ number_format($latestCount) }}
+                    </div>
+                    <span class="dash-stat-sub">
+                        Current month signups
+                    </span>
+                </div>
             </div>
         </div>
     </div>

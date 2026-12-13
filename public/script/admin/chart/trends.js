@@ -1,54 +1,70 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const canvas = document.getElementById('verificationTrendChart');
-    if (!canvas) return;
+document.addEventListener("DOMContentLoaded", function () {
+    const canvas = document.getElementById("verificationTrendChart");
+    if (!canvas || typeof Chart === "undefined") {
+        return;
+    }
 
     try {
-        const ctx = canvas.getContext('2d');
-        const months = JSON.parse(canvas.dataset.months || '[]');
-        const verifiedTrend = JSON.parse(canvas.dataset.verifiedTrend || '[]');
-        const unverifiedTrend = JSON.parse(canvas.dataset.unverifiedTrend || '[]');
+        const ctx = canvas.getContext("2d");
+        const months = JSON.parse(canvas.dataset.months || "[]");
+        const verifiedTrend = JSON.parse(canvas.dataset.verifiedTrend || "[]");
+        const unverifiedTrend = JSON.parse(canvas.dataset.unverifiedTrend || "[]");
 
-        const verifiedGrad = ctx.createLinearGradient(0, 0, 0, 240);
-        verifiedGrad.addColorStop(0, 'rgba(84, 48, 48, 0.28)');
-        verifiedGrad.addColorStop(1, 'rgba(84, 48, 48, 0.02)');
+        if (!Array.isArray(months) || months.length === 0) {
+            return;
+        }
 
-        const unverifiedGrad = ctx.createLinearGradient(0, 0, 0, 240);
-        unverifiedGrad.addColorStop(0, 'rgba(148, 163, 184, 0.15)');
-        unverifiedGrad.addColorStop(1, 'rgba(148, 163, 184, 0.01)');
+        const verifiedValues = (Array.isArray(verifiedTrend) ? verifiedTrend : []).map(function (v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : 0;
+        });
+
+        const unverifiedValues = (Array.isArray(unverifiedTrend) ? unverifiedTrend : []).map(function (v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : 0;
+        });
+
+        const verifiedGrad = ctx.createLinearGradient(0, 0, 0, 260);
+        verifiedGrad.addColorStop(0, "rgba(29, 100, 70, 0.24)");
+        verifiedGrad.addColorStop(1, "rgba(29, 100, 70, 0.0)");
+
+        const pendingGrad = ctx.createLinearGradient(0, 0, 0, 260);
+        pendingGrad.addColorStop(0, "rgba(116, 180, 152, 0.14)");
+        pendingGrad.addColorStop(1, "rgba(116, 180, 152, 0.0)");
 
         new Chart(ctx, {
-            type: 'line',
+            type: "line",
             data: {
                 labels: months,
                 datasets: [
                     {
-                        label: 'Verified Accounts',
-                        data: verifiedTrend,
-                        borderColor: '#543030',
+                        label: "Verified Accounts",
+                        data: verifiedValues,
+                        borderColor: "#1d6446",
                         backgroundColor: verifiedGrad,
-                        borderWidth: 2.5,
+                        borderWidth: 2.25,
                         fill: true,
-                        tension: 0.35,
+                        tension: 0.36,
                         pointRadius: 0,
-                        pointHoverRadius: 6,
-                        pointHoverBackgroundColor: '#543030',
-                        pointHoverBorderColor: '#ffffff',
+                        pointHoverRadius: 5.5,
+                        pointHoverBackgroundColor: "#1d6446",
+                        pointHoverBorderColor: "#ffffff",
                         pointHoverBorderWidth: 2,
                         pointHitRadius: 16
                     },
                     {
-                        label: 'Unverified Accounts',
-                        data: unverifiedTrend,
-                        borderColor: '#94a3b8',
-                        backgroundColor: unverifiedGrad,
+                        label: "Pending Review",
+                        data: unverifiedValues,
+                        borderColor: "#8ea399",
+                        backgroundColor: pendingGrad,
                         borderWidth: 2,
                         borderDash: [4, 4],
                         fill: true,
-                        tension: 0.35,
+                        tension: 0.36,
                         pointRadius: 0,
                         pointHoverRadius: 5,
-                        pointHoverBackgroundColor: '#94a3b8',
-                        pointHoverBorderColor: '#ffffff',
+                        pointHoverBackgroundColor: "#8ea399",
+                        pointHoverBorderColor: "#ffffff",
                         pointHoverBorderWidth: 2,
                         pointHitRadius: 16
                     }
@@ -58,62 +74,97 @@ document.addEventListener('DOMContentLoaded', function () {
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: {
-                    padding: { top: 10, bottom: 0, left: 0, right: 0 }
+                    padding: {
+                        top: 10,
+                        right: 12,
+                        bottom: 2,
+                        left: 4
+                    }
                 },
                 plugins: {
-                    legend: { display: false },
+                    legend: {
+                        display: false
+                    },
                     tooltip: {
-                        mode: 'index',
+                        mode: "index",
                         intersect: false,
-                        backgroundColor: '#0f172a',
-                        titleColor: '#ffffff',
-                        bodyColor: '#e2e8f0',
-                        padding: 12,
+                        backgroundColor: "#13211b",
+                        titleColor: "#ffffff",
+                        bodyColor: "#d9ece3",
+                        borderColor: "#1d6446",
+                        borderWidth: 1,
+                        padding: 11,
                         cornerRadius: 8,
-                        titleFont: { size: 12, family: 'Inter, system-ui, sans-serif', weight: '600' },
-                        bodyFont: { size: 12, family: 'Inter, system-ui, sans-serif' },
                         displayColors: true,
                         boxWidth: 8,
                         boxHeight: 8,
                         boxPadding: 4,
+                        titleFont: {
+                            size: 12,
+                            family: "Inter, system-ui, -apple-system, sans-serif",
+                            weight: "600"
+                        },
+                        bodyFont: {
+                            size: 12,
+                            family: "Inter, system-ui, -apple-system, sans-serif"
+                        },
                         callbacks: {
-                            label: (context) => ` ${context.dataset.label}: ${context.raw.toLocaleString()} accounts`
+                            label: function (context) {
+                                const val = Number(context.raw || 0).toLocaleString();
+                                return ` ${context.dataset.label}: ${val} accounts`;
+                            }
                         }
                     }
                 },
                 scales: {
                     x: {
-                        grid: { display: false },
-                        border: { display: false },
-                        ticks: { 
-                            color: '#64748b', 
-                            font: { size: 11, family: 'Inter, system-ui, sans-serif', weight: '500' }, 
-                            padding: 8 
+                        grid: {
+                            display: false
+                        },
+                        border: {
+                            display: false
+                        },
+                        ticks: {
+                            color: "#52635b",
+                            font: {
+                                size: 11,
+                                family: "Inter, system-ui, -apple-system, sans-serif",
+                                weight: "500"
+                            },
+                            padding: 8
                         }
                     },
                     y: {
                         beginAtZero: true,
-                        border: { display: false },
-                        grid: { color: '#f1f5f9', drawTicks: false },
+                        border: {
+                            display: false
+                        },
+                        grid: {
+                            color: "#edf2ef",
+                            drawTicks: false
+                        },
                         ticks: {
-                            color: '#94a3b8',
-                            font: { size: 11, family: 'Inter, system-ui, sans-serif' },
+                            color: "#7c8f86",
+                            font: {
+                                size: 11,
+                                family: "Inter, system-ui, -apple-system, sans-serif"
+                            },
                             padding: 10,
                             precision: 0
                         }
                     }
                 },
                 interaction: {
-                    mode: 'index',
+                    mode: "index",
                     intersect: false
                 },
                 animation: {
-                    duration: 800,
-                    easing: 'easeOutQuart'
+                    duration: 700,
+                    easing: "easeOutQuart"
                 }
             }
         });
-    } catch (e) {
-        console.error("Could not initialize Verification Trend Chart:", e);
+    } catch (error) {
+        console.error("Failed to render verification trend chart:", error);
     }
 });
