@@ -41,6 +41,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/overview/property-overview.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/host-analytics/activity.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/user/user.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/property-list/property.css') }}">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

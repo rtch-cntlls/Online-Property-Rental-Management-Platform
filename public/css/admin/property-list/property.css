@@ -1,0 +1,368 @@
+/* Admin Property Management (Inherits tokens from admin/layout.css & dashboard.css) */
+.props-count-pill {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    border: 1px solid #c6ddd1;
+    font-variant-numeric: tabular-nums;
+}
+
+.props-table thead th {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--admin-ink-muted, );
+    background-color: #f6f6f6;
+    border-bottom: 1px solid var(--admin-border, #dce5e0);
+}
+
+.props-row {
+    border-bottom: 1px solid #edf2ef;
+    transition: background-color 0.14s ease;
+}
+
+.props-row:last-child {
+    border-bottom: none;
+}
+
+.props-row:hover {
+    background-color: #f9fcfa;
+}
+
+.props-title {
+    font-size: 0.85rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 320px;
+}
+
+.props-address {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+    max-width: 320px;
+    margin-top: 2px;
+}
+
+.props-note-tag {
+    font-size: 0.7rem;
+    color: #b91c1c;
+    max-width: 320px;
+    margin-top: 3px;
+}
+
+.props-host-name {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.props-host-email {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    margin-top: 2px;
+}
+
+.props-type-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    padding: 0.24rem 0.55rem;
+    background-color: var(--admin-canvas, #f5f8f6);
+    color: var(--admin-ink, #13211b);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.props-status-badge {
+    font-size: 0.7rem;
+    padding: 0.22rem 0.65rem;
+    display: inline-block;
+}
+
+.props-status-badge.is-available {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    border: 1px solid #c6ddd1;
+}
+
+.props-status-badge.is-occupied {
+    background-color: #e6f0ec;
+    color: #154b34;
+    border: 1px solid #bdd4c9;
+}
+
+.props-status-badge.is-suspended {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.props-status-badge.is-neutral {
+    background-color: var(--admin-canvas, #f5f8f6);
+    color: var(--admin-ink-muted, #52635b);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.props-price {
+    font-size: 0.86rem;
+    color: var(--admin-ink, #13211b);
+    font-variant-numeric: tabular-nums;
+}
+
+.props-per {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.props-btn-restore {
+    font-size: 0.76rem;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+    color: #ffffff;
+}
+
+.props-btn-restore:hover {
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+    color: #ffffff;
+}
+
+.props-btn-suspend {
+    font-size: 0.76rem;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.props-btn-suspend:hover {
+    background-color: #fef2f2;
+    border-color: #f87171;
+    color: #991b1b;
+}
+
+/* Empty State & Pagination */
+.props-empty-badge {
+    width: 48px;
+    height: 48px;
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+}
+
+.props-empty-title {
+    font-size: 0.95rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.props-empty-desc {
+    max-width: 390px;
+    font-size: 0.8rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.props-pagination-footer {
+    background-color: #ffffff;
+    border-color: #edf2ef !important;
+}
+
+.props-pagination-info {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+    font-variant-numeric: tabular-nums;
+}
+
+.props-pagination-links .pagination {
+    margin-bottom: 0;
+    gap: 4px;
+}
+
+.props-pagination-links .page-link {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    border-color: var(--admin-border, #dce5e0);
+    border-radius: 8px;
+}
+
+.props-pagination-links .page-item.active .page-link {
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+    color: #ffffff;
+}
+
+/* SweetAlert Moderation Dialog */
+.props-swal-popup {
+    border: 1px solid var(--admin-border, #dce5e0) !important;
+    border-radius: 14px !important;
+    padding: 1.5rem !important;
+}
+
+.props-swal-title {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: var(--admin-ink, #13211b) !important;
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+.props-swal-text {
+    font-size: 0.84rem !important;
+    color: var(--admin-ink-muted, #52635b) !important;
+    text-align: left !important;
+    margin: 0.5rem 0 0 0 !important;
+}
+
+.props-swal-actions {
+    width: 100%;
+    justify-content: flex-end !important;
+    gap: 0.5rem;
+    margin-top: 1.25rem !important;
+}
+
+.props-swal-cancel {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: var(--admin-ink, #13211b) !important;
+    background-color: #ffffff !important;
+    border: 1px solid var(--admin-border, #dce5e0) !important;
+    border-radius: 8px !important;
+    padding: 0.45rem 0.9rem !important;
+}
+
+.props-swal-confirm-restore {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    background-color: var(--admin-primary, #1d6446) !important;
+    border: 1px solid var(--admin-primary, #1d6446) !important;
+    border-radius: 8px !important;
+    padding: 0.45rem 0.9rem !important;
+}
+
+.props-swal-confirm-suspend {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    background-color: #b91c1c !important;
+    border: 1px solid #b91c1c !important;
+    border-radius: 8px !important;
+    padding: 0.45rem 0.9rem !important;
+}
+
+.props-swal-textarea {
+    font-size: 0.84rem !important;
+    color: var(--admin-ink, #13211b) !important;
+    border: 1px solid var(--admin-border, #dce5e0) !important;
+    border-radius: 8px !important;
+    margin-top: 0.75rem !important;
+}
+
+/* Property props-table-card & Dropdown Filters */
+.props-search-wrap {
+    max-width: 480px;
+}
+
+.props-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.88rem;
+    pointer-events: none;
+}
+
+.props-search-input {
+    font-size: 0.85rem;
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.props-search-input::placeholder {
+    color: #8b9d94;
+}
+
+.props-search-input:focus {
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446);
+    box-shadow: 0 0 0 3px rgba(29, 100, 70, 0.12);
+}
+
+.props-clear-btn {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.85rem;
+}
+
+.props-clear-btn:hover {
+    color: var(--admin-ink, #13211b);
+}
+
+.props-filter-btn {
+    font-size: 0.84rem;
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.props-filter-btn:hover,
+.props-filter-btn:focus {
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.props-filter-icon {
+    color: var(--admin-primary, #1d6446);
+}
+
+.props-active-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--admin-primary, #1d6446);
+}
+
+.props-dropdown-menu {
+    min-width: 210px;
+    max-height: 280px;
+    overflow-y: auto;
+    border-color: var(--admin-border, #dce5e0) !important;
+    box-shadow: 0 12px 28px rgba(19, 33, 27, 0.08);
+}
+
+.props-dropdown-header {
+    font-size: 0.62rem;
+    letter-spacing: 0.07em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.props-dropdown-item {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.props-dropdown-item:hover {
+    background-color: var(--admin-canvas, #f5f8f6);
+    color: var(--admin-ink, #13211b);
+}
+
+.props-dropdown-item.is-selected {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    font-weight: 600;
+}
+
+.props-reset-btn {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.props-reset-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f5f8f6);
+}

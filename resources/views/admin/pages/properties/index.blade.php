@@ -1,200 +1,226 @@
 @extends('layouts.admin')
+
 @section('title', 'Properties')
+@section('page_heading', 'Property Management')
 @section('content')
 @include('components.sweetAlert')
-<div class="px-md-3 px-0">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+
+@php
+    $totalProperties = method_exists($properties, 'total') ? (int) $properties->total() : (int) $properties->count();
+    $currentSearch = $searchQuery ?? request('search', '');
+    $currentType = $activeType ?? request('type', '');
+    $currentStatus = $activeStatus ?? request('status', '');
+@endphp
+
+<div class="props-page">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-end justify-content-between gap-3 pb-3 mb-4 border-bottom dash-header">
         <div>
-            <div class="d-flex align-items-center gap-2">
-                <h5 class="fw-bold m-0 text-dark text-uppercase">Host Property Management</h5>
-                <span class="badge fw-semibold rounded-pill px-2 py-1 app-badge-count">
-                    {{ $properties->total() }} total
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h2 class="dash-heading fw-bold mb-0">
+                    Host Property Management
+                </h2>
+                <span class="props-count-pill rounded-pill fw-semibold">
+                    {{ number_format($totalProperties) }} {{ \Illuminate\Support\Str::plural('Listing', $totalProperties) }}
                 </span>
             </div>
-            <p class="m-0 text-secondary small">
-                View and manage all host property listings across the platform.
+            <p class="dash-subtitle mb-0">
+                Review active inventory, monitor occupancy shifts, and moderate host property listings.
             </p>
         </div>
-    </div><hr>
-    <x-cards :cards="$cards" />
+    </div>
+
+    <!-- Summary KPI Cards -->
+    @if(!empty($cards))
+        <div class="row g-3 mb-4">
+            @foreach($cards as $card)
+                @php
+                    $isPositive = (bool) ($card['trend_is_up'] ?? true);
+                    $badgeTone = $isPositive ? 'is-up' : 'is-down';
+                    $prefix = $isPositive ? 'Up ' : 'Down ';
+                @endphp
+
+                <div class="col-6 col-md-3 d-flex">
+                    <article class="dash-kpi-card rounded-4 bg-white border px-4 py-3 w-100 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between gap-2 pb-2 dash-kpi-top">
+                            <span class="dash-kpi-label text-uppercase fw-bold">
+                                {{ $card['title'] }}
+                            </span>
+                            <span class="dash-kpi-dot {{ $badgeTone }}" aria-hidden="true"></span>
+                        </div>
+
+                        <div>
+                            <div class="fs-3 fw-bold">
+                                {{ $card['value'] }}
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between gap-2 pt-2 dash-kpi-bottom">
+                            @if(!empty($card['subtext']))
+                                <span class="dash-kpi-subtext">
+                                    {{ $card['subtext'] }}
+                                </span>
+                            @endif
+
+                            @if(!empty($card['trend']))
+                                <span class="dash-kpi-trend rounded-pill fw-semibold {{ $badgeTone }}">
+                                    {{ $prefix }}{{ $card['trend'] }}
+                                </span>
+                            @endif
+                        </div>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    @endif
+
+    <!-- Search & Filter Bar -->
     @include('admin.pages.properties.includes.filter')
 
-    <div class="card border-0 rounded-4 bg-white overflow-hidden shadow-sm">
-        <div class="card-body p-0">
-            @if($properties->count())
-                <div class="table-responsive">
-                    <table class="table align-middle mb-0 app-table">
-                        <thead>
-                            <tr>
-                                <th class="ps-4 py-3 text-uppercase text-dark fw-bold" style="width: 30%;">Property Details</th>
-                                <th class="py-3 text-uppercase text-dark fw-bold" style="width: 25%;">Host Account</th>
-                                <th class="py-3 text-uppercase text-dark fw-bold" style="width: 15%;">Type</th>
-                                <th class="py-3 text-uppercase text-dark fw-bold" style="width: 15%;">Price / Night</th>
-                                <th class="pe-4 py-3 text-end text-uppercase text-dark fw-bold" style="width: 5%;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($properties as $property)
-                                <tr>
-                                    <td class="ps-4 py-3">
-                                        <div class="d-flex flex-column app-col-detail">
-                                            <span class="fw-semibold text-dark lh-sm mb-0 text-truncate" title="{{ $property->title }}">
-                                                {{ $property->title }}
-                                            </span>
-                                            <span class="text-muted text-truncate fw-medium" style="font-size: 0.74rem;" title="{{ $property->full_address }}">
-                                                {{ $property->full_address }}
-                                            </span>
-                                        </div>
-                                    </td>
-            
-                                    <td class="py-3">
-                                        <div class="d-flex flex-column">
-                                            <span class="fw-semibold text-dark lh-sm mb-0">{{ $property->user->name ?? 'System User' }}</span>
-                                            <span class="text-muted fw-medium app-subtext">{{ $property->user->email ?? '-' }}</span>
-                                        </div>
-                                    </td>
-            
-                                    <td class="py-3">
-                                        <span class="badge rounded-2 px-2 py-1 font-monospace app-tag text-uppercase">
-                                            {{ $property->type }}
+    <!-- Properties Table Card -->
+    <div class="props-table-card shadow-sm rounded-3 bg-white border-0 overflow-hidden">
+        @if($properties->count())
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 props-table">
+                    <thead>
+                        <tr>
+                            <th class="ps-3 ps-md-4 py-3 text-uppercase">Property &amp; Location</th>
+                            <th class="py-3 text-uppercase d-none d-md-table-cell">Host Account</th>
+                            <th class="py-3 text-uppercase">Category</th>
+                            <th class="py-3 text-uppercase">Status</th>
+                            <th class="py-3 text-uppercase">Nightly Rate</th>
+                            <th class="pe-3 pe-md-4 py-3 text-end text-uppercase">Moderation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($properties as $property)
+                            @php
+                                $status = strtolower((string) ($property->status ?? 'available'));
+                                $isSuspended = $status === 'suspended';
+                                $statusClass = match ($status) {
+                                    'available' => 'is-available',
+                                    'occupied'  => 'is-occupied',
+                                    'suspended' => 'is-suspended',
+                                    default     => 'is-neutral',
+                                };
+                                $hostName = $property->user->name ?? 'System User';
+                                $hostEmail = $property->user->email ?? 'No email on file';
+                            @endphp
+
+                            <tr class="props-row">
+                                <td class="ps-3 ps-md-4 py-3">
+                                    <div class="overflow-hidden lh-sm">
+                                        <span class="props-title fw-semibold text-truncate d-block" title="{{ $property->title }}">
+                                            {{ $property->title }}
                                         </span>
-                                    </td>
-            
-                                    <td class="py-3 fw-bold text-dark">
-                                        ₱{{ number_format($property->price_per_night, 2) }}
-                                    </td>
+                                        <span class="props-address text-truncate d-block" title="{{ $property->full_address ?? '' }}">
+                                            {{ $property->full_address ?? ($property->address ?? 'Address not specified') }}
+                                        </span>
+                                        @if($isSuspended && !empty($property->suspension_note))
+                                            <span class="props-note-tag d-block text-truncate" title="{{ $property->suspension_note }}">
+                                                Note: {{ $property->suspension_note }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                </td>
 
-                                    <td class="pe-4 py-3 text-end">
-                                        <form id="status-form-{{ $property->id }}" action="{{ route('admin.properties.toggleStatus', $property->id) }}" method="POST" class="d-inline">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="hidden" name="suspension_note" id="note-input-{{ $property->id }}">
-                                            
-                                            @if($property->status === 'suspended')
-                                                <button type="button" class="btn btn-sm fw-semibold px-2 py-1 app-btn-action-primary btn-toggle-status" data-id="{{ $property->id }}" data-action="unsuspend">
-                                                    Unsuspend
-                                                </button>
-                                            @else
-                                                <button type="button" class="btn btn-sm bg-white fw-semibold px-2 py-1 text-danger app-btn-action-outline btn-toggle-status" data-id="{{ $property->id }}" data-action="suspend">
-                                                    Suspend
-                                                </button>
-                                            @endif
-                                        </form>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @else
-                <div class="text-center py-5 bg-white">
-                    <div class="py-4 mt-5">
-                        <h6 class="fw-bold mb-1 app-empty-title">No matching properties found</h6>
-                        <p class="mx-auto mb-3 app-empty-text">
-                            No items match your active search filters or category parameters.
-                        </p>
-                        @if(request('type') || request('search'))
-                            <a href="{{ route('admin.properties.index') }}" class="btn btn-sm fw-semibold px-3 app-btn-reset">
-                                Reset all filters
-                            </a>
-                        @endif
-                    </div>
-                </div>
-            @endif
-        </div>
+                                <td class="py-3 d-none d-md-table-cell">
+                                    <div class="overflow-hidden lh-sm">
+                                        <span class="props-host-name fw-semibold text-truncate d-block">
+                                            {{ $hostName }}
+                                        </span>
+                                        <span class="props-host-email text-truncate d-block">
+                                            {{ $hostEmail }}
+                                        </span>
+                                    </div>
+                                </td>
 
-        @if($properties->count() && $properties->hasPages())
-            <div class="card-footer ">
-                <div class="app-pagination">
-                    {!! $properties->links('pagination::bootstrap-5') !!}
+                                <td class="py-3">
+                                    <span class="props-type-badge rounded-2 fw-semibold text-uppercase">
+                                        {{ $property->type ?? 'Listing' }}
+                                    </span>
+                                </td>
+
+                                <td class="py-3">
+                                    <span class="props-status-badge rounded-pill fw-semibold {{ $statusClass }}">
+                                        {{ ucfirst($status) }}
+                                    </span>
+                                </td>
+
+                                <td class="py-3">
+                                    <span class="props-price fw-bold">
+                                        ₱{{ number_format((float) ($property->price_per_night ?? 0), 2) }}
+                                    </span>
+                                    <span class="props-per">/ night</span>
+                                </td>
+
+                                <td class="pe-3 pe-md-4 py-3 text-end">
+                                    <form id="status-form-{{ $property->id }}"
+                                          action="{{ route('admin.properties.toggleStatus', $property->id) }}"
+                                          method="POST"
+                                          class="d-inline">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="suspension_note" id="note-input-{{ $property->id }}">
+
+                                        @if($isSuspended)
+                                            <button type="button"
+                                                    class="btn props-btn-restore btn-sm rounded-2 px-3 py-1 fw-semibold btn-toggle-status"
+                                                    data-id="{{ $property->id }}"
+                                                    data-action="unsuspend"
+                                                    data-title="{{ $property->title }}">
+                                                Restore
+                                            </button>
+                                        @else
+                                            <button type="button"
+                                                    class="btn props-btn-suspend btn-sm rounded-2 px-3 py-1 fw-semibold btn-toggle-status"
+                                                    data-id="{{ $property->id }}"
+                                                    data-action="suspend"
+                                                    data-title="{{ $property->title }}">
+                                                Suspend
+                                            </button>
+                                        @endif
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div class="text-center py-5 px-4">
+                <div class="props-empty-badge rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-buildings fs-4"></i>
+                </div>
+                <h3 class="props-empty-title fw-bold mb-1">No matching properties found</h3>
+                <p class="props-empty-desc mx-auto mb-3">
+                    No property listings matched your active search query, category, or status filter.
+                </p>
+                @if($currentSearch !== '' || $currentType !== '' || $currentStatus !== '')
+                    <a href="{{ route('admin.properties.index') }}"
+                       class="btn props-btn-restore btn-sm rounded-3 px-3 py-2 fw-semibold text-decoration-none">
+                        Reset filters
+                    </a>
+                @endif
+            </div>
+        @endif
+
+        @if($properties->count() && method_exists($properties, 'hasPages') && $properties->hasPages())
+            <div class="props-pagination-footer px-4 py-3 border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+                <span class="props-pagination-info">
+                    Showing {{ $properties->firstItem() }}–{{ $properties->lastItem() }} of {{ number_format($properties->total()) }}
+                </span>
+                <div class="props-pagination-links">
+                    {{ $properties->links('pagination::bootstrap-5') }}
                 </div>
             </div>
         @endif
     </div>
+
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const buttons = document.querySelectorAll('.btn-toggle-status');
-        buttons.forEach(button => {
-            button.addEventListener('click', function () {
-                const propertyId = this.getAttribute('data-id');
-                const actionType = this.getAttribute('data-action');
-                const targetForm = document.getElementById(`status-form-${propertyId}`);
-                const hiddenNoteInput = document.getElementById(`note-input-${propertyId}`);
-
-                const baseDialogConfig = {
-                    background: '#ffffff',
-                    color: '#0f172a',
-                    customClass: {
-                        popup: 'rounded-2 border border-light-subtle shadow-sm p-4',
-                        title: 'fw-bold text-start p-0 m-0 fs-6 text-dark tracking-tight',
-                        htmlContainer: 'text-start text-muted m-0 mt-2 p-0 modal-text-muted',
-                        actions: 'w-100 justify-content-end gap-2 m-0 mt-4 p-0',
-                        confirmButton: 'btn btn-sm order-2 px-3 fw-semibold m-0',
-                        cancelButton: 'btn btn-light btn-sm order-1 px-3 fw-semibold border text-secondary m-0',
-                        input: 'form-control form-control-sm m-0 mt-3 rounded-1 border-light-subtle modal-text-input'
-                    },
-                    buttonsStyling: false,
-                    showCancelButton: true,
-                    cancelButtonText: 'Cancel',
-                    reverseButtons: true
-                };
-
-                if (actionType === 'unsuspend') {
-                    Swal.fire({
-                        ...baseDialogConfig,
-                        title: 'Unsuspend Property',
-                        text: 'This will restore visibility and make the property available for bookings again.',
-                        confirmButtonText: 'Restore Listing',
-                        customClass: {
-                            ...baseDialogConfig.customClass,
-                            confirmButton: 'btn btn-dark btn-sm order-2 px-3 fw-semibold m-0'
-                        }
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            targetForm.submit();
-                        }
-                    });
-                } else {
-                    Swal.fire({
-                        ...baseDialogConfig,
-                        title: 'Suspend Property Listing',
-                        text: 'Please provide a documented reason for suspending this property listing.',
-                        input: 'textarea',
-                        inputPlaceholder: 'e.g., policy violation, maintenance, or irregular activities...',
-                        confirmButtonText: 'Suspend Listing',
-                        customClass: {
-                            ...baseDialogConfig.customClass,
-                            confirmButton: 'btn btn-danger btn-sm order-2 px-3 fw-semibold m-0'
-                        },
-                        preConfirm: (inputValue) => {
-                            if (!inputValue || inputValue.trim() === '') {
-                                Swal.showValidationMessage('A suspension note is required.');
-                                const validationMsg = document.querySelector('.swal2-validation-message');
-                                if (validationMsg) {
-                                    validationMsg.style.fontSize = '12px';
-                                    validationMsg.style.background = '#fef2f2';
-                                    validationMsg.style.color = '#991b1b';
-                                    validationMsg.style.border = '1px solid #fee2e2';
-                                    validationMsg.style.padding = '8px 12px';
-                                    validationMsg.style.borderRadius = '4px';
-                                    validationMsg.style.marginTop = '10px';
-                                }
-                                return false;
-                            }
-                            return inputValue;
-                        }
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            hiddenNoteInput.value = result.value;
-                            targetForm.submit();
-                        }
-                    });
-                }
-            });
-        });
-    });
-</script>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('script/admin/property-status.js') }}"></script>
+@endpush
