@@ -26,6 +26,12 @@
     border-bottom: none;
 }
 
+.props-row,
+.props-row td {
+    border: none !important;
+    transition: background-color 0.14s ease;
+}
+
 .props-row:hover {
     background-color: #f9fcfa;
 }

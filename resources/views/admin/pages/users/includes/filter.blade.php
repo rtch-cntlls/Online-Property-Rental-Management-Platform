@@ -88,7 +88,7 @@
                         aria-expanded="false">
                     <span class="d-inline-flex align-items-center gap-2">
                         <i class="bi bi-funnel users-filter-icon"></i>
-                        <span class="fw-semibold small">{{ $roleLabel }}</span>
+                        <span class="fw-semibold">{{ $roleLabel }}</span>
                         @if($currentRole)
                             <span class="users-active-dot" aria-hidden="true"></span>
                         @endif
@@ -143,7 +143,7 @@
                         aria-expanded="false">
                     <span class="d-inline-flex align-items-center gap-2">
                         <i class="bi bi-sort-down users-filter-icon"></i>
-                        <span class="fw-semibold small">{{ $sortLabel }}</span>
+                        <span class="fw-semibold">{{ $sortLabel }}</span>
                         @if($currentSort !== 'newest')
                             <span class="users-active-dot" aria-hidden="true"></span>
                         @endif

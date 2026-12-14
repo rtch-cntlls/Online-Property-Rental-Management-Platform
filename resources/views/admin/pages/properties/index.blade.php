@@ -32,48 +32,7 @@
     </div>
 
     <!-- Summary KPI Cards -->
-    @if(!empty($cards))
-        <div class="row g-3 mb-4">
-            @foreach($cards as $card)
-                @php
-                    $isPositive = (bool) ($card['trend_is_up'] ?? true);
-                    $badgeTone = $isPositive ? 'is-up' : 'is-down';
-                    $prefix = $isPositive ? 'Up ' : 'Down ';
-                @endphp
-
-                <div class="col-6 col-md-3 d-flex">
-                    <article class="dash-kpi-card rounded-4 bg-white border px-4 py-3 w-100 d-flex flex-column justify-content-between">
-                        <div class="d-flex align-items-center justify-content-between gap-2 pb-2 dash-kpi-top">
-                            <span class="dash-kpi-label text-uppercase fw-bold">
-                                {{ $card['title'] }}
-                            </span>
-                            <span class="dash-kpi-dot {{ $badgeTone }}" aria-hidden="true"></span>
-                        </div>
-
-                        <div>
-                            <div class="fs-3 fw-bold">
-                                {{ $card['value'] }}
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center justify-content-between gap-2 pt-2 dash-kpi-bottom">
-                            @if(!empty($card['subtext']))
-                                <span class="dash-kpi-subtext">
-                                    {{ $card['subtext'] }}
-                                </span>
-                            @endif
-
-                            @if(!empty($card['trend']))
-                                <span class="dash-kpi-trend rounded-pill fw-semibold {{ $badgeTone }}">
-                                    {{ $prefix }}{{ $card['trend'] }}
-                                </span>
-                            @endif
-                        </div>
-                    </article>
-                </div>
-            @endforeach
-        </div>
-    @endif
+    <x-cards :cards="$cards ?? []" />
 
     <!-- Search & Filter Bar -->
     @include('admin.pages.properties.includes.filter')
@@ -82,7 +41,7 @@
     <div class="props-table-card shadow-sm rounded-3 bg-white border-0 overflow-hidden">
         @if($properties->count())
             <div class="table-responsive">
-                <table class="table align-middle mb-0 props-table">
+                <table class="table table-borderless align-middle mb-0 props-table">
                     <thead>
                         <tr>
                             <th class="ps-3 ps-md-4 py-3 text-uppercase">Property &amp; Location</th>
@@ -109,7 +68,7 @@
                             @endphp
 
                             <tr class="props-row">
-                                <td class="ps-3 ps-md-4 py-3">
+                                <td class="ps-3 ps-md-4 py-2">
                                     <div class="overflow-hidden lh-sm">
                                         <span class="props-title fw-semibold text-truncate d-block" title="{{ $property->title }}">
                                             {{ $property->title }}
@@ -125,7 +84,7 @@
                                     </div>
                                 </td>
 
-                                <td class="py-3 d-none d-md-table-cell">
+                                <td class="py-2 d-none d-md-table-cell">
                                     <div class="overflow-hidden lh-sm">
                                         <span class="props-host-name fw-semibold text-truncate d-block">
                                             {{ $hostName }}
@@ -136,26 +95,26 @@
                                     </div>
                                 </td>
 
-                                <td class="py-3">
+                                <td class="py-2">
                                     <span class="props-type-badge rounded-2 fw-semibold text-uppercase">
                                         {{ $property->type ?? 'Listing' }}
                                     </span>
                                 </td>
 
-                                <td class="py-3">
+                                <td class="py-2">
                                     <span class="props-status-badge rounded-pill fw-semibold {{ $statusClass }}">
                                         {{ ucfirst($status) }}
                                     </span>
                                 </td>
 
-                                <td class="py-3">
+                                <td class="py-2">
                                     <span class="props-price fw-bold">
                                         ₱{{ number_format((float) ($property->price_per_night ?? 0), 2) }}
                                     </span>
                                     <span class="props-per">/ night</span>
                                 </td>
 
-                                <td class="pe-3 pe-md-4 py-3 text-end">
+                                <td class="pe-3 pe-md-4 py-2 text-end">
                                     <form id="status-form-{{ $property->id }}"
                                           action="{{ route('admin.properties.toggleStatus', $property->id) }}"
                                           method="POST"

@@ -61,7 +61,7 @@
                                     <p class="host-upgrade-step-desc text-brand-muted mb-0">Use details that match your valid government ID.</p>
                                 </div>
 
-                                <div class="mb-3.5">
+                                <div class="mb-3">
                                     <label for="full_name" class="form-label host-upgrade-label fw-semibold text-brand-ink">Full Legal Name</label>
                                     <div class="host-upgrade-field-group d-flex align-items-center rounded-3 border px-3">
                                         <i class="bi bi-person host-upgrade-field-icon me-2"></i>
@@ -82,7 +82,7 @@
                                     @enderror
                                 </div>
 
-                                <div class="mb-3.5">
+                                <div class="mb-3">
                                     <label for="phone" class="form-label host-upgrade-label fw-semibold text-brand-ink">Phone Number</label>
                                     <div class="host-upgrade-field-group d-flex align-items-center rounded-3 border px-3">
                                         <i class="bi bi-telephone host-upgrade-field-icon me-2"></i>
@@ -104,7 +104,7 @@
                                     @enderror
                                 </div>
 
-                                <div class="row g-3 mb-3.5">
+                                <div class="row g-3 mb-3">
                                     <div class="col-md-6">
                                         <label for="birthday" class="form-label host-upgrade-label fw-semibold text-brand-ink">Date of Birth</label>
                                         <div class="host-upgrade-field-group d-flex align-items-center rounded-3 border px-3">
@@ -177,7 +177,7 @@
                                     <p class="host-upgrade-step-desc text-brand-muted mb-0">Upload a clear copy of a valid government-issued ID.</p>
                                 </div>
 
-                                <div class="mb-3.5">
+                                <div class="mb-3">
                                     <label for="id_type" class="form-label host-upgrade-label fw-semibold text-brand-ink">Issuing Government Document Type</label>
                                     <div class="host-upgrade-field-group d-flex align-items-center rounded-3 border px-3">
                                         <i class="bi bi-card-heading host-upgrade-field-icon me-2"></i>
@@ -197,7 +197,7 @@
                                     </div>
                                 </div>
 
-                                <div class="mb-3.5">
+                                <div class="mb-3">
                                     <label for="id_number" class="form-label host-upgrade-label fw-semibold text-brand-ink">Unique ID Reference Number</label>
                                     <div class="host-upgrade-field-group d-flex align-items-center rounded-3 border px-3">
                                         <i class="bi bi-hash host-upgrade-field-icon me-2"></i>
@@ -248,7 +248,7 @@
                                     <p class="host-upgrade-step-desc text-brand-muted mb-0">Add an optional host bio and confirm your agreement before submitting.</p>
                                 </div>
 
-                                <div class="mb-3.5">
+                                <div class="mb-3">
                                     <label for="host_bio" class="form-label host-upgrade-label fw-semibold text-brand-ink">
                                         Public Host Biography <span class="text-brand-muted fw-normal">(optional)</span>
                                     </label>
@@ -262,7 +262,7 @@
                                 </div>
 
                                 <div class="host-upgrade-terms-box rounded-3 border p-3 mb-4">
-                                    <div class="form-check d-flex align-items-start gap-2.5 mb-0">
+                                    <div class="form-check d-flex align-items-start gap-2 mb-0">
                                         <input type="checkbox"
                                                class="form-check-input host-upgrade-checkbox mt-1 flex-shrink-0"
                                                id="agreement"

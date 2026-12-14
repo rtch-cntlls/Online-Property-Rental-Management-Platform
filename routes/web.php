@@ -97,6 +97,8 @@ Route::prefix('admin')->group(function () {
         Route::post('hosts/{id}/approve', [HostController::class, 'approve'])->name('admin.hosts.approve');
         Route::post('hosts/{id}/reject', [HostController::class, 'reject'])->name('admin.hosts.reject');
         Route::get('hosts/{id}', [HostController::class, 'show'])->name('admin.hosts.show');
+        Route::get('/hosts/export/csv', [HostController::class, 'exportCsv'])->name('admin.hosts.export.csv');
+        Route::get('/hosts/export/pdf', [HostController::class, 'exportPdf'])->name('admin.hosts.export.pdf');
 
         Route::get('properties', [PropertyController::class, 'index'])->name('admin.properties.index');
         Route::patch('properties/{id}/toggle-status', [PropertyController::class, 'toggleStatus'])->name('admin.properties.toggleStatus');

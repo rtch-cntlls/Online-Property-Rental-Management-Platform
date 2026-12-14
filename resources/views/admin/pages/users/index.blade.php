@@ -37,13 +37,13 @@
 
         <div class="d-flex align-items-center gap-2 flex-shrink-0">
             <a href="{{ route('admin.users.export.csv', $exportParams) }}"
-            class="btn users-export-btn btn-sm rounded-3 px-3 py-2 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+               class="btn users-export-btn btn-sm rounded-3 px-3 py-2 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
                 <i class="bi bi-filetype-csv"></i>
                 <span>Export CSV</span>
             </a>
 
             <a href="{{ route('admin.users.export.pdf', $exportParams) }}"
-            class="btn users-export-btn btn-sm is-primary rounded-3 px-3 py-2 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+               class="btn users-export-btn btn-sm is-primary rounded-3 px-3 py-2 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
                 <i class="bi bi-filetype-pdf"></i>
                 <span>Export PDF</span>
             </a>
@@ -57,7 +57,7 @@
     <div class="users-table-card shadow-sm rounded-3 bg-white border-0 overflow-hidden">
         @if($users->count())
             <div class="table-responsive">
-                <table class="table align-middle mb-0 users-table">
+                <table class="table table-borderless align-middle mb-0 users-table">
                     <thead>
                         <tr>
                             <th class="ps-3 ps-md-4 py-3 text-uppercase">User Profile</th>
@@ -65,7 +65,7 @@
                             <th class="py-3 text-uppercase d-none d-md-table-cell">Verification</th>
                             <th class="py-3 text-uppercase d-none d-lg-table-cell">Authentication</th>
                             <th class="py-3 text-uppercase d-none d-lg-table-cell">Joined</th>
-                            <th class="pe-3 pe-md-4 py-3 text-end text-uppercase">Actions</th>
+                            <th class="pe-3 pe-md-4 py-3 text-end text-uppercase"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -83,7 +83,7 @@
                             @endphp
 
                             <tr class="users-row">
-                                <td class="ps-3 ps-md-4 py-3">
+                                <td class="ps-3 ps-md-4 py-2">
                                     <div class="d-flex align-items-center gap-3">
                                         @if($avatarUrl)
                                             <img src="{{ $avatarUrl }}"
@@ -108,13 +108,13 @@
                                     </div>
                                 </td>
 
-                                <td class="py-3">
+                                <td class="py-2">
                                     <span class="users-role-badge rounded-pill fw-semibold {{ $isHost ? 'is-host' : 'is-user' }}">
                                         {{ $isHost ? 'Host Account' : 'Standard User' }}
                                     </span>
                                 </td>
 
-                                <td class="py-3 d-none d-md-table-cell">
+                                <td class="py-2 d-none d-md-table-cell">
                                     @if($isVerified)
                                         <span class="users-status-pill is-verified rounded-pill fw-semibold d-inline-flex align-items-center gap-1">
                                             <span class="users-dot is-verified"></span>
@@ -128,7 +128,7 @@
                                     @endif
                                 </td>
 
-                                <td class="py-3 d-none d-lg-table-cell">
+                                <td class="py-2 d-none d-lg-table-cell">
                                     @if(!empty($user->google_id))
                                         <span class="users-auth-pill rounded-2 fw-semibold d-inline-flex align-items-center gap-1">
                                             <i class="bi bi-google"></i>
@@ -142,13 +142,13 @@
                                     @endif
                                 </td>
 
-                                <td class="py-3 d-none d-lg-table-cell">
+                                <td class="py-2 d-none d-lg-table-cell">
                                     <span class="users-date">
                                         {{ optional($user->created_at)->format('M d, Y') ?? '—' }}
                                     </span>
                                 </td>
 
-                                <td class="pe-3 pe-md-4 py-3 text-end">
+                                <td class="pe-3 pe-md-4 py-2 text-end">
                                     <div class="d-inline-flex align-items-center gap-1">
                                         <button type="button"
                                                 class="btn users-action-btn rounded-2 px-2 py-1 fw-semibold d-md-none"
@@ -166,7 +166,7 @@
                                             </a>
                                         @else
                                             <span class="users-id-tag fw-medium">
-                                                #{{ $user->id }}
+                                                --
                                             </span>
                                         @endif
                                     </div>
@@ -175,9 +175,9 @@
 
                             <!-- Mobile Expandable Row -->
                             <tr class="d-md-none users-collapse-row">
-                                <td colspan="4" class="p-0 border-0">
+                                <td colspan="4" class="p-0">
                                     <div class="collapse" id="user-details-{{ $user->id }}">
-                                        <div class="p-3 users-collapse-body border-top">
+                                        <div class="p-3 users-collapse-body">
                                             <div class="row g-2">
                                                 <div class="col-6">
                                                     <span class="users-detail-label text-uppercase fw-bold d-block mb-1">Verification</span>

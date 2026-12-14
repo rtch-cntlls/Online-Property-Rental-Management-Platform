@@ -80,9 +80,8 @@
     border-color: var(--admin-primary-hover, #154b34);
 }
 
-users-export-btn
 .users-filter-btn {
-    font-size: 0.84rem;
+     font-size: 0.8rem;
     color: var(--admin-ink, #13211b);
     background-color: #ffffff;
     border: 1px solid var(--admin-border, #dce5e0);
@@ -164,6 +163,12 @@ users-export-btn
 
 .users-row:last-child {
     border-bottom: none;
+}
+
+.users-row,
+.users-row td {
+    border: none !important;
+    transition: background-color 0.14s ease;
 }
 
 .users-row:hover {

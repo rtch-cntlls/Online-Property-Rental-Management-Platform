@@ -7,48 +7,44 @@ use App\Mail\HostApprovedMail;
 use App\Models\HostProfile;
 use App\Models\Property;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 class HostController extends Controller
 {
     private const ALLOWED_STATUSES = ['pending', 'approved', 'rejected'];
+    private const ALLOWED_SORTS = [
+        'newest',
+        'oldest',
+        'name_asc',
+        'name_desc',
+        'most_properties',
+    ];
+    private const PER_PAGE = 10;
+    private const MAX_PDF_ROWS = 500;
 
     public function index(Request $request): View|RedirectResponse
     {
         try {
-            $status = $request->query('status');
-            $search = trim((string) $request->query('search', ''));
+            [$status, $search, $sort] = $this->normalizeHostFilters($request);
+            $query = $this->buildFilteredHostsQuery($status, $search, $sort);
 
-            if (!in_array($status, self::ALLOWED_STATUSES, true)) {
-                $status = null;
-            }
-
-            $hosts = User::with(['hostProfile'])
-                ->withCount('properties')
-                ->whereHas('hostProfile', function ($query) use ($status) {
-                    if ($status !== null) {
-                        $query->where('status', $status);
-                    }
-                })
-                ->when($search !== '', function ($query) use ($search) {
-                    $escaped = addcslashes($search, '%_\\');
-                    $query->where(function ($q) use ($escaped) {
-                        $q->where('name', 'like', "%{$escaped}%")
-                          ->orWhere('email', 'like', "%{$escaped}%");
-                    });
-                })
-                ->latest()
-                ->paginate(10)
+            $hosts = $query
+                ->paginate(self::PER_PAGE)
                 ->withQueryString();
 
             $now = Carbon::now();
@@ -85,45 +81,45 @@ class HostController extends Controller
 
             $cards = [
                 [
-                    'title'        => 'Approved Hosts',
-                    'value'        => number_format($approvedTotal),
-                    'icon'         => 'bi-person-check',
-                    'trend'        => abs($approvedGrowth) . '% vs last mo',
-                    'trend_is_up'  => $approvedGrowth >= 0,
-                    'subtext'      => "{$approvedCurrent} verified this month",
+                    'title'       => 'Approved Hosts',
+                    'value'       => number_format($approvedTotal),
+                    'trend'       => abs($approvedGrowth) . '% vs last mo',
+                    'trend_is_up' => $approvedGrowth >= 0,
+                    'subtext'     => "{$approvedCurrent} verified this month",
                 ],
                 [
-                    'title'        => 'Pending Review',
-                    'value'        => number_format($pendingTotal),
-                    'icon'         => 'bi-hourglass-split',
-                    'trend'        => abs($pendingGrowth) . '% vs last mo',
-                    'trend_is_up'  => $pendingGrowth <= 0,
-                    'subtext'      => "{$pendingCurrent} new applications this month",
+                    'title'       => 'Pending Review',
+                    'value'       => number_format($pendingTotal),
+                    'trend'       => abs($pendingGrowth) . '% vs last mo',
+                    'trend_is_up' => $pendingGrowth <= 0,
+                    'subtext'     => "{$pendingCurrent} new this month",
                 ],
                 [
-                    'title'        => 'Rejected',
-                    'value'        => number_format($rejectedTotal),
-                    'icon'         => 'bi-person-x',
-                    'trend'        => abs($rejectedGrowth) . '% vs last mo',
-                    'trend_is_up'  => $rejectedGrowth <= 0,
-                    'subtext'      => "{$rejectedCurrent} declined this month",
+                    'title'       => 'Rejected',
+                    'value'       => number_format($rejectedTotal),
+                    'trend'       => abs($rejectedGrowth) . '% vs last mo',
+                    'trend_is_up' => $rejectedGrowth <= 0,
+                    'subtext'     => "{$rejectedCurrent} declined this month",
                 ],
             ];
 
-            return view('admin.pages.hosts.index', compact('hosts', 'status', 'search', 'cards'));
+            return view('admin.pages.hosts.index', compact('hosts', 'status', 'search', 'sort', 'cards'));
         } catch (QueryException $e) {
             Log::error('Database error loading hosts directory in admin.', [
+                'admin_id' => Auth::guard('admin')->id(),
                 'error' => $e->getMessage(),
             ]);
 
             return view('admin.pages.hosts.index', [
-                'hosts' => new LengthAwarePaginator([], 0, 10),
+                'hosts' => new LengthAwarePaginator([], 0, self::PER_PAGE),
                 'status' => null,
                 'search' => '',
+                'sort' => 'newest',
                 'cards' => [],
             ])->with('error', 'Unable to load host records right now. Please try again shortly.');
         } catch (Throwable $e) {
             Log::critical('Unexpected error loading hosts directory in admin.', [
+                'admin_id' => Auth::guard('admin')->id(),
                 'error' => $e->getMessage(),
             ]);
 
@@ -133,6 +129,191 @@ class HostController extends Controller
         }
     }
 
+    public function exportCsv(Request $request): StreamedResponse|RedirectResponse
+    {
+        try {
+            [$status, $search, $sort] = $this->normalizeHostFilters($request);
+            $query = $this->buildFilteredHostsQuery($status, $search, $sort);
+            $filename = 'hosts-directory-' . now()->format('Y-m-d-His') . '.csv';
+
+            Log::info('Admin exported hosts directory to CSV.', [
+                'admin_id' => Auth::guard('admin')->id(),
+                'status' => $status,
+                'sort' => $sort,
+                'has_search' => $search !== '',
+            ]);
+
+            return response()->streamDownload(function () use ($query): void {
+                $handle = fopen('php://output', 'w');
+                if ($handle === false) {
+                    return;
+                }
+
+                fwrite($handle, "\xEF\xBB\xBF");
+
+                fputcsv($handle, [
+                    'Host ID',
+                    'Name',
+                    'Email',
+                    'Phone',
+                    'Application Status',
+                    'Properties Count',
+                    'Applied Date',
+                ]);
+
+                $query->chunkById(200, function ($hosts) use ($handle): void {
+                    foreach ($hosts as $host) {
+                        $profile = $host->hostProfile;
+                        $displayName = $profile->full_name ?? $host->name ?? '';
+
+                        fputcsv($handle, [
+                            $host->id,
+                            $this->neutralizeCsvValue((string) $displayName),
+                            $this->neutralizeCsvValue((string) $host->email),
+                            $this->neutralizeCsvValue((string) ($profile->phone ?? '')),
+                            ucfirst((string) ($profile->status ?? 'pending')),
+                            (int) ($host->properties_count ?? 0),
+                            optional($host->created_at)->format('Y-m-d H:i:s') ?? '',
+                        ]);
+                    }
+                }, 'users.id', 'id');
+
+                fclose($handle);
+            }, $filename, [
+                'Content-Type' => 'text/csv; charset=UTF-8',
+                'Cache-Control' => 'no-store, no-cache',
+            ]);
+        } catch (QueryException $e) {
+            Log::error('Database error exporting hosts CSV in admin.', [
+                'admin_id' => Auth::guard('admin')->id(),
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->route('admin.hosts.index', $request->only(['search', 'status', 'sort']))
+                ->with('error', 'Unable to export host CSV due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error exporting hosts CSV in admin.', [
+                'admin_id' => Auth::guard('admin')->id(),
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->route('admin.hosts.index', $request->only(['search', 'status', 'sort']))
+                ->with('error', 'Something went wrong while generating the host CSV export.');
+        }
+    }
+
+    public function exportPdf(Request $request): Response|RedirectResponse
+    {
+        try {
+            [$status, $search, $sort] = $this->normalizeHostFilters($request);
+            $query = $this->buildFilteredHostsQuery($status, $search, $sort);
+
+            $totalMatched = (clone $query)->count();
+            $hosts = (clone $query)
+                ->limit(self::MAX_PDF_ROWS)
+                ->get();
+
+            $filename = 'hosts-directory-' . now()->format('Y-m-d-His') . '.pdf';
+
+            Log::info('Admin exported hosts directory to PDF.', [
+                'admin_id' => Auth::guard('admin')->id(),
+                'status' => $status,
+                'sort' => $sort,
+                'exported_rows' => $hosts->count(),
+                'total_matched' => $totalMatched,
+            ]);
+
+            $pdf = Pdf::loadView('admin.pages.hosts.exports.pdf', [
+                'hosts' => $hosts,
+                'status' => $status,
+                'search' => $search,
+                'sort' => $sort,
+                'totalMatched' => $totalMatched,
+                'maxRows' => self::MAX_PDF_ROWS,
+                'generatedAt' => now(),
+            ])->setPaper('a4', 'landscape');
+
+            return $pdf->download($filename);
+        } catch (QueryException $e) {
+            Log::error('Database error exporting hosts PDF in admin.', [
+                'admin_id' => Auth::guard('admin')->id(),
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->route('admin.hosts.index', $request->only(['search', 'status', 'sort']))
+                ->with('error', 'Unable to export host PDF due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error exporting hosts PDF in admin.', [
+                'admin_id' => Auth::guard('admin')->id(),
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->route('admin.hosts.index', $request->only(['search', 'status', 'sort']))
+                ->with('error', 'Something went wrong while generating the host PDF export.');
+        }
+    }
+
+    /**
+     * @return array{0: ?string, 1: string, 2: string}
+     */
+    private function normalizeHostFilters(Request $request): array
+    {
+        $status = $request->query('status');
+        $search = trim((string) $request->query('search', ''));
+        $sort = $request->query('sort', 'newest');
+
+        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+            $status = null;
+        }
+
+        if (!in_array($sort, self::ALLOWED_SORTS, true)) {
+            $sort = 'newest';
+        }
+
+        return [$status, $search, $sort];
+    }
+
+    private function buildFilteredHostsQuery(?string $status, string $search, string $sort): Builder
+    {
+        $query = User::with(['hostProfile'])
+            ->withCount('properties')
+            ->whereHas('hostProfile', function ($q) use ($status) {
+                if ($status !== null) {
+                    $q->where('status', $status);
+                }
+            })
+            ->when($search !== '', function ($q) use ($search) {
+                $escaped = addcslashes($search, '%_\\');
+                $q->where(function ($sub) use ($escaped, $search) {
+                    $sub->where('name', 'like', "%{$escaped}%")
+                        ->orWhere('email', 'like', "%{$escaped}%");
+
+                    if (ctype_digit($search)) {
+                        $sub->orWhere('id', (int) $search);
+                    }
+                });
+            });
+
+        $this->applySort($query, $sort);
+
+        return $query;
+    }
+
+    private function applySort(Builder $query, string $sort): void
+    {
+        match ($sort) {
+            'oldest'          => $query->orderBy('created_at', 'asc')->orderBy('id', 'asc'),
+            'name_asc'        => $query->orderBy('name', 'asc')->orderBy('id', 'asc'),
+            'name_desc'       => $query->orderBy('name', 'desc')->orderBy('id', 'desc'),
+            'most_properties' => $query->orderByDesc('properties_count')->orderByDesc('created_at'),
+            default           => $query->latest('created_at')->orderByDesc('id'),
+        };
+    }
+
     private function calculateGrowthRate(int|float $current, int|float $previous): float
     {
         if ($previous == 0) {
@@ -140,6 +321,16 @@ class HostController extends Controller
         }
 
         return round((($current - $previous) / $previous) * 100, 1);
+    }
+
+    private function neutralizeCsvValue(string $value): string
+    {
+        $trimmed = ltrim($value);
+        if ($trimmed !== '' && in_array($trimmed[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $value;
+        }
+
+        return $value;
     }
 
     public function show($id): View|RedirectResponse

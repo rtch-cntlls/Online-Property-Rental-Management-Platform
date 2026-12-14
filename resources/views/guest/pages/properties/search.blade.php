@@ -27,11 +27,11 @@
 
             <div class="d-flex flex-wrap align-items-center gap-2">
                 @if($hasActiveFilters)
-                    <a href="{{ route('guest.properties.index') }}" class="btn btn-brand-outline btn-sm rounded-pill px-3 py-1.5 fw-semibold">
+                    <a href="{{ route('guest.properties.index') }}" class="btn btn-brand-outline btn-sm rounded-pill px-3 py-1 fw-semibold">
                         Clear Filters
                     </a>
                 @endif
-                <a href="{{ route('guest.landing') }}#searchLocation" class="btn btn-brand-primary btn-sm rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                <a href="{{ route('guest.landing') }}#searchLocation" class="btn btn-brand-primary btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
                     <i class="bi bi-sliders2"></i>
                     <span>Refine Search</span>
                 </a>

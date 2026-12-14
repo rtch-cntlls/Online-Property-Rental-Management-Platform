@@ -1,27 +1,44 @@
 @props(['cards' => []])
 
-<div class="row g-2 g-sm-3 g-xl-4">
-    @foreach($cards as $card)
-        <div class="col-6 col-xl-4 mb-md-5 mb-0">
-            <div class="card border-0 mt-md-3 mt-0 rounded-4 p-2 px-md-4 px-3 position-relative overflow-hidden h-100 shadow-sm">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-uppercase text-truncate app-metric-title text-dark">{{ $card['title'] }}</span>
-                    <div class="rounded-2 p-1 p-sm-2 text-dark fs-5">
-                        <i class="bi {{ $card['icon'] }}"></i>
-                    </div>
+@if(!empty($cards))
+        <div class="row g-3 mb-4">
+            @foreach($cards as $card)
+                @php
+                    $isPositive = (bool) ($card['trend_is_up'] ?? true);
+                    $badgeTone = $isPositive ? 'is-up' : 'is-down';
+                    $prefix = $isPositive ? 'Up ' : 'Down ';
+                @endphp
+
+                <div class="col-6 col-md-3 d-flex">
+                    <article class="dash-kpi-card rounded-3 bg-white border border-light shadow-sm px-4 py-3 w-100 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between gap-2 pb-2 dash-kpi-top">
+                            <span class="dash-kpi-label text-uppercase fw-bold">
+                                {{ $card['title'] }}
+                            </span>
+                            <span class="dash-kpi-dot {{ $badgeTone }}" aria-hidden="true"></span>
+                        </div>
+
+                        <div>
+                            <div class="fs-3 fw-bold">
+                                {{ $card['value'] }}
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between gap-2 pt-2 dash-kpi-bottom">
+                            @if(!empty($card['subtext']))
+                                <span class="dash-kpi-subtext">
+                                    {{ $card['subtext'] }}
+                                </span>
+                            @endif
+
+                            @if(!empty($card['trend']))
+                                <span class="dash-kpi-trend rounded-pill fw-semibold {{ $badgeTone }}">
+                                    {{ $prefix }}{{ $card['trend'] }}
+                                </span>
+                            @endif
+                        </div>
+                    </article>
                 </div>
-                
-                <div class="d-flex flex-wrap align-items-baseline gap-1 gap-sm-2">
-                    <h4 class="fw-bold mb-0 text-dark">{{ $card['value'] }}</h4>
-                    <span class="badge rounded-pill fw-semibold app-growth-badge {{ $card['growth_class'] }}">
-                        <i class="bi {{ $card['growth_icon'] }}"></i>
-                        {{ $card['growth'] }}%
-                    </span>
-                    <div class="mt-1 mt-sm-2 text-muted app-metric-subtext small">
-                        vs last month
-                    </div>
-                </div>
-            </div>
+            @endforeach
         </div>
-    @endforeach
-</div>
+    @endif

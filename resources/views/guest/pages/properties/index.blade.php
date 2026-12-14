@@ -55,7 +55,7 @@
                         <a href="{{ route('guest.property.show', $property->id) }}" class="text-decoration-none properties-card-link d-block h-100">
                             <article class="properties-card h-100 d-flex flex-column">
 
-                                <div class="properties-media-box position-relative overflow-hidden rounded-3 border mb-2.5">
+                                <div class="properties-media-box position-relative overflow-hidden rounded-3 border mb-2">
                                     @if($imageUrl)
                                         <img src="{{ asset($imageUrl) }}"
                                              class="w-100 h-100 object-fit-cover properties-card-img"
@@ -68,13 +68,13 @@
                                     @endif
 
                                     @if($isNew)
-                                        <span class="properties-new-badge position-absolute top-0 start-0 m-2.5 rounded-pill fw-semibold">
+                                        <span class="properties-new-badge position-absolute top-0 start-0 m-2 rounded-pill fw-semibold">
                                             New
                                         </span>
                                     @endif
                                 </div>
 
-                                <div class="properties-card-body pt-0.5">
+                                <div class="properties-card-body pt-0">
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <h2 class="properties-location fw-bold text-brand-ink text-truncate mb-0"
                                             title="{{ $locationLabel }}">
@@ -92,7 +92,7 @@
                                         </span>
                                     </div>
 
-                                    <p class="properties-meta text-brand-muted text-truncate mb-1.5">
+                                    <p class="properties-meta text-brand-muted text-truncate mb-1">
                                         {{ ucfirst($property->type ?? 'Residence') }} · {{ $bedroomCount }} {{ \Illuminate\Support\Str::plural('bed', $bedroomCount) }}
                                     </p>
 
