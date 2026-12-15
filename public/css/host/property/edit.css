@@ -1,0 +1,155 @@
+/* Edit Listing Details Modal */
+.host-edit-modal-header,
+.host-edit-modal-footer {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-edit-modal-header .modal-title {
+    font-size: 0.96rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-edit-modal-sub {
+    font-size: 0.75rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-edit-modal-body {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-edit-section-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-edit-label {
+    font-size: 0.74rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-edit-mini-label {
+    font-size: 0.68rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-edit-input {
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-edit-input:focus {
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446);
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15);
+}
+
+.host-edit-textarea {
+    min-height: 82px;
+    resize: vertical;
+}
+
+.host-edit-addon {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-edit-cover-box,
+.host-edit-upload-box {
+    height: 74px;
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-edit-cover-tag {
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    padding: 2px 0;
+    color: #ffffff;
+    background-color: rgba(19, 33, 27, 0.78);
+}
+
+.host-edit-no-cover {
+    font-size: 0.68rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-edit-upload-box {
+    border: 1.5px dashed #c6ddd1;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-edit-upload-box:hover {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.host-edit-upload-box i {
+    font-size: 1.1rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-edit-upload-title {
+    font-size: 0.72rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-edit-upload-hint {
+    font-size: 0.64rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-edit-file-input {
+    cursor: pointer;
+    z-index: 2;
+}
+
+.host-edit-currency-group {
+    width: 135px;
+}
+
+.host-edit-matrix-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-edit-matrix-input {
+    font-size: 1.05rem;
+    color: var(--admin-ink, #13211b);
+    box-shadow: none !important;
+}
+
+.host-edit-matrix-input:focus {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-edit-cancel-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-edit-cancel-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #eef2f0;
+}
+
+.host-edit-save-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-edit-save-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+

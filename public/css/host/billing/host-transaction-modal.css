@@ -1,0 +1,137 @@
+.host-tx-header,
+.host-tx-footer {
+    background-color: var(--brand-surface, #f8faf9);
+}
+
+.host-tx-header .modal-title {
+    font-size: 0.96rem;
+    letter-spacing: -0.015em;
+    color: var(--brand-ink, #13211b);
+}
+
+.host-tx-subtitle {
+    font-size: 0.74rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.host-tx-summary-col {
+    background-color: var(--brand-surface, #f8faf9);
+    border-color: #e6ede9 !important;
+}
+
+.host-tx-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--brand-primary, #1d6446);
+}
+
+.host-tx-payout {
+    font-size: 1.55rem;
+    letter-spacing: -0.03em;
+    color: var(--brand-primary, #1d6446);
+}
+
+.host-tx-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.host-tx-gross {
+    font-size: 0.86rem;
+    color: var(--brand-ink, #13211b);
+}
+
+/* Settlement Badges */
+.host-tx-badge {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.65rem;
+}
+
+.host-tx-badge-paid {
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-tx-badge-pending {
+    color: #85580b;
+    background-color: #fef8eb;
+    border: 1px solid #f5dfa8;
+}
+
+.host-tx-badge-cancelled {
+    color: #9b2c2c;
+    background-color: #fdf2f2;
+    border: 1px solid #f5c6c6;
+}
+
+/* Right Column Audit Fields */
+.host-tx-ref {
+    font-size: 0.78rem;
+    color: var(--brand-ink, #13211b);
+    background-color: var(--brand-surface, #f4f7f5);
+    border: 1px solid #dce5e0;
+}
+
+.host-tx-empty {
+    font-size: 0.78rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.host-tx-value {
+    font-size: 0.84rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.host-tx-subvalue {
+    font-size: 0.76rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.host-tx-icon {
+    color: var(--brand-primary, #1d6446);
+}
+
+.host-tx-channel {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+}
+
+.host-tx-channel-gcash {
+    color: #15589c;
+    background-color: #eef6fd;
+    border: 1px solid #c6def6;
+}
+
+.host-tx-channel-maya {
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-tx-channel-none {
+    color: var(--brand-muted, #5c6f66);
+    background-color: var(--brand-surface, #f4f7f5);
+    border: 1px solid #dce5e0;
+}
+
+.host-tx-close-btn {
+    font-size: 0.8rem;
+    color: var(--brand-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--brand-border, #dce5e0);
+}
+
+.host-tx-close-btn:hover {
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border-color: #c3d9ce;
+}
+
+@media (max-width: 767.98px) {
+    .host-tx-summary-col {
+        border-end: 0 !important;
+        border-bottom: 1px solid #e6ede9 !important;
+    }
+}

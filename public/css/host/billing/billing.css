@@ -1,0 +1,406 @@
+/* Host Billing Transactions (Inherits tokens from host/layout.css) */
+.host-billing-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-billing-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-export-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    border-color: var(--admin-border, #dce5e0) !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.host-export-btn:hover {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1) !important;
+}
+
+.host-export-btn i {
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Table */
+.host-col-guest {
+    width: 28%;
+}
+
+.host-col-property {
+    width: 28%;
+}
+
+.host-col-share {
+    width: 16%;
+}
+
+.host-col-status {
+    width: 14%;
+}
+
+.host-col-actions {
+    width: 14%;
+}
+
+.host-billing-table {
+    white-space: nowrap;
+}
+
+.host-billing-table thead th {
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink-muted, #52635b);
+    border-bottom: 1px solid var(--admin-border, #dce5e0);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.host-billing-table tbody td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #edf2ef;
+    vertical-align: middle;
+}
+
+.host-billing-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.host-billing-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.78rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-billing-guest-name {
+    font-size: 0.83rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 190px;
+}
+
+.host-billing-guest-email {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    max-width: 190px;
+    margin-top: 2px;
+}
+
+.host-billing-prop-title {
+    font-size: 0.83rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 240px;
+}
+
+.host-billing-type-badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    padding: 2px 7px;
+}
+
+.host-billing-amount {
+    font-size: 0.86rem;
+    color: var(--admin-ink, #13211b);
+}
+
+/* Settlement Badges */
+.host-status-badge {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid transparent;
+}
+
+.host-status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+}
+
+.host-badge-paid {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.host-badge-pending {
+    color: #b45309;
+    background-color: #fef3c7;
+    border-color: #fde68a;
+}
+
+.host-badge-cancelled {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border-color: #fecaca;
+}
+
+/* Action Buttons & Menu */
+.host-detail-btn {
+    font-size: 0.76rem;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-detail-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #eef2f0;
+}
+
+.host-manage-btn {
+    font-size: 0.76rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-manage-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+.host-billing-menu {
+    min-width: 205px;
+    font-size: 0.78rem;
+    z-index: 1050;
+}
+
+.host-menu-item {
+    font-size: 0.78rem;
+}
+
+.host-menu-cash {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-menu-cash:hover {
+    color: var(--admin-primary-hover, #154b34);
+    background-color: var(--admin-primary-tint, #eef5f1);
+}
+
+.host-menu-cancel {
+    color: #b91c1c;
+}
+
+.host-menu-cancel:hover {
+    color: #991b1b;
+    background-color: #fef2f2;
+}
+
+.host-billing-empty {
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.8rem;
+}
+
+.host-billing-empty i {
+    font-size: 1.65rem;
+    color: #93a49b;
+}
+
+.host-billing-empty-title {
+    font-size: 0.92rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-billing-footer-note {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Host Billing KPI Cards & Customized Filter Menus */
+.host-billing-kpi-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-billing-kpi-value {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-billing-currency {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-billing-delta {
+    font-size: 0.76rem;
+}
+
+.host-delta-up {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-delta-flat {
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-delta-down {
+    color: #b91c1c;
+}
+
+.host-delta-label {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Search Input */
+.host-filter-search {
+    min-width: 260px;
+    max-width: 340px;
+    width: 100%;
+}
+
+.host-filter-search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--admin-ink-muted, #52635b);
+    pointer-events: none;
+}
+
+.host-filter-input {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--admin-ink, #13211b);
+    padding: 0.5rem 0.85rem 0.5rem 2.2rem;
+}
+
+.host-filter-input:focus {
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446) !important;
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15) !important;
+}
+
+/* Customized Dropdown Menus (Pure CSS, no JS) */
+.host-dd {
+    display: inline-block;
+}
+
+.host-dd-state {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.host-dd-trigger {
+    min-width: 175px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-dd-trigger:hover {
+    background-color: var(--admin-primary-tint, #eef5f1) !important;
+}
+
+.host-dd-icon {
+    font-size: 0.8rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-dd-chevron {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    transition: transform 0.15s ease;
+}
+
+.host-dd-state:checked ~ .host-dd-trigger .host-dd-chevron {
+    transform: rotate(180deg);
+}
+
+.host-dd-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+}
+
+.host-dd-state:checked ~ .host-dd-backdrop {
+    display: block;
+}
+
+.host-dd-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 195px;
+    z-index: 30;
+}
+
+.host-dd-state:checked ~ .host-dd-menu {
+    display: block;
+}
+
+.host-dd-option {
+    border: none;
+    background: transparent;
+    padding: 0.48rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--admin-ink, #13211b);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.host-dd-option:hover {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-dd-option.is-selected {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    font-weight: 700;
+}
+
+.host-dd-check {
+    font-size: 0.85rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-filter-submit-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-filter-submit-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+.host-filter-clear-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-filter-clear-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #eef2f0;
+}

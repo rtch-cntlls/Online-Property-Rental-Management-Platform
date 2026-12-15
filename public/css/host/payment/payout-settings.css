@@ -1,0 +1,144 @@
+/* Host Payout Settings (Inherits tokens from host/layout.css) */
+.host-payout-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-payout-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-payout-alert {
+    font-size: 0.8rem;
+}
+
+.host-payout-card-title {
+    font-size: 0.96rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-payout-card-desc {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Channel Cards */
+.host-channel-card {
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.host-channel-card:hover {
+    background-color: var(--admin-canvas, #f8f9fa);
+    border-color: #c6ddd1 !important;
+}
+
+.host-channel-card.is-selected {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: var(--admin-primary, #1d6446) !important;
+}
+
+.host-channel-name {
+    font-size: 0.84rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-channel-hint {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+    margin-top: 2px;
+}
+
+.host-channel-radio {
+    width: 1.05rem;
+    height: 1.05rem;
+    border-color: #93a49b;
+    cursor: pointer;
+}
+
+.host-channel-radio:checked {
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+    box-shadow: none;
+}
+
+/* Inputs */
+.host-field-label {
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-input,
+.host-file-input {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+    padding: 0.55rem 0.8rem;
+}
+
+.host-input:focus,
+.host-file-input:focus {
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446);
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15);
+}
+
+.host-field-help {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-payout-footer {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-save-btn {
+    font-size: 0.8rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-save-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+/* QR Preview */
+.host-qr-heading {
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-qr-frame {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-qr-img {
+    width: 176px;
+    height: 176px;
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+.host-qr-placeholder {
+    width: 176px;
+    height: 176px;
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px dashed var(--admin-border, #dce5e0);
+}
+
+.host-qr-caption {
+    max-width: 260px;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--admin-ink-muted, #52635b);
+}

@@ -7,7 +7,7 @@
         <div class="row align-items-center g-5">
             <!-- Left Editorial Column -->
             <div class="col-lg-6">
-                <span class="about-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-2">
+                <span class="about-eyebrow text-brand-primary text-uppercase fw-bold d-block mb-2">
                     Who We Are
                 </span>
 

@@ -1,217 +1,182 @@
-<div class="card rounded-4 bg-white p-4 shadow-sm">
-    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between pb-3 mb-4 border-bottom gap-2">
+@php
+    $statusDefault = [
+        'labels'    => [],
+        'confirmed' => [],
+        'pending'   => [],
+        'cancelled' => [],
+    ];
+
+    $statusSource = isset($statusDistributionPackage) && is_array($statusDistributionPackage)
+        ? $statusDistributionPackage
+        : $statusDefault;
+
+    $rawLabels = array_values($statusSource['labels'] ?? []);
+    $rawConfirmed = array_values($statusSource['confirmed'] ?? []);
+    $rawPending = array_values($statusSource['pending'] ?? []);
+    $rawCancelled = array_values($statusSource['cancelled'] ?? []);
+
+    $maxLen = max(count($rawLabels), count($rawConfirmed), count($rawPending), count($rawCancelled));
+    $cleanLabels = [];
+    $cleanConfirmed = [];
+    $cleanPending = [];
+    $cleanCancelled = [];
+
+    for ($i = 0; $i < $maxLen; $i++) {
+        $lbl = trim((string) ($rawLabels[$i] ?? ''));
+        if ($lbl === '') {
+            continue;
+        }
+        $cleanLabels[] = $lbl;
+        $cleanConfirmed[] = max(0, (int) ($rawConfirmed[$i] ?? 0));
+        $cleanPending[] = max(0, (int) ($rawPending[$i] ?? 0));
+        $cleanCancelled[] = max(0, (int) ($rawCancelled[$i] ?? 0));
+    }
+
+    $statusPayload = [
+        'labels'    => $cleanLabels,
+        'confirmed' => $cleanConfirmed,
+        'pending'   => $cleanPending,
+        'cancelled' => $cleanCancelled,
+    ];
+@endphp
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/host/status-chart.css') }}">
+@endpush
+
+<section class="host-status-card rounded-3 bg-white border border-light shadow-sm p-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pb-3 mb-4 border-bottom border-light host-status-header">
         <div>
-            <span class="text-uppercase d-block mb-1 font-monospace" style="font-size: 10px; font-weight: 700; color: #64748b; letter-spacing: 0.08em;">Operational Tracking</span>
-            <h5 class="fw-bold mb-0" style="font-size: 1.1rem; color: #0f172a; letter-spacing: -0.01em;">6-Month Booking Status & Lifecycle</h5>
-        </div>
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill fw-medium" style="font-size: 11px;">
-                <i class="bi bi-calendar3 me-1"></i> Last 6 Months
+            <span class="host-eyebrow text-uppercase fw-bold d-block">
+                Operational Tracking
             </span>
+            <h3 class="host-section-title fw-bold mb-0">
+                6-Month Booking Status &amp; Lifecycle
+            </h3>
         </div>
+
+        <span class="host-status-pill rounded-pill border border-light fw-semibold d-inline-flex align-items-center gap-2 align-self-start align-self-sm-center">
+            <i class="bi bi-calendar3"></i>
+            <span>Last 6 Months</span>
+        </span>
     </div>
 
+    <!-- Summary Metric Cards -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-4">
-            <div class="p-3 rounded-4 bg-light border border-light d-flex align-items-center justify-content-between">
+            <div class="host-status-kpi rounded-3 border border-light p-3 d-flex align-items-center justify-content-between gap-2 h-100">
                 <div>
-                    <span class="text-secondary d-block mb-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.05em;">Total Volume</span>
-                    <h4 id="statTotalBookings" class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">0</h4>
+                    <span class="host-status-kpi-label text-uppercase fw-bold d-block">
+                        Total Volume
+                    </span>
+                    <div id="statTotalBookings" class="host-status-kpi-value fw-bold ">
+                        0
+                    </div>
                 </div>
-                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center text-dark shadow-sm" style="width: 38px; height: 38px;">
-                    <i class="bi bi-stack fs-6 text-slate"></i>
-                </div>
+                <span class="host-status-kpi-icon rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-stack"></i>
+                </span>
             </div>
         </div>
+
         <div class="col-12 col-sm-4">
-            <div class="p-3 rounded-4 bg-light border border-light d-flex align-items-center justify-content-between">
+            <div class="host-status-kpi rounded-3 border border-light p-3 d-flex align-items-center justify-content-between gap-2 h-100">
                 <div>
-                    <span class="text-secondary d-block mb-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.05em;">Avg Confirmed / Mo</span>
-                    <h4 id="statAvgConfirmed" class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">0</h4>
+                    <span class="host-status-kpi-label text-uppercase fw-bold d-block">
+                        Avg Confirmed / Mo
+                    </span>
+                    <div id="statAvgConfirmed" class="host-status-kpi-value host-confirmed-text fw-bold ">
+                        0
+                    </div>
                 </div>
-                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center text-dark shadow-sm" style="width: 38px; height: 38px;">
-                    <i class="bi bi-check-circle-fill fs-6 text-dark"></i>
-                </div>
+                <span class="host-status-kpi-icon host-confirmed-icon rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-check-circle"></i>
+                </span>
             </div>
         </div>
+
         <div class="col-12 col-sm-4">
-            <div class="p-3 rounded-4 bg-light border border-light d-flex align-items-center justify-content-between">
+            <div class="host-status-kpi rounded-3 border border-light p-3 d-flex align-items-center justify-content-between gap-2 h-100">
                 <div>
-                    <span class="text-secondary d-block mb-1 text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.05em;">Conversion Rate</span>
-                    <h4 id="statConversionRate" class="fw-bold text-dark mb-0" style="font-size: 1.35rem;">0%</h4>
+                    <span class="host-status-kpi-label text-uppercase fw-bold d-block">
+                        Conversion Rate
+                    </span>
+                    <div id="statConversionRate" class="host-status-kpi-value fw-bold ">
+                        0.0%
+                    </div>
                 </div>
-                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center text-dark shadow-sm" style="width: 38px; height: 38px;">
-                    <i class="bi bi-pie-chart-fill fs-6 text-secondary"></i>
-                </div>
+                <span class="host-status-kpi-icon rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-pie-chart"></i>
+                </span>
             </div>
         </div>
     </div>
 
-    <div class="row g-4 align-items-center">
+    <!-- Stacked Chart & Period Breakdown Table -->
+    <div class="row g-4 align-items-stretch">
         <div class="col-12 col-xl-7">
-            <div class="p-3 bg-light rounded-4 border border-light">
-                <div class="d-flex align-items-center justify-content-between mb-3 px-1">
-                    <span class="fw-semibold text-dark" style="font-size: 12px;">Monthly Distribution</span>
-                    <div class="d-flex align-items-center gap-3" style="font-size: 11px;">
-                        <span class="d-inline-flex align-items-center text-secondary">
-                            <span class="d-inline-block rounded-circle me-1" style="width: 8px; height: 8px; background-color: #0f172a;"></span> Confirmed
+            <div class="host-status-chart-panel rounded-3 border border-light p-3 h-100 d-flex flex-column">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                    <span class="host-status-panel-title fw-semibold">
+                        Monthly Distribution
+                    </span>
+                    <div class="d-flex flex-wrap align-items-center gap-3 host-status-legend">
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="host-status-dot host-dot-confirmed"></span>
+                            <span>Confirmed</span>
                         </span>
-                        <span class="d-inline-flex align-items-center text-secondary">
-                            <span class="d-inline-block rounded-circle me-1" style="width: 8px; height: 8px; background-color: #475569;"></span> Pending
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="host-status-dot host-dot-pending"></span>
+                            <span>Pending</span>
                         </span>
-                        <span class="d-inline-flex align-items-center text-secondary">
-                            <span class="d-inline-block rounded-circle me-1" style="width: 8px; height: 8px; background-color: #94a3b8;"></span> Cancelled
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="host-status-dot host-dot-cancelled"></span>
+                            <span>Cancelled</span>
                         </span>
                     </div>
                 </div>
-                
-                <div class="chart-scroll-wrapper">
-                    <div class="chart-canvas-container">
-                        <canvas id="bookingStatusStackedChart"></canvas>
+
+                <div class="table-responsive host-status-scroll flex-grow-1">
+                    <div class="host-status-canvas-wrap position-relative">
+                        <canvas id="bookingStatusStackedChart"
+                                aria-label="6-month booking status stacked bar chart"></canvas>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="col-12 col-xl-5">
-            <div class="border rounded-4 overflow-hidden bg-white">
-                <div class="chart-scroll-wrapper" style="max-height: 350px;">
-                    <div style="min-width: 450px; width: 100%;">
-                        <table class="table table-borderless align-middle mb-0" style="font-size: 12px;">
-                            <thead class="sticky-top bg-light border-bottom text-uppercase text-secondary" style="font-size: 9px; letter-spacing: 0.05em; z-index: 1;">
-                                <tr>
-                                    <th class="py-2 px-3">Period</th>
-                                    <th class="py-2 text-end">Confirmed</th>
-                                    <th class="py-2 text-end">Pending</th>
-                                    <th class="py-2 text-end px-3">Cancelled</th>
-                                </tr>
-                            </thead>
-                            <tbody id="statusTableBody">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+            <div class="table-responsive host-status-table-wrap rounded-3 border border-light bg-white h-100">
+                <table class="table host-status-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">Period</th>
+                            <th class="text-end">Confirmed</th>
+                            <th class="text-end">Pending</th>
+                            <th class="pe-3 text-end">Cancelled</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statusTableBody">
+                        @if(count($cleanLabels) === 0)
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="host-status-empty">
+                                        <i class="bi bi-bar-chart-steps d-block mb-1"></i>
+                                        <span class="fw-semibold d-block">No booking history yet</span>
+                                        <small>Monthly status counts appear as reservations arrive.</small>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const statusCtx = document.getElementById('bookingStatusStackedChart').getContext('2d');
-    const statusPack = @json($statusDistributionPackage) || {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-        confirmed: [45, 52, 60, 75, 82, 95],
-        pending: [12, 15, 8, 20, 14, 10],
-        cancelled: [5, 8, 4, 6, 9, 3]
-    };
-
-    const labels = statusPack.labels || [];
-    const confirmed = statusPack.confirmed || [];
-    const pending = statusPack.pending || [];
-    const cancelled = statusPack.cancelled || [];
-
-    let totalConfirmed = confirmed.reduce((a, b) => a + b, 0);
-    let totalPending = pending.reduce((a, b) => a + b, 0);
-    let totalCancelled = cancelled.reduce((a, b) => a + b, 0);
-    let grandTotal = totalConfirmed + totalPending + totalCancelled;
-
-    let avgConfirmed = labels.length > 0 ? (totalConfirmed / labels.length).toFixed(1) : 0;
-    let conversionRate = grandTotal > 0 ? ((totalConfirmed / grandTotal) * 100).toFixed(1) : 0;
-
-    document.getElementById('statTotalBookings').textContent = grandTotal;
-    document.getElementById('statAvgConfirmed').textContent = avgConfirmed;
-    document.getElementById('statConversionRate').textContent = conversionRate + '%';
-
-    const tableBody = document.getElementById('statusTableBody');
-    tableBody.innerHTML = '';
-
-    labels.forEach((label, index) => {
-        let confVal = confirmed[index] || 0;
-        let pendVal = pending[index] || 0;
-        let cancVal = cancelled[index] || 0;
-
-        let rowHtml = `
-            <tr style="border-bottom: 1px solid #f8fafc;">
-                <td class="px-3 fw-semibold text-dark">${label}</td>
-                <td class="text-end fw-bold text-dark font-monospace">${confVal}</td>
-                <td class="text-end text-secondary font-monospace">${pendVal}</td>
-                <td class="text-end px-3 text-muted font-monospace">${cancVal}</td>
-            </tr>
-        `;
-        tableBody.insertAdjacentHTML('beforeend', rowHtml);
-    });
-
-    window.bookingStatusChart = new Chart(statusCtx, {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'Confirmed',
-                    data: confirmed,
-                    backgroundColor: '#0f172a',
-                    borderRadius: 4,
-                    borderSkipped: false,
-                    maxBarThickness: 28
-                },
-                {
-                    label: 'Pending',
-                    data: pending,
-                    backgroundColor: '#475569',
-                    borderRadius: 4,
-                    borderSkipped: false,
-                    maxBarThickness: 28
-                },
-                {
-                    label: 'Cancelled / Declined',
-                    data: cancelled,
-                    backgroundColor: '#94a3b8',
-                    borderRadius: 4,
-                    borderSkipped: false,
-                    maxBarThickness: 28
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            events: [],
-            interaction: {
-                intersect: false,
-                mode: 'index',
-            },
-            scales: {
-                x: {
-                    stacked: true,
-                    grid: { display: false },
-                    border: { display: false },
-                    ticks: {
-                        color: '#64748b',
-                        font: { size: 11, family: 'system-ui, sans-serif', weight: '500' },
-                        padding: 6
-                    }
-                },
-                y: {
-                    stacked: true,
-                    border: { display: false },
-                    grid: { 
-                        color: '#f1f5f9',
-                        drawTicks: false
-                    },
-                    ticks: {
-                        color: '#64748b',
-                        font: { size: 11, family: 'system-ui, sans-serif', weight: '500' },
-                        padding: 8,
-                        precision: 0
-                    }
-                }
-            },
-            plugins: {
-                legend: { display: false },
-                tooltip: { enabled: false }
-            }
-        }
-    });
-});
+<script type="application/json" id="bookingStatusData">
+    {!! json_encode($statusPayload, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}
 </script>
+<script src="{{ asset('script/host/dashboard/booking-status.js') }}"></script>

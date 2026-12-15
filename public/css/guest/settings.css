@@ -1,12 +1,6 @@
-/* Account Settings & Profile (Inherits tokens from layout.css) */
+settings-header-card/* Account Settings & Profile (Inherits tokens from layout.css) */
 .settings-section {
     position: relative;
-}
-
-.settings-header-card,
-.settings-panel {
-    border-color: var(--brand-border) !important;
-    box-shadow: 0 12px 30px rgba(19, 33, 27, 0.05);
 }
 
 .settings-avatar {

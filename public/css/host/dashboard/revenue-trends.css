@@ -1,0 +1,81 @@
+/* Host Earnings & Booking Volume Chart (Inherits tokens from host/layout.css) */
+.host-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-section-title {
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-range-group {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-range-btn {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.host-range-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+}
+
+.host-range-btn.is-active {
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.host-range-btn.is-active:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+.host-rev-strip {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-rev-metric-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-rev-metric-value {
+    font-size: 1rem;
+    color: var(--admin-ink, #13211b);
+    margin-top: 2px;
+}
+
+.host-rev-confirmed {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-rev-pending {
+    color: #b45309;
+}
+
+.host-rev-scroll {
+    overflow-x: auto;
+}
+
+.host-rev-canvas-wrap {
+    min-height: 290px;
+    min-width: 540px;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .host-rev-canvas-wrap {
+        min-width: 100%;
+    }
+}

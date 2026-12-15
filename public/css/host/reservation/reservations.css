@@ -1,0 +1,499 @@
+/* Host Reservations Directory (Inherits tokens from host/layout.css) */
+.host-reserve-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-reserve-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* KPI Cards */
+.host-reserve-kpi-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-reserve-kpi-value {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-reserve-currency {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-reserve-delta {
+    font-size: 0.76rem;
+}
+
+.host-delta-up {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-delta-flat {
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-delta-down {
+    color: #b91c1c;
+}
+
+.host-delta-label {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Filter Search & Custom CSS Dropdowns */
+.host-filter-search {
+    min-width: 260px;
+    max-width: 340px;
+    width: 100%;
+}
+
+.host-filter-search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--admin-ink-muted, #52635b);
+    pointer-events: none;
+}
+
+.host-filter-input {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--admin-ink, #13211b);
+    padding: 0.5rem 0.85rem 0.5rem 2.2rem;
+}
+
+.host-filter-input:focus {
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446) !important;
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15) !important;
+}
+
+.host-dd {
+    display: inline-block;
+}
+
+.host-dd-state {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.host-dd-trigger {
+    min-width: 175px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-dd-trigger:hover {
+    background-color: var(--admin-primary-tint, #eef5f1) !important;
+}
+
+.host-dd-icon {
+    font-size: 0.8rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-dd-chevron {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    transition: transform 0.15s ease;
+}
+
+.host-dd-state:checked ~ .host-dd-trigger .host-dd-chevron {
+    transform: rotate(180deg);
+}
+
+.host-dd-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+}
+
+.host-dd-state:checked ~ .host-dd-backdrop {
+    display: block;
+}
+
+.host-dd-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 195px;
+    z-index: 30;
+}
+
+.host-dd-state:checked ~ .host-dd-menu {
+    display: block;
+}
+
+.host-dd-option {
+    border: none;
+    background: transparent;
+    padding: 0.48rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--admin-ink, #13211b);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.host-dd-option:hover {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-dd-option.is-selected {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    font-weight: 700;
+}
+
+.host-dd-check {
+    font-size: 0.85rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-filter-submit-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-filter-submit-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+.host-filter-clear-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-filter-clear-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #eef2f0;
+}
+
+/* Table */
+.host-col-guest {
+    width: 26%;
+}
+
+.host-col-property {
+    width: 24%;
+}
+
+.host-col-duration {
+    width: 14%;
+}
+
+.host-col-payout {
+    width: 14%;
+}
+
+.host-col-status {
+    width: 12%;
+}
+
+.host-col-actions {
+    width: 10%;
+}
+
+.host-reserve-table {
+    white-space: nowrap;
+}
+
+.host-reserve-table thead th {
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink-muted, #52635b);
+    border-bottom: 1px solid var(--admin-border, #dce5e0);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.host-reserve-table tbody td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #edf2ef;
+    vertical-align: middle;
+}
+
+.host-reserve-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.host-reserve-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.78rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-reserve-guest-name {
+    font-size: 0.83rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 185px;
+}
+
+.host-reserve-breakdown-link {
+    font-size: 0.74rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-reserve-breakdown-link:hover {
+    color: var(--admin-primary-hover, #154b34);
+}
+
+.host-reserve-prop-title {
+    font-size: 0.83rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 220px;
+}
+
+.host-reserve-type-badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    padding: 2px 7px;
+}
+
+.host-reserve-nights {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-reserve-stay-note {
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--admin-ink-muted, #52635b);
+    margin-top: 2px;
+}
+
+.host-reserve-amount {
+    font-size: 0.86rem;
+    color: var(--admin-ink, #13211b);
+}
+
+/* Status Badges */
+.host-status-badge {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid transparent;
+}
+
+.host-status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+}
+
+.host-badge-confirmed {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.host-badge-pending {
+    color: #b45309;
+    background-color: #fef3c7;
+    border-color: #fde68a;
+}
+
+.host-badge-declined {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border-color: #fecaca;
+}
+
+.host-badge-cancelled {
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border-color: var(--admin-border, #dce5e0);
+}
+
+/* Row Actions */
+.host-accept-btn {
+    font-size: 0.76rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-accept-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+.host-decline-btn {
+    font-size: 0.76rem;
+    color: #b91c1c;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+}
+
+.host-decline-btn:hover {
+    color: #991b1b;
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.host-reserve-processed {
+    font-size: 0.75rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-reserve-empty {
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.8rem;
+}
+
+.host-reserve-empty i {
+    font-size: 1.65rem;
+    color: #93a49b;
+}
+
+.host-reserve-empty-title {
+    font-size: 0.92rem;
+    color: var(--admin-ink, #13211b);
+}
+
+/* Reservation Summary Breakdown Modal */
+.host-res-modal-dialog {
+    max-width: 480px;
+}
+
+.host-res-modal-header,
+.host-res-modal-footer {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-res-modal-header .modal-title {
+    font-size: 0.95rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-res-meta-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-res-modal-prop {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-res-modal-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    padding: 3px 8px;
+}
+
+.host-res-date-panel,
+.host-res-info-box,
+.host-res-note-box {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-res-date-tile {
+    min-width: 62px;
+}
+
+.host-res-date-month {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-res-date-day {
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-res-date-arrow {
+    font-size: 0.95rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-res-duration-val {
+    font-size: 0.85rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-res-duration-year {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-res-info-val {
+    font-size: 0.84rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-res-info-sub {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    margin-top: 2px;
+}
+
+.host-res-payout-val {
+    font-size: 0.98rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-res-note-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--admin-ink, #13211b);
+    word-break: break-word;
+}
+
+.host-res-note-empty {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-res-close-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-res-close-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}

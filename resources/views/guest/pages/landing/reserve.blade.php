@@ -1,88 +1,142 @@
-<div class="modal fade" id="reserveModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
-        <div class="modal-content rounded-3 border-0 shadow-lg">
-            <div class="modal-header border-bottom p-3 bg-white">
+@php
+    $nightlyRate = (float) ($property->price_per_night ?? 0);
+    $cleaningFee = (float) ($property->cleaning_fee ?? 0);
+    $serviceFee = (float) ($property->service_fee ?? 0);
+    $fixedFees = $cleaningFee + $serviceFee;
+    $minNights = max(1, (int) ($property->fixed_days ?? 1));
+    $maxGuests = max(1, (int) ($property->max_guests ?? 1));
+@endphp
+
+<div class="modal fade"
+     id="reserveModal"
+     tabindex="-1"
+     aria-labelledby="reserveModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered guest-reserve-dialog">
+        <div class="modal-content guest-reserve-content rounded-3 border border-light shadow overflow-hidden bg-white">
+            <div class="modal-header guest-reserve-header border-bottom border-light px-4 py-3">
                 <div>
-                    <h6 class="modal-title fw-bold text-dark fs-6">Request to Book</h6>
-                    <p class="text-muted small mb-0 fs-8">Review your dates and total cost before sending.</p>
+                    <h6 class="modal-title fw-bold mb-1" id="reserveModalLabel">
+                        Request to Book
+                    </h6>
+                    <p class="guest-reserve-sub mb-0">
+                        Select your stay dates and review the estimated total before sending.
+                    </p>
                 </div>
-                <button type="button" class="btn-close fs-7" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button"
+                        class="btn-close shadow-none"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
             </div>
-            
-            <form action="{{ route('reserve.store', $property->id) }}" method="POST">
+
+            <form action="{{ route('reserve.store', $property->id) }}"
+                  method="POST"
+                  id="reserveBookingForm"
+                  data-nightly-rate="{{ $nightlyRate }}"
+                  data-fixed-fees="{{ $fixedFees }}"
+                  data-min-nights="{{ $minNights }}"
+                  data-booked-dates='@json($bookedDates ?? [])'>
                 @csrf
-                <input type="hidden" name="guests" value="{{ $property->max_guests }}">
+                <input type="hidden" name="guests" value="{{ $maxGuests }}">
 
-                <div class="modal-body p-3">
-
+                <div class="modal-body p-4 guest-reserve-body">
+                    <!-- Date Range Picker -->
                     <div class="mb-3">
-                        <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-1.5">Choose Dates</label>
-                        <div class="input-group border rounded-2 overflow-hidden bg-light" style="border-color: #e4e4e7 !important;">
-                            <span class="input-group-text bg-white border-0 text-muted fs-7 pr-1"><i class="bi bi-calendar3"></i></span>
-                            <input type="text" name="booking_range" id="booking_range" 
-                                   class="form-control border-0 bg-white fs-7 text-dark fw-medium" 
-                                   placeholder="Select Check-in → Check-out" required style="box-shadow: none;">
+                        <label for="booking_range" class="form-label guest-reserve-eyebrow text-uppercase fw-bold d-block mb-2">
+                            Stay Dates
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text guest-reserve-addon rounded-start-3">
+                                <i class="bi bi-calendar3"></i>
+                            </span>
+                            <input type="text"
+                                   name="booking_range"
+                                   id="booking_range"
+                                   class="form-control guest-reserve-input rounded-end-3"
+                                   placeholder="Select check-in to check-out"
+                                   autocomplete="off"
+                                   required>
                         </div>
+                        <span class="guest-reserve-hint d-block mt-1">
+                            Minimum stay: {{ $minNights }} {{ \Illuminate\Support\Str::plural('night', $minNights) }}.
+                        </span>
                     </div>
 
+                    <!-- Capacity & Duration Strip -->
                     <div class="row g-2 mb-3">
                         <div class="col-6">
-                            <div class="p-2 border rounded-2 bg-light text-start" style="border-color: #f0f0f2 !important;">
-                                <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-0.5">Guests</label>
-                                <div class="d-flex align-items-center gap-1.5">
-                                    <span class="fw-semibold text-dark fs-7">{{ $property->max_guests }} Guests</span>
-                                    <span class="badge bg-white text-secondary border px-1.5 py-0.5 fs-8 fw-medium">Limit</span>
+                            <div class="guest-reserve-meta-box rounded-3 border border-light p-3 h-100">
+                                <span class="guest-reserve-meta-label text-uppercase fw-bold d-block mb-1">
+                                    Guests
+                                </span>
+                                <div class="d-flex align-items-center justify-content-between gap-1">
+                                    <span class="guest-reserve-meta-val fw-bold">
+                                        {{ $maxGuests }} {{ \Illuminate\Support\Str::plural('guest', $maxGuests) }}
+                                    </span>
+                                    <span class="guest-reserve-limit-tag rounded-2 fw-semibold">Max</span>
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-6">
-                            <div class="p-2 border rounded-2 bg-light text-start" style="border-color: #f0f0f2 !important;">
-                                <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-0.5">Total Length</label>
-                                <span class="fw-bold text-dark fs-7"><span id="display-nights">0</span> night(s)</span>
+                            <div class="guest-reserve-meta-box rounded-3 border border-light p-3 h-100">
+                                <span class="guest-reserve-meta-label text-uppercase fw-bold d-block mb-1">
+                                    Duration
+                                </span>
+                                <span class="guest-reserve-meta-val fw-bold ">
+                                    <span id="display-nights">0</span> nights
+                                </span>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Optional Host Note -->
                     <div class="mb-3">
-                        <label class="d-block text-muted text-uppercase fw-bold letter-spacing-wide fs-8 mb-1.5">Note to Host (Optional)</label>
-                        <textarea name="message" class="form-control border fs-7 text-dark rounded-2" rows="3" 
-                                  placeholder="Say hello or share any quick details about your trip..." style="border-color: #dcdce0 !important; box-shadow: none;"></textarea>
+                        <label for="reserveHostNote" class="form-label guest-reserve-eyebrow text-uppercase fw-bold d-block mb-2">
+                            Note to Host <span class="guest-reserve-optional text-lowercase fw-normal">(optional)</span>
+                        </label>
+                        <textarea name="message"
+                                  id="reserveHostNote"
+                                  rows="3"
+                                  class="form-control guest-reserve-input guest-reserve-textarea rounded-3"
+                                  placeholder="Share arrival details or questions for your host...">{{ old('message') }}</textarea>
                     </div>
 
-                    <div class="border rounded-2 p-2.5 bg-light" style="border-color: #f0f0f2 !important;">
-                        <div class="d-flex justify-content-between mb-1.5 fs-7">
-                            <span class="text-muted">Stay price (<span id="calc-nights" class="fw-medium">0</span> nights)</span>
-                            <span id="subtotal-display" class="fw-medium text-dark">₱0.00</span>
+                    <!-- Cost Summary -->
+                    <div class="guest-reserve-summary rounded-3 border border-light p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2 guest-reserve-line">
+                            <span>
+                                Stay rate (<span id="calc-nights" class="fw-semibold ">0</span> nights &times; &#8369;{{ number_format($nightlyRate, 0) }})
+                            </span>
+                            <span id="subtotal-display" class="fw-semibold ">&#8369;0.00</span>
                         </div>
-                        
-                        @if($property->cleaning_fee > 0)
-                            <div class="d-flex justify-content-between mb-1.5 fs-7">
-                                <span class="text-muted">Cleaning fee</span>
-                                <span class="fw-medium text-dark">₱{{ number_format($property->cleaning_fee) }}</span>
+
+                        @if($cleaningFee > 0)
+                            <div class="d-flex justify-content-between align-items-center mb-2 guest-reserve-line">
+                                <span>Cleaning fee</span>
+                                <span class="fw-semibold ">&#8369;{{ number_format($cleaningFee, 2) }}</span>
                             </div>
                         @endif
-                        
-                        @if($property->service_fee > 0)
-                            <div class="d-flex justify-content-between mb-1.5 fs-7">
-                                <span class="text-muted">Service fee</span>
-                                <span class="fw-medium text-dark">₱{{ number_format($property->service_fee) }}</span>
+
+                        @if($serviceFee > 0)
+                            <div class="d-flex justify-content-between align-items-center mb-2 guest-reserve-line">
+                                <span>Service fee</span>
+                                <span class="fw-semibold ">&#8369;{{ number_format($serviceFee, 2) }}</span>
                             </div>
                         @endif
-                        
-                        <hr class="my-2" style="border-color: #e2e2e6 !important;">
-                        
-                        <div class="d-flex justify-content-between fw-bold text-dark fs-6">
-                            <span>Total</span>
-                            <span id="total-display">
-                                ₱{{ number_format(($property->cleaning_fee ?? 0) + ($property->service_fee ?? 0)) }}
+
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top border-light guest-reserve-total">
+                            <span class="fw-bold">Estimated Total</span>
+                            <span id="total-display" class="fw-bold ">
+                                &#8369;{{ number_format($fixedFees, 2) }}
                             </span>
                         </div>
                     </div>
                 </div>
-                
-                <div class="modal-footer border-top-0 p-3 pt-0">
-                    <button type="submit" class="btn btn-dark w-100 py-2.5 rounded-2 fw-semibold fs-7 border-0 shadow-sm"
-                            style="background-color: #18181b;">
+
+                <div class="modal-footer guest-reserve-footer border-top border-light px-4 py-3">
+                    <button type="submit"
+                            class="btn btn-sm guest-reserve-submit-btn w-100 rounded-3 py-2 fw-semibold shadow-sm">
                         Send Booking Request
                     </button>
                 </div>
@@ -90,38 +144,3 @@
         </div>
     </div>
 </div>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const pricePerNight = {{ $property->price_per_night }};
-        const fixedFees = {{ ($property->cleaning_fee ?? 0) + ($property->service_fee ?? 0) }};
-        const requiredNights = {{ $property->fixed_days ?? 1 }}; 
-        
-        const fp = flatpickr("#booking_range", {
-            mode: "range",
-            minDate: "today",
-            dateFormat: "Y-m-d",
-            disable: @json($bookedDates ?? []), 
-            onChange: function(selectedDates, dateStr, instance) {
-                if (selectedDates.length === 1) {
-                    const checkIn = selectedDates[0];
-                    const checkOut = new Date(checkIn);
-  
-                    checkOut.setDate(checkIn.getDate() + requiredNights);
-                    instance.setDate([checkIn, checkOut]);
-
-                    const subtotal = pricePerNight * requiredNights;
-                    const total = subtotal + fixedFees;
-
-                    document.getElementById('display-nights').textContent = requiredNights;
-                    document.getElementById('calc-nights').textContent = requiredNights;
-                    document.getElementById('subtotal-display').textContent = '₱' + subtotal.toLocaleString();
-                    document.getElementById('total-display').textContent = '₱' + total.toLocaleString();
-                }
-            }
-        });
-    });
-</script>

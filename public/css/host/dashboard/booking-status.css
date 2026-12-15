@@ -1,0 +1,160 @@
+/* Host 6-Month Booking Status Chart (Inherits tokens from host/layout.css) */
+.host-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-section-title {
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-status-pill {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    padding: 0.35rem 0.75rem;
+}
+
+.host-status-kpi {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-status-kpi-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-status-kpi-value {
+    font-size: 1.25rem;
+    color: var(--admin-ink, #13211b);
+    margin-top: 2px;
+}
+
+.host-confirmed-text {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-status-kpi-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-confirmed-icon {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.host-status-chart-panel {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-status-panel-title {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-status-legend {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.host-dot-confirmed {
+    background-color: #1d6446;
+}
+
+.host-dot-pending {
+    background-color: #d97706;
+}
+
+.host-dot-cancelled {
+    background-color: #93a49b;
+}
+
+.host-status-scroll {
+    overflow-x: auto;
+}
+
+.host-status-canvas-wrap {
+    min-height: 270px;
+    min-width: 420px;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .host-status-canvas-wrap {
+        min-width: 100%;
+    }
+}
+
+.host-status-table-wrap {
+    max-height: 340px;
+    overflow: auto;
+}
+
+.host-status-table {
+    min-width: 400px;
+}
+
+.host-status-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.host-status-table tbody td {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    font-size: 0.78rem;
+    vertical-align: middle;
+}
+
+.host-status-period {
+    color: var(--admin-ink, #13211b);
+}
+
+.host-status-val-confirmed {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-status-val-pending {
+    color: #b45309;
+}
+
+.host-status-val-cancelled {
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-status-empty {
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.78rem;
+}
+
+.host-status-empty i {
+    font-size: 1.35rem;
+    color: #93a49b;
+}

@@ -1,132 +1,161 @@
 @extends('layouts.host')
+
 @section('title', 'Reservations & Bookings')
+@section('page_heading', 'Reservations & Bookings')
 
 @section('content')
 @include('components.sweetAlert')
 
-<div class="container-fluid px-0">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-        <div>
-            <h4 class="fw-bold mb-1" style="font-size: 1.25rem; color: #0f172a; letter-spacing: -0.02em;">Reservations Directory</h4>
-            <p class="text-muted mb-0" style="font-size: 0.85rem;">Monitor guest arrivals, review pending stay requests, and oversee financial payouts.</p>
-        </div>
+<div class="host-reserve-page">
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="host-reserve-title fw-bold mb-1">
+            Reservations Directory
+        </h2>
+        <p class="host-reserve-subtitle mb-0">
+            Monitor guest arrivals, review pending stay requests, and oversee financial payouts.
+        </p>
     </div>
+
+    <!-- KPI Cards -->
     @include('host.pages.reserve.card')
+
+    <!-- Customized Filter Toolbar -->
     @include('host.pages.reserve.filter')
-    <div class="card rounded-4 border-0 overflow-hidden shadow-sm mb-4">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0" style="white-space: nowrap; font-size: 0.84rem;">
-                    <thead class="bg-light text-uppercase text-secondary fw-bold border-bottom border-light-subtle" style="font-size: 0.7rem; letter-spacing: 0.06em;">
+
+    <!-- Reservations Table Card -->
+    <div class="host-reserve-table-card rounded-3 bg-white border border-light shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table host-reserve-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4 host-col-guest">Guest Details</th>
+                        <th class="host-col-property">Assigned Property</th>
+                        <th class="host-col-duration">Duration</th>
+                        <th class="host-col-payout">Total Payout</th>
+                        <th class="host-col-status">Status</th>
+                        <th class="pe-4 text-end host-col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($reservations as $res)
+                        @php
+                            $guestName = trim((string) ($res->user->name ?? 'Guest User'));
+                            $guestInitial = strtoupper(substr($guestName !== '' ? $guestName : 'G', 0, 1));
+                            $propertyTitle = trim((string) ($res->property->title ?? 'Listing Unavailable'));
+                            $propertyType = trim((string) ($res->property->type ?? 'Property'));
+                            $nights = max(1, (int) ($res->property->fixed_days ?? 1));
+                            $totalPayout = (float) ($res->total_price ?? 0);
+                            $rawStatus = strtolower(trim((string) ($res->status ?? 'pending')));
+
+                            $statusMap = [
+                                'pending'   => ['class' => 'host-badge-pending',   'label' => 'Needs Review'],
+                                'confirmed' => ['class' => 'host-badge-confirmed', 'label' => 'Confirmed'],
+                                'approved'  => ['class' => 'host-badge-confirmed', 'label' => 'Confirmed'],
+                                'rejected'  => ['class' => 'host-badge-declined',  'label' => 'Declined'],
+                                'cancelled' => ['class' => 'host-badge-cancelled', 'label' => 'Cancelled'],
+                            ];
+                            $badge = $statusMap[$rawStatus] ?? ['class' => 'host-badge-cancelled', 'label' => ucfirst($rawStatus)];
+                        @endphp
                         <tr>
-                            <th class="ps-4 py-3 text-muted" style="width: 26%;">Guest Details</th>
-                            <th class="py-3 text-muted" style="width: 24%;">Assigned Property</th>
-                            <th class="py-3 text-muted" style="width: 14%;">Duration</th>
-                            <th class="py-3 text-muted" style="width: 14%;">Total Payout</th>
-                            <th class="py-3 text-muted" style="width: 12%;">Status</th>
-                            <th class="pe-4 py-3 text-end text-muted" style="width: 10%;">Actions</th>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="host-reserve-avatar rounded-3 fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                                        {{ $guestInitial }}
+                                    </span>
+                                    <div class="overflow-hidden lh-sm">
+                                        <div class="host-reserve-guest-name fw-semibold text-truncate mb-1">
+                                            {{ $guestName }}
+                                        </div>
+                                        <button type="button"
+                                                class="btn btn-link p-0 border-0 host-reserve-breakdown-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#resModal-{{ $res->id }}">
+                                            <span>Summary breakdown</span>
+                                            <i class="bi bi-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="host-reserve-prop-title fw-semibold text-truncate" title="{{ $propertyTitle }}">
+                                    {{ $propertyTitle }}
+                                </div>
+                                <span class="host-reserve-type-badge rounded-2 border border-light text-uppercase fw-semibold d-inline-block mt-1">
+                                    {{ $propertyType }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="host-reserve-nights fw-semibold">
+                                    {{ $nights }} {{ \Illuminate\Support\Str::plural('night', $nights) }}
+                                </div>
+                                <span class="host-reserve-stay-note text-uppercase d-block">
+                                    Standard Stay
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="host-reserve-amount fw-bold">
+                                    &#8369;{{ number_format($totalPayout, 2) }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="host-status-badge rounded-pill fw-semibold d-inline-flex align-items-center gap-2 {{ $badge['class'] }}">
+                                    <span class="host-status-dot rounded-circle"></span>
+                                    <span>{{ $badge['label'] }}</span>
+                                </span>
+                            </td>
+
+                            <td class="pe-4 text-end">
+                                @if($rawStatus === 'pending')
+                                    <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                        <form action="{{ route('host.reservations.update', $res->id) }}" method="POST" class="d-inline m-0">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="status" value="approved">
+                                            <button type="submit"
+                                                    class="btn btn-sm host-accept-btn rounded-3 px-3 py-1 fw-semibold">
+                                                Accept
+                                            </button>
+                                        </form>
+
+                                        <form action="{{ route('host.reservations.update', $res->id) }}" method="POST" class="d-inline m-0">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="status" value="rejected">
+                                            <button type="submit"
+                                                    class="btn btn-sm host-decline-btn rounded-3 px-3 py-1 fw-semibold">
+                                                Decline
+                                            </button>
+                                        </form>
+                                    </div>
+                                @else
+                                    <span class="host-reserve-processed fst-italic pe-2">Processed</span>
+                                @endif
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($reservations as $res)
-                            <tr style="transition: background-color 0.1s ease-in-out;">
-                                <td class="ps-4 py-3">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="rounded-circle d-flex justify-content-center align-items-center fw-bold shadow-sm border border-light-subtle text-uppercase flex-shrink-0"
-                                             style="width: 36px; height: 36px; background: #f8fafc; color: #2563eb; font-size: 0.78rem;">
-                                            {{ substr($res->user->name ?? 'G', 0, 1) }}
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <span class="fw-semibold text-dark lh-sm mb-1" style="font-size: 0.85rem;">
-                                                {{ $res->user->name ?? 'Guest User' }}
-                                            </span>
-                                            <span>
-                                                <a href="#" class="text-primary text-decoration-none fw-medium d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#resModal-{{ $res->id }}" style="font-size: 0.75rem;">
-                                                    Summary breakdown <i class="bi bi-arrow-right" style="font-size: 10px;"></i>
-                                                </a>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="py-3">
-                                    <div class="fw-semibold text-dark text-truncate d-block mb-1" style="max-width: 220px; font-size: 0.85rem;" title="{{ $res->property->title }}">
-                                        {{ $res->property->title }}
-                                    </div>
-                                    <span class="badge bg-light text-secondary border border-light-subtle rounded-1 text-uppercase px-2 py-1" style="font-size: 9px; font-weight: 600; letter-spacing: 0.3px;">
-                                        {{ $res->property->type }}
-                                    </span>
-                                </td>
-                                <td class="py-3">
-                                    <span class="text-dark fw-semibold d-block" style="font-size: 0.82rem;">
-                                        {{ $res->property->fixed_days ?? 1 }} {{ Str::plural('night', $res->property->fixed_days) }}
-                                    </span>
-                                    <span class="text-muted d-block text-uppercase" style="font-size: 9px; letter-spacing: 0.4px; font-weight: 500;">Standard Stay</span>
-                                </td>
-                                <td class="py-3 fw-bold text-dark" style="font-size: 0.88rem;">
-                                    ₱{{ number_format($res->total_price, 2) }}
-                                </td>
-                                <td class="py-3">
-                                    @php
-                                        $statusConfig = [
-                                            'pending'   => ['class' => 'bg-warning bg-opacity-10 text-warning-emphasis border-warning-subtle', 'label' => 'Needs Review'],
-                                            'confirmed' => ['class' => 'bg-success bg-opacity-10 text-success border-success-subtle', 'label' => 'Confirmed'],
-                                            'approved'  => ['class' => 'bg-success bg-opacity-10 text-success border-success-subtle', 'label' => 'Confirmed'],
-                                            'rejected'  => ['class' => 'bg-danger bg-opacity-10 text-danger border-danger-subtle', 'label' => 'Declined'],
-                                            'cancelled' => ['class' => 'bg-secondary bg-opacity-10 text-secondary border-secondary-subtle', 'label' => 'Cancelled']
-                                        ];
-                                        $currentStatus = $statusConfig[$res->status] ?? ['class' => 'bg-light text-muted border-light', 'label' => ucfirst($res->status)];
-                                    @endphp
-                                    <span class="badge {{ $currentStatus['class'] }} border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 fw-semibold" style="font-size: 0.72rem;">
-                                        <span class="d-inline-block rounded-circle" style="width: 5px; height: 5px; background-color: currentColor;"></span>
-                                        {{ $currentStatus['label'] }}
-                                    </span>
-                                </td>
-                                <td class="pe-4 py-3 text-end">
-                                    @if($res->status == 'pending')
-                                        <div class="d-flex justify-content-end align-items-center gap-2">
-                                            <form action="{{ route('host.reservations.update', $res->id) }}" method="POST" class="d-inline">
-                                                @csrf @method('PATCH')
-                                                <input type="hidden" name="status" value="approved">
-                                                <button type="submit" class="btn btn-sm btn-dark fw-semibold px-3 py-1 shadow-none" style="font-size: 0.75rem; border-radius: 6px;">
-                                                    Accept
-                                                </button>
-                                            </form>
-                                            <form action="{{ route('host.reservations.update', $res->id) }}" method="POST" class="d-inline">
-                                                @csrf @method('PATCH')
-                                                <input type="hidden" name="status" value="rejected">
-                                                <button type="submit" class="btn btn-sm btn-light border border-light-subtle text-danger fw-semibold px-3 py-1 shadow-none" style="font-size: 0.75rem; border-radius: 6px;">
-                                                    Decline
-                                                </button>
-                                            </form>
-                                        </div>
-                                    @else
-                                        <span class="text-muted pe-2" style="font-size: 0.75rem; font-style: italic;">Processed</span>
-                                    @endif
-                                </td>
-                            </tr>
-                            @include('host.pages.reserve.view')
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center py-5 bg-white">
-                                    <div class="py-4">
-                                        <div class="mb-3 text-secondary opacity-50">
-                                            <i class="bi bi-calendar-x display-6"></i>
-                                        </div>
-                                        <h6 class="text-dark fw-bold mb-1" style="font-size: 0.95rem;">No matching reservations found</h6>
-                                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Try modifying your filter parameters or check back later for new bookings.</p>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        @include('host.pages.reserve.view', ['res' => $res])
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="host-reserve-empty py-4">
+                                    <i class="bi bi-calendar-x d-block mb-2"></i>
+                                    <h3 class="host-reserve-empty-title fw-bold mb-1">No matching reservations found</h3>
+                                    <p class="mb-0">Try modifying your filter parameters or check back later for new bookings.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-        @if($reservations->hasPages())
-            <div class="card-footer mt-5">
-                <div>
-                    {!! $reservations->links('pagination::bootstrap-5') !!}
-                </div>
+
+        @if(method_exists($reservations, 'hasPages') && $reservations->hasPages())
+            <div class="host-reserve-footer px-4 py-3 border-top border-light bg-white">
+                {!! $reservations->withQueryString()->links('pagination::bootstrap-5') !!}
             </div>
         @endif
     </div>

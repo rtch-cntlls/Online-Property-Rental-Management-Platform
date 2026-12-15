@@ -39,7 +39,7 @@
         </div>
 
         <div class="col-lg-8 d-flex">
-            <div class="dash-panel rounded-4 bg-white border-0 shadow-sm w-100 p-4 overflow-hidden">
+            <div class="dash-panel rounded-3 bg-white border border-light shadow-sm w-100 p-4 overflow-hidden">
                 @include('admin.pages.dashboard.includes.recent-hosts')
             </div>
         </div>
@@ -48,13 +48,13 @@
     <!-- Middle Row: Recent Properties + Growth Trend -->
     <div class="row g-4 mb-4">
         <div class="col-12">
-            <div class="dash-panel rounded-4 bg-white border-0 shadow-sm w-100 p-4 overflow-hidden">
+            <div class="dash-panel rounded-3 bg-white border border-light shadow-sm w-100 p-4 overflow-hidden">
                 @include('admin.pages.dashboard.includes.recent-property')
             </div>
         </div>
 
         <div class="col-12">
-            <div class="dash-panel rounded-4 bg-white border-0 shadow-sm w-100 p-4 overflow-hidden">
+            <div class="dash-panel rounded-3 bg-white border border-light shadow-sm w-100 p-4 overflow-hidden">
                 @include('admin.pages.dashboard.chart.growth')
             </div>
         </div>
@@ -63,13 +63,13 @@
     <!-- Bottom Row: Distribution & Property Types -->
     <div class="row g-4 align-items-stretch">
         <div class="col-lg-6 d-flex">
-            <div class="dash-panel rounded-4 bg-white border-0 shadow-sm w-100 p-4 overflow-hidden">
+            <div class="dash-panel rounded-3 bg-white border border-light shadow-sm w-100 p-4 overflow-hidden">
                 @include('admin.pages.dashboard.includes.property-distribution')
             </div>
         </div>
 
         <div class="col-lg-6 d-flex">
-            <div class="dash-panel rounded-4 bg-white border-0 shadow-sm w-100 p-4 overflow-hidden">
+            <div class="dash-panel rounded-3 bg-white border border-light shadow-sm w-100 p-4 overflow-hidden">
                 @include('admin.pages.dashboard.chart.propertyTypes')
             </div>
         </div>

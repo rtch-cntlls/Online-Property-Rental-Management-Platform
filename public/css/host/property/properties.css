@@ -1,0 +1,234 @@
+/* Host Property Portfolio — Modern SaaS Card Grid (Inherits tokens from host/layout.css) */
+.host-props-title {
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-props-count-pill {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-props-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-add-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.host-add-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+    transform: translateY(-1px);
+}
+
+/* Empty State */
+.host-props-empty-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-props-empty-title {
+    font-size: 0.98rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-props-empty-desc {
+    max-width: 400px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Property Card */
+.host-prop-card {
+    border-color: var(--admin-border, #dce5e0) !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease;
+}
+
+.host-prop-media-wrap {
+    background-color: var(--admin-canvas, #f8f9fa);
+    border-bottom: 1px solid #edf2ef;
+}
+
+.host-prop-img {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.host-prop-card:hover .host-prop-img {
+    transform: scale(1.04);
+}
+
+.host-prop-no-img {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-prop-no-img i {
+    font-size: 1.6rem;
+    color: #93a49b;
+}
+
+/* Cover Overlay Pills */
+.host-prop-status-badge {
+    z-index: 2;
+    width: auto !important;
+    height: auto !important;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    padding: 0.28rem 0.7rem;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 6px rgba(19, 33, 27, 0.08);
+    border: 1px solid transparent;
+}
+
+.host-prop-status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+}
+
+.host-prop-status-available {
+    color: var(--admin-primary, #1d6446);
+    border-color: #c6ddd1;
+}
+
+.host-prop-status-occupied {
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+.host-prop-status-suspended {
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.host-prop-photo-pill {
+    z-index: 2;
+    width: auto !important;
+    height: auto !important;
+    top: auto !important;
+    left: auto !important;
+    font-size: 0.68rem;
+    padding: 0.22rem 0.55rem;
+    color: #ffffff;
+    background-color: rgba(19, 33, 27, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+/* Category & Nightly Price Header */
+.host-prop-category-tag {
+    font-size: 0.63rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    padding: 0.22rem 0.55rem;
+}
+
+.host-prop-price {
+    font-size: 0.96rem;
+    color: var(--admin-ink, #13211b);
+    letter-spacing: -0.02em;
+}
+
+.host-prop-price-unit {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Title & Location */
+.host-prop-title {
+    font-size: 0.98rem;
+    letter-spacing: -0.015em;
+}
+
+.host-prop-title-link {
+    color: var(--admin-ink, #13211b);
+    transition: color 0.15s ease;
+}
+
+.host-prop-title-link:hover {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-prop-address {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-prop-address i {
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Capacity Specs Strip */
+.host-prop-specs-grid {
+    background-color: var(--admin-canvas, #f8f9fa);
+    border-color: #e6ede9 !important;
+}
+
+.host-prop-spec-item {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--admin-ink, #13211b);
+    white-space: nowrap;
+}
+
+.host-prop-spec-item i {
+    font-size: 0.78rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-prop-spec-sep {
+    width: 1px;
+    height: 14px;
+    background-color: #dce5e0;
+    flex-shrink: 0;
+}
+
+/* Card Footer Actions */
+.host-manage-listing-btn {
+    font-size: 0.78rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-manage-listing-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.host-delete-prop-btn {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-delete-prop-btn:hover {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}

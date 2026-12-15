@@ -14,7 +14,7 @@
             <!-- Right Editorial Pitch -->
             <div class="col-lg-7">
                 <div class="ps-lg-3">
-                    <span class="upgrade-eyebrow text-brand-primary fw-semibold text-uppercase d-block mb-2">
+                    <span class="upgrade-eyebrow text-brand-primary text-uppercase fw-bold d-block mb-2">
                         Host With Us
                     </span>
 

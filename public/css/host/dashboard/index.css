@@ -1,0 +1,192 @@
+/* Host Dashboard (Inherits tokens from host/layout.css) */
+.host-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-greeting-title {
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-greeting-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-section-title {
+    font-size: 0.98rem;
+    letter-spacing: -0.015em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-primary-btn {
+    font-size: 0.8rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-primary-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+.host-outline-btn {
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-outline-btn:hover {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.host-view-all-link {
+    font-size: 0.78rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-view-all-link:hover {
+    color: var(--admin-primary-hover, #154b34);
+}
+
+/* KPI Cards */
+.host-kpi-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-kpi-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-kpi-value {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-kpi-delta {
+    font-size: 0.75rem;
+}
+
+.host-delta-up {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-delta-flat {
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-delta-down {
+    color: #b91c1c;
+}
+
+.host-delta-label {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Recent Activity Table */
+.host-recent-scroll {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.host-recent-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink-muted, #52635b);
+    border-bottom: 1px solid var(--admin-border, #dce5e0);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.host-recent-table tbody td {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #edf2ef;
+    vertical-align: middle;
+}
+
+.host-recent-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.host-cell-primary {
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 190px;
+}
+
+.host-cell-sub {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    max-width: 190px;
+}
+
+.host-amount-cell {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+    white-space: nowrap;
+}
+
+.host-status-badge {
+    display: inline-block;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.5rem;
+}
+
+.host-badge-approved {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-badge-pending {
+    color: #9a3412;
+    background-color: #fff7ed;
+    border: 1px solid #fed7aa;
+}
+
+.host-badge-cancelled {
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.host-badge-default {
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-empty-state {
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.82rem;
+}
+
+.host-empty-state i {
+    font-size: 1.5rem;
+    color: #93a49b;
+}

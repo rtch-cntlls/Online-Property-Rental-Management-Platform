@@ -1,224 +1,395 @@
 @extends('layouts.host')
+
 @section('title', $property->title . ' • Host Dashboard')
+@section('page_heading', 'Property Details')
 
 @section('content')
 @include('components.sweetAlert')
 
-<div>
-    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+@php
+    $imagesCollection = $property->images ?? collect();
+    $imageCount = $imagesCollection->count();
+    $firstImage = $imagesCollection->first();
+
+    $rawStatus = strtolower(trim((string) ($property->status ?? 'available')));
+    $statusMap = [
+        'available' => ['class' => 'host-show-status-available', 'label' => 'Available'],
+        'occupied'  => ['class' => 'host-show-status-occupied',  'label' => 'Occupied'],
+        'suspended' => ['class' => 'host-show-status-suspended', 'label' => 'Suspended'],
+    ];
+    $statusBadge = $statusMap[$rawStatus] ?? ['class' => 'host-show-status-suspended', 'label' => ucfirst($rawStatus)];
+
+    $nightlyRate = (float) ($property->price_per_night ?? 0);
+    $cleaningFee = (float) ($property->cleaning_fee ?? 0);
+    $serviceFee = (float) ($property->service_fee ?? 0);
+    $minNights = max(1, (int) ($property->fixed_days ?? 1));
+
+    $minStaySubtotal = ($nightlyRate * $minNights) + $cleaningFee + $serviceFee;
+    $platformCut = $minStaySubtotal * 0.03;
+    $estimatedNetPayout = max(0, $minStaySubtotal - $platformCut);
+
+    $checkInFormatted = !empty($property->check_in_time)
+        ? \Carbon\Carbon::parse($property->check_in_time)->format('h:i A')
+        : '2:00 PM';
+    $checkOutFormatted = !empty($property->check_out_time)
+        ? \Carbon\Carbon::parse($property->check_out_time)->format('h:i A')
+        : '12:00 PM';
+
+    $amenitiesList = is_array($property->amenities)
+        ? array_values(array_filter(array_map('trim', $property->amenities)))
+        : [];
+@endphp
+
+<div class="host-prop-show-page">
+    <!-- Top Breadcrumb & Action Bar -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
         <div>
             <nav aria-label="breadcrumb" class="mb-1">
-                <ol class="breadcrumb mb-0 fs-7">
-                    <li class="breadcrumb-item"><a href="{{ route('host.properties') }}" class="text-decoration-none text-secondary">Properties</a></li>
-                    <li class="breadcrumb-item active fw-semibold text-dark">Property View</li>
+                <ol class="breadcrumb host-show-breadcrumb mb-0">
+                    <li class="breadcrumb-item">
+                        <a href="{{ route('host.properties') }}" class="text-decoration-none">Properties</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Listing Overview</li>
                 </ol>
             </nav>
-            <div class="d-flex align-items-center gap-2">
-                <h4 class="fw-bold text-dark mb-0 fs-4">{{ $property->title }}</h4>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h2 class="host-show-title fw-bold mb-0">{{ $property->title }}</h2>
+                <span class="host-show-status-pill rounded-pill fw-semibold d-inline-flex align-items-center gap-2 {{ $statusBadge['class'] }}">
+                    <span class="host-show-status-dot rounded-circle"></span>
+                    <span>{{ $statusBadge['label'] }}</span>
+                </span>
             </div>
-            <p class="text-muted mb-0 fs-7 mt-1">
-                <i class="bi bi-geo-alt text-primary me-1"></i>{{ $property->full_address }}
+
+            <p class="host-show-address mb-0 d-flex align-items-center gap-1">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <span>{{ $property->full_address }}</span>
             </p>
         </div>
 
-        <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#editPropertyModal">
-                <i class="bi bi-pencil me-1"></i> Edit Details
+        <div class="d-flex flex-wrap align-items-center gap-2 align-self-start align-self-md-center">
+            @if($imageCount > 0)
+                <button type="button"
+                        class="btn btn-sm host-show-gallery-btn rounded-3 px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#galleryModal">
+                    <i class="bi bi-images"></i>
+                    <span>Photos ({{ $imageCount }})</span>
+                </button>
+            @endif
+
+            <button type="button"
+                    class="btn btn-sm host-show-edit-btn rounded-3 px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editPropertyModal">
+                <i class="bi bi-pencil-square"></i>
+                <span>Edit Listing</span>
             </button>
             @include('host.pages.properties.edit')
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-3 mb-4 overflow-hidden">
-        <div class="card-body p-2">
-            @if($property->images->isNotEmpty())
-                @php 
-                    $imageCount = $property->images->count();
-                    $firstImage = $property->images->first(); 
-                @endphp
-                
-                <div class="row g-2">
-                    <div class="{{ $imageCount > 1 ? 'col-lg-8' : 'col-12' }}">
-                        <div class="position-relative h-100 rounded-3 overflow-hidden group-hover" style="min-height: 320px; max-height: 420px;">
-                            <img src="{{ asset($firstImage->image_path) }}" class="w-100 h-100 object-fit-cover" alt="Main Photo">
-                        </div>
+    <!-- Bento Media Showcase -->
+    <div class="host-show-gallery-card rounded-3 bg-white border border-light shadow-sm p-2 mb-4 overflow-hidden">
+        @if($imageCount > 0)
+            <div class="row g-2">
+                <div class="{{ $imageCount > 1 ? 'col-12 col-lg-8' : 'col-12' }}">
+                    <div class="host-show-hero-frame position-relative rounded-3 overflow-hidden"
+                         role="button"
+                         tabindex="0"
+                         data-bs-toggle="modal"
+                         data-bs-target="#galleryModal">
+                        <img src="{{ asset($firstImage->image_path) }}"
+                             class="w-100 h-100 object-fit-cover host-show-media-img"
+                             alt="{{ $property->title }} primary photo">
+
+                        @if($imageCount === 1)
+                            <span class="host-show-photo-badge rounded-2 fw-semibold d-inline-flex align-items-center gap-1 position-absolute bottom-0 end-0 m-3">
+                                <i class="bi bi-camera"></i>
+                                <span>1 Photo</span>
+                            </span>
+                        @endif
                     </div>
-                    
-                    @if($imageCount > 1)
-                        <div class="col-lg-4 d-none d-lg-block">
-                            <div class="d-flex flex-column gap-2 h-100">
-                                @foreach($property->images->skip(1)->take(2) as $index => $img)
-                                    <div class="position-relative rounded-3 overflow-hidden flex-fill" style="height: 200px;">
-                                        <img src="{{ asset($img->image_path) }}" class="w-100 h-100 object-fit-cover" alt="Property Photo">
-                                        
-                                        @if($loop->last && $imageCount > 3)
-                                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex align-items-center justify-content-center text-white cursor-pointer" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                                                <div class="text-center">
-                                                    <i class="bi bi-grid-3x3-gap-fill fs-4 d-block mb-1"></i>
-                                                    <span class="fw-medium fs-7">+{{ $imageCount - 3 }} more photos</span>
-                                                </div>
+                </div>
+
+                @if($imageCount > 1)
+                    <div class="col-12 col-lg-4 d-none d-lg-block">
+                        <div class="d-flex flex-column gap-2 h-100">
+                            @foreach($imagesCollection->skip(1)->take(2) as $img)
+                                <div class="host-show-side-frame position-relative rounded-3 overflow-hidden flex-fill"
+                                     role="button"
+                                     tabindex="0"
+                                     data-bs-toggle="modal"
+                                     data-bs-target="#galleryModal">
+                                    <img src="{{ asset($img->image_path) }}"
+                                         class="w-100 h-100 object-fit-cover host-show-media-img"
+                                         alt="{{ $property->title }} gallery photo">
+
+                                    @if($loop->last)
+                                        <div class="host-show-more-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-white">
+                                            <div class="text-center px-3">
+                                                <i class="bi bi-grid-3x3-gap-fill d-block mb-1"></i>
+                                                <span class="fw-semibold d-block">
+                                                    @if($imageCount > 3)
+                                                        +{{ $imageCount - 3 }} More Photos
+                                                    @else
+                                                        View All {{ $imageCount }} Photos
+                                                    @endif
+                                                </span>
                                             </div>
-                                        @endif
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-                </div>
-            @else
-                <div class="bg-light rounded-3 d-flex flex-column align-items-center justify-content-center py-5 border border-dashed">
-                    <i class="bi bi-image text-muted display-6 mb-2"></i>
-                    <p class="text-muted fs-7 mb-0">No property photos uploaded yet</p>
-                </div>
-            @endif
-        </div>
-    </div>
-
-    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-scrollable">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
-                <div class="modal-header border-bottom px-4 py-3">
-                    <h6 class="fw-bold mb-0">Property Gallery ({{ $property->images->count() }})</h6>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="row g-3">
-                        @foreach($property->images as $image)
-                            <div class="col-sm-6 col-md-4">
-                                <div class="rounded-3 overflow-hidden shadow-sm border" style="height: 220px;">
-                                    <img src="{{ asset($image->image_path) }}" class="w-100 h-100 object-fit-cover" alt="Property Image">
+                                        </div>
+                                    @endif
                                 </div>
-                            </div>
-                        @endforeach
+                            @endforeach
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
-        </div>
+        @else
+            <div class="host-show-empty-media rounded-3 d-flex flex-column align-items-center justify-content-center py-5">
+                <i class="bi bi-image mb-2"></i>
+                <p class="mb-0 fw-medium">No property photos uploaded yet</p>
+            </div>
+        @endif
     </div>
 
+    <!-- Main Two-Column Insights & Specs Grid -->
     <div class="row g-4 mb-4">
-        <div class="col-lg-8 d-flex flex-column gap-4">
+        <!-- Left Column: Capacity Metrics, Narrative & Amenities -->
+        <div class="col-12 col-lg-8 d-flex flex-column gap-4">
+            <!-- Capacity KPI Row -->
             <div class="row g-3">
                 <div class="col-6 col-sm-3">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
-                        <div class="text-muted fs-8 text-uppercase fw-semibold mb-1">Capacity</div>
+                    <div class="host-show-spec-card rounded-3 bg-white border border-light shadow-sm p-3 h-100">
+                        <span class="host-show-spec-label text-uppercase fw-bold d-block mb-2">Capacity</span>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-people-fill text-dark fs-5"></i>
-                            <span class="fs-5 fw-bold text-dark">{{ $property->max_guests }}</span>
-                            <span class="fs-8 text-muted">Guests</span>
+                            <span class="host-show-spec-icon rounded-2 d-inline-flex align-items-center justify-content-center">
+                                <i class="bi bi-people"></i>
+                            </span>
+                            <div>
+                                <span class="host-show-spec-num fw-bold">{{ (int) ($property->max_guests ?? 1) }}</span>
+                                <span class="host-show-spec-unit">Guests</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+
                 <div class="col-6 col-sm-3">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
-                        <div class="text-muted fs-8 text-uppercase fw-semibold mb-1">Bedrooms</div>
+                    <div class="host-show-spec-card rounded-3 bg-white border border-light shadow-sm p-3 h-100">
+                        <span class="host-show-spec-label text-uppercase fw-bold d-block mb-2">Bedrooms</span>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-door-closed-fill text-dark fs-5"></i>
-                            <span class="fs-5 fw-bold text-dark">{{ $property->bedrooms }}</span>
-                            <span class="fs-8 text-muted">Rooms</span>
+                            <span class="host-show-spec-icon rounded-2 d-inline-flex align-items-center justify-content-center">
+                                <i class="bi bi-door-closed"></i>
+                            </span>
+                            <div>
+                                <span class="host-show-spec-num fw-bold">{{ (int) ($property->bedrooms ?? 0) }}</span>
+                                <span class="host-show-spec-unit">Rooms</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+
                 <div class="col-6 col-sm-3">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
-                        <div class="text-muted fs-8 text-uppercase fw-semibold mb-1">Beds</div>
+                    <div class="host-show-spec-card rounded-3 bg-white border border-light shadow-sm p-3 h-100">
+                        <span class="host-show-spec-label text-uppercase fw-bold d-block mb-2">Sleeping</span>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-house-door-fill text-dark fs-5"></i>
-                            <span class="fs-5 fw-bold text-dark">{{ $property->beds }}</span>
-                            <span class="fs-8 text-muted">Beds</span>
+                            <span class="host-show-spec-icon rounded-2 d-inline-flex align-items-center justify-content-center">
+                                <i class="bi bi-lamp"></i>
+                            </span>
+                            <div>
+                                <span class="host-show-spec-num fw-bold">{{ (int) ($property->beds ?? 0) }}</span>
+                                <span class="host-show-spec-unit">Beds</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+
                 <div class="col-6 col-sm-3">
-                    <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
-                        <div class="text-muted fs-8 text-uppercase fw-semibold mb-1">Bathrooms</div>
+                    <div class="host-show-spec-card rounded-3 bg-white border border-light shadow-sm p-3 h-100">
+                        <span class="host-show-spec-label text-uppercase fw-bold d-block mb-2">Bathrooms</span>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-droplet-fill text-dark fs-5"></i>
-                            <span class="fs-5 fw-bold text-dark">{{ $property->bathrooms }}</span>
-                            <span class="fs-8 text-muted">Baths</span>
+                            <span class="host-show-spec-icon rounded-2 d-inline-flex align-items-center justify-content-center">
+                                <i class="bi bi-droplet"></i>
+                            </span>
+                            <div>
+                                <span class="host-show-spec-num fw-bold">{{ (int) ($property->bathrooms ?? 0) }}</span>
+                                <span class="host-show-spec-unit">Baths</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card border-0 shadow-sm rounded-3 flex-fill">
+            <!-- Property Overview Narrative -->
+            <div class="card border border-light bg-white rounded-3 shadow-sm">
+                <div class="card-header bg-white border-bottom border-light px-4 py-3 d-flex align-items-center justify-content-between">
+                    <h3 class="host-show-section-title fw-bold mb-0">About This Property</h3>
+                    <span class="host-show-category-pill rounded-2 text-uppercase fw-bold">
+                        {{ ucfirst((string) ($property->type ?? 'Property')) }}
+                    </span>
+                </div>
                 <div class="card-body p-4">
-                    <h6 class="fw-bold text-dark fs-6 mb-3">About Property</h6>
-                    <p class="text-secondary fs-7 lh-base mb-0" style="white-space: pre-line;">
-                        {{ $property->description ?? 'No description provided for this listing.' }}
-                    </p>
+                    @if(!empty(trim((string) ($property->description ?? ''))))
+                        <p class="host-show-description mb-0">{{ trim((string) $property->description) }}</p>
+                    @else
+                        <p class="host-show-description-empty fst-italic mb-0">
+                            No description provided for this listing. Click "Edit Listing" to add highlights for guests.
+                        </p>
+                    @endif
+                </div>
+            </div>
+
+            <!-- Amenities & Offerings -->
+            <div class="card border border-light bg-white rounded-3 shadow-sm">
+                <div class="card-header bg-white border-bottom border-light px-4 py-3 d-flex align-items-center justify-content-between">
+                    <h3 class="host-show-section-title fw-bold mb-0">Amenities &amp; Inclusions</h3>
+                    <span class="host-show-amenity-count fw-semibold">
+                        {{ count($amenitiesList) }} {{ \Illuminate\Support\Str::plural('Feature', count($amenitiesList)) }}
+                    </span>
+                </div>
+                <div class="card-body p-4">
+                    @if(count($amenitiesList) > 0)
+                        <div class="row g-3">
+                            @foreach($amenitiesList as $amenity)
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="host-show-amenity-chip rounded-3 border border-light px-3 py-2 d-flex align-items-center gap-2 h-100">
+                                        <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+                                        <span class="text-truncate fw-medium">{{ $amenity }}</span>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="host-show-description-empty fst-italic mb-0">
+                            No amenities selected yet for this listing.
+                        </p>
+                    @endif
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm rounded-3 h-100">
+        <!-- Right Column: Pricing, Stay Rules & Payout Insights -->
+        <div class="col-12 col-lg-4">
+            <div class="card border border-light bg-white rounded-3 shadow-sm h-100">
+                <div class="card-header bg-white border-bottom border-light px-4 py-3">
+                    <span class="host-show-spec-label text-uppercase fw-bold d-block">Pricing &amp; Stay Policy</span>
+                </div>
+
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                     <div>
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div>
-                                <div class="text-muted fs-8 text-uppercase fw-semibold">Nightly Rate</div>
-                                <h3 class="fw-bold text-dark mb-0">₱{{ number_format($property->price_per_night, 2) }}</h3>
+                        <!-- Nightly Rate Hero -->
+                        <div class="pb-3 mb-3 border-bottom border-light">
+                            <div class="d-flex align-items-baseline justify-content-between gap-2">
+                                <div>
+                                    <span class="host-show-rate-val fw-bold ">
+                                        &#8369;{{ number_format($nightlyRate, 2) }}
+                                    </span>
+                                    <span class="host-show-rate-unit">/ night</span>
+                                </div>
                             </div>
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fs-8">
-                                {{ ucfirst($property->type) }}
+                        </div>
+
+                        <!-- Check-in / Check-out Schedule Box -->
+                        <div class="host-show-schedule-box rounded-3 border border-light p-3 mb-3">
+                            <div class="row g-2 text-center">
+                                <div class="col-6 border-end border-light">
+                                    <span class="host-show-spec-label text-uppercase fw-bold d-block mb-1">Check-In</span>
+                                    <span class="host-show-time-val fw-bold ">{{ $checkInFormatted }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <span class="host-show-spec-label text-uppercase fw-bold d-block mb-1">Check-Out</span>
+                                    <span class="host-show-time-val fw-bold ">{{ $checkOutFormatted }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Policy Rows -->
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-light host-show-policy-row">
+                            <span class="host-show-policy-key d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-calendar2-check"></i>
+                                <span>Minimum Stay</span>
+                            </span>
+                            <span class="host-show-policy-val fw-bold">
+                                {{ $minNights }} {{ \Illuminate\Support\Str::plural('night', $minNights) }}
                             </span>
                         </div>
 
-                        <div class="bg-light rounded-3 p-3 mb-3 border">
-                            <div class="row g-2 text-center">
-                                <div class="col-6 border-end">
-                                    <span class="d-block text-muted fs-8 text-uppercase fw-medium">Check-In</span>
-                                    <span class="fw-bold text-dark fs-7">{{ \Carbon\Carbon::parse($property->check_in_time)->format('h:i A') }}</span>
-                                </div>
-                                <div class="col-6">
-                                    <span class="d-block text-muted fs-8 text-uppercase fw-medium">Check-Out</span>
-                                    <span class="fw-bold text-dark fs-7">{{ \Carbon\Carbon::parse($property->check_out_time)->format('h:i A') }}</span>
-                                </div>
-                            </div>
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-light host-show-policy-row">
+                            <span class="host-show-policy-key d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-stars"></i>
+                                <span>Cleaning Fee</span>
+                            </span>
+                            <span class="host-show-policy-val fw-semibold ">
+                                &#8369;{{ number_format($cleaningFee, 2) }}
+                            </span>
                         </div>
 
-                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom fs-7">
-                            <span class="text-muted"><i class="bi bi-calendar-event me-2"></i>Min. Stay Required</span>
-                            <span class="fw-bold text-dark">{{ $property->fixed_days ?? 1 }} {{ Str::plural('night', $property->fixed_days) }}</span>
+                        <div class="d-flex justify-content-between align-items-center py-2 mb-3 host-show-policy-row">
+                            <span class="host-show-policy-key d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-shield-check"></i>
+                                <span>Service Fee</span>
+                            </span>
+                            <span class="host-show-policy-val fw-semibold ">
+                                &#8369;{{ number_format($serviceFee, 2) }}
+                            </span>
                         </div>
                     </div>
 
-                    @if($property->cleaning_fee || $property->service_fee)
-                        <div class="mt-3 pt-2">
-                            <span class="d-block fw-semibold text-dark fs-8 text-uppercase mb-2">Additional Charges</span>
-                            @if($property->cleaning_fee)
-                            <div class="d-flex justify-content-between py-1 fs-7 text-secondary">
-                                <span>Cleaning Fee</span>
-                                <span class="fw-medium text-dark">₱{{ number_format($property->cleaning_fee, 2) }}</span>
-                            </div>
-                            @endif
-                            @if($property->service_fee)
-                            <div class="d-flex justify-content-between py-1 fs-7 text-secondary">
-                                <span>Service Fee</span>
-                                <span class="fw-medium text-dark">₱{{ number_format($property->service_fee, 2) }}</span>
-                            </div>
-                            @endif
+                    <!-- Insightful Host Earnings Simulator Box -->
+                    <div class="host-show-earnings-card rounded-3 border border-light p-3 mt-2">
+                        <span class="host-show-spec-label text-uppercase fw-bold d-block mb-2">
+                            Min-Stay Earnings Insight ({{ $minNights }} {{ \Illuminate\Support\Str::plural('Night', $minNights) }})
+                        </span>
+
+                        <div class="d-flex justify-content-between align-items-center mb-1 host-show-insight-line">
+                            <span>Guest Booking Total</span>
+                            <span class="fw-semibold ">&#8369;{{ number_format($minStaySubtotal, 2) }}</span>
                         </div>
-                    @endif
+
+                        <div class="d-flex justify-content-between align-items-center mb-2 host-show-insight-line">
+                            <span>Platform Fee (3%)</span>
+                            <span class="host-show-insight-fee fw-semibold ">- &#8369;{{ number_format($platformCut, 2) }}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top border-light host-show-insight-total">
+                            <span class="fw-bold">Est. Net Payout</span>
+                            <span class="host-show-insight-net fw-bold ">
+                                &#8369;{{ number_format($estimatedNetPayout, 2) }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    @if($property->amenities && is_array($property->amenities))
-        <div class="card border-0 shadow-sm rounded-3">
-            <div class="card-body p-4">
-                <h6 class="fw-bold text-dark mb-3 fs-6">Amenities & Offerings</h6>
-                <div class="row g-2 g-md-3">
-                    @foreach($property->amenities as $amenity)
-                        <div class="col-6 col-md-6 col-lg-4">
-                            <div class="d-flex align-items-center p-2 p-md-2 rounded-2 bg-light border border-light h-100">
-                                <i class="bi bi-check-circle-fill text-success me-2 fs-7 flex-shrink-0"></i>
-                                <span class="fs-7 fw-medium text-dark text-truncate">{{ $amenity }}</span>
-                            </div>
+    <!-- Full Gallery Lightbox Modal -->
+    @if($imageCount > 0)
+        <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content rounded-3 border border-light shadow overflow-hidden bg-white">
+                    <div class="modal-header host-show-modal-header border-bottom border-light px-4 py-3">
+                        <h6 class="modal-title fw-bold mb-0" id="galleryModalLabel">
+                            Property Gallery ({{ $imageCount }} {{ \Illuminate\Support\Str::plural('Photo', $imageCount) }})
+                        </h6>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            @foreach($imagesCollection as $index => $image)
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="host-show-modal-thumb rounded-3 overflow-hidden border border-light shadow-sm position-relative">
+                                        <img src="{{ asset($image->image_path) }}"
+                                             class="w-100 h-100 object-fit-cover"
+                                             alt="{{ $property->title }} photo {{ $index + 1 }}">
+                                        <span class="host-show-photo-badge rounded-2 fw-semibold position-absolute bottom-0 end-0 m-2">
+                                            #{{ $index + 1 }}
+                                        </span>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
-                    @endforeach
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,66 +1,99 @@
-<div class="card border-0 rounded-4 shadow-sm bg-white mb-2 p-3">
-    <div class="card-header bg-white border-0 pt-3 px-3 pb-1 d-flex align-items-center justify-content-between">
+<section class="host-table-card rounded-3 bg-white border border-light shadow-sm overflow-hidden">
+    <div class="d-flex align-items-center justify-content-between gap-2 px-4 py-3 border-bottom host-card-header">
         <div>
-            <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; color: #0f172a; letter-spacing: -0.02em;">Recent Activity</h6>
+            <span class="host-eyebrow text-uppercase fw-bold d-block">
+                Bookings
+            </span>
+            <h3 class="host-section-title fw-bold mb-0">
+                Recent Activity
+            </h3>
         </div>
+
+        <a href="{{ route('host.reservations') }}"
+           class="host-view-all-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-1">
+            <span>View all</span>
+            <i class="bi bi-arrow-right"></i>
+        </a>
     </div>
 
-    <div class="card-body px-0 pb-0 pt-1">
-        <div class="table-responsive" style="height: 300px; overflow-y: auto;">
-            <table class="table align-middle mb-0" style="font-size: 11px;">
-                <thead class="sticky-top bg-white" style="z-index: 1;">
-                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #f1f5f9;">
-                        <th class="text-uppercase tracking-wider ps-3 py-2" style="font-size: 9px; font-weight: 700; color: #64748b; width: 25%;">Property</th>
-                        <th class="text-uppercase tracking-wider py-2" style="font-size: 9px; font-weight: 700; color: #64748b;">Guest</th>
-                        <th class="text-uppercase tracking-wider py-2" style="font-size: 9px; font-weight: 700; color: #64748b;">Schedule</th>
-                        <th class="text-uppercase tracking-wider py-2" style="font-size: 9px; font-weight: 700; color: #64748b;">Status</th>
-                        <th class="text-uppercase tracking-wider pe-3 py-2 text-end" style="font-size: 9px; font-weight: 700; color: #64748b;">Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($recentReservations as $reservation)
-                        <tr style="border-bottom: 1px solid #f1f5f9; height: 52px;">
-                            <td class="ps-3 py-2">
-                                <div class="fw-semibold text-dark text-truncate" style="max-width: 180px; color: #0f172a !important;">
-                                    {{ $reservation->property->title }}
+    <div class="table-responsive host-recent-scroll">
+        <table class="table host-recent-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Property</th>
+                    <th>Guest</th>
+                    <th>Schedule</th>
+                    <th>Status</th>
+                    <th class="pe-4 text-end">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($recentReservations as $reservation)
+                    @php
+                        $propertyTitle = $reservation->property->title ?? 'Listing Unavailable';
+                        $guestName = $reservation->user->name ?? 'Guest';
+                        $guestEmail = $reservation->user->email ?? '';
+                        $checkIn = $reservation->check_in ? \Carbon\Carbon::parse($reservation->check_in) : null;
+                        $checkOut = $reservation->check_out ? \Carbon\Carbon::parse($reservation->check_out) : null;
+                        $nights = ($checkIn && $checkOut) ? max(1, $checkIn->diffInDays($checkOut)) : 0;
+
+                        $statusKey = strtolower((string) ($reservation->status ?? 'pending'));
+                        $statusClass = match ($statusKey) {
+                            'approved', 'confirmed' => 'host-badge-approved',
+                            'pending' => 'host-badge-pending',
+                            'cancelled', 'declined', 'rejected' => 'host-badge-cancelled',
+                            default => 'host-badge-default',
+                        };
+                    @endphp
+                    <tr>
+                        <td class="ps-4">
+                            <div class="host-cell-primary fw-semibold text-truncate" title="{{ $propertyTitle }}">
+                                {{ $propertyTitle }}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="host-cell-primary fw-medium text-truncate">
+                                {{ $guestName }}
+                            </div>
+                            @if($guestEmail !== '')
+                                <div class="host-cell-sub text-truncate">
+                                    {{ $guestEmail }}
                                 </div>
-                            </td>
-                            <td class="py-2">
-                                <div class="fw-medium text-dark" style="color: #334155 !important;">{{ $reservation->user->name }}</div>
-                                <div style="font-size: 12px;">{{ $reservation->user->email }}</div>
-                            </td>
-                            <td class="py-2 text-muted">
-                                <div class="fw-medium" style="color: #475569;">{{ \Carbon\Carbon::parse($reservation->check_in)->format('M d') }} - {{ \Carbon\Carbon::parse($reservation->check_out)->format('M d, Y') }}</div>
-                                <div style="font-size: 12px;">{{ \Carbon\Carbon::parse($reservation->check_in)->diffInDays($reservation->check_out) }} nights</div>
-                            </td>
-                            <td class="py-2">
-                                @php
-                                    $status = strtolower($reservation->status);
-                                    $badgeStyle = match($status) {
-                                        'approved', 'confirmed' => 'background-color: #f0fdf4; color: #166534;',
-                                        'pending' => 'background-color: #fff7ed; color: #9a3412;',
-                                        'cancelled', 'declined', 'rejected' => 'background-color: #fef2f2; color: #991b1b;',
-                                        default => 'background-color: #f8fafc; color: #475569;'
-                                    };
-                                @endphp
-                                <span class="badge rounded-2 px-2 py-1 fw-semibold text-uppercase" style="font-size: 9px; letter-spacing: 0.03em; {{ $badgeStyle }}">
-                                    {{ $reservation->status }}
-                                </span>
-                            </td>
-                            <td class="pe-3 py-2 text-end fw-bold text-dark" style="color: #0f172a !important;">
-                                ₱{{ number_format($reservation->total_price, 0) }}
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="text-center py-5 text-muted" style="font-size: 12px; height: 260px;">
-                                <i class="bi bi-inbox d-block mb-1 fs-4" style="color: #cbd5e1;"></i>
-                                No recent reservations found.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+                            @endif
+                        </td>
+                        <td>
+                            @if($checkIn && $checkOut)
+                                <div class="host-cell-primary fw-medium">
+                                    {{ $checkIn->format('M d') }} - {{ $checkOut->format('M d, Y') }}
+                                </div>
+                                <div class="host-cell-sub">
+                                    {{ $nights }} {{ \Illuminate\Support\Str::plural('night', $nights) }}
+                                </div>
+                            @else
+                                <span class="host-cell-sub">Dates pending</span>
+                            @endif
+                        </td>
+                        <td>
+                            <span class="host-status-badge rounded-2 text-uppercase fw-bold {{ $statusClass }}">
+                                {{ $reservation->status ?? 'pending' }}
+                            </span>
+                        </td>
+                        <td class="pe-4 text-end fw-bold host-amount-cell">
+                            &#8369;{{ number_format((float) ($reservation->total_price ?? 0), 0) }}
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <div class="host-empty-state py-3">
+                                <i class="bi bi-inbox d-block mb-2"></i>
+                                <div class="fw-semibold">No recent reservations found</div>
+                                <span class="d-block mt-1">New guest booking requests will appear here.</span>
+                            </div>
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
-</div>
+</section>

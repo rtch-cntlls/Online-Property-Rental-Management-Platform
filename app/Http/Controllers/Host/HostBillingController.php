@@ -4,159 +4,338 @@ namespace App\Http\Controllers\Host;
 
 use App\Http\Controllers\Controller;
 use App\Models\Reservation;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class HostBillingController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View|RedirectResponse|StreamedResponse
     {
-        $userId = Auth::id();
+        try {
+            $userId = Auth::id();
+            if (!$userId) {
+                return redirect()->route('login');
+            }
 
-        $query = Reservation::with(['property', 'user'])
-            ->whereHas('property', function ($q) use ($userId) {
-                $q->where('user_id', $userId);
-            })
-            ->whereIn('status', ['approved', 'confirmed']);
+            $query = Reservation::with(['property', 'user'])
+                ->whereHas('property', function ($q) use ($userId) {
+                    $q->where('user_id', $userId);
+                })
+                ->whereIn('status', ['approved', 'confirmed']);
 
-        if ($request->filled('keyword')) {
-            $keyword = $request->keyword;
-            $query->where(function($q) use ($keyword) {
-                $q->whereHas('user', function($userQuery) use ($keyword) {
-                    $userQuery->where('name', 'like', "%{$keyword}%")
+            if ($request->filled('keyword')) {
+                $keyword = trim((string) $request->input('keyword'));
+                $query->where(function ($q) use ($keyword) {
+                    $q->whereHas('user', function ($userQuery) use ($keyword) {
+                        $userQuery->where('name', 'like', "%{$keyword}%")
                             ->orWhere('email', 'like', "%{$keyword}%");
-                })->orWhereHas('property', function($propQuery) use ($keyword) {
-                    $propQuery->where('title', 'like', "%{$keyword}%");
+                    })->orWhereHas('property', function ($propQuery) use ($keyword) {
+                        $propQuery->where('title', 'like', "%{$keyword}%");
+                    });
                 });
-            });
-        }
-
-        if ($request->filled('status') && $request->status !== 'all') {
-            $query->where('status', $request->status);
-        }
-
-        if ($request->filled('date_range')) {
-            switch ($request->date_range) {
-                case 'today':
-                    $query->whereDate('created_at', Carbon::today());
-                    break;
-                case 'this_week':
-                    $query->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
-                    break;
-                case 'this_month':
-                    $query->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
-                    break;
-                case 'last_30_days':
-                    $query->where('created_at', '>=', Carbon::now()->subDays(30));
-                    break;
             }
-        }
 
-        $transactions = $query->latest()->paginate(10);
+            $statusFilter = (string) $request->input('status', 'all');
+            if (in_array($statusFilter, ['confirmed', 'approved'], true)) {
+                if ($statusFilter === 'confirmed') {
+                    $query->where(function ($q) {
+                        $q->where('status', 'confirmed')
+                            ->orWhereNotNull('paid_at');
+                    });
+                } else {
+                    $query->where('status', 'approved')
+                        ->whereNull('paid_at');
+                }
+            }
 
-        $earningsQuery = Reservation::whereHas('property', function ($q) use ($userId) {
+            $rangeFilter = (string) $request->input('date_range', '');
+            if ($rangeFilter !== '') {
+                $now = Carbon::now();
+                switch ($rangeFilter) {
+                    case 'today':
+                        $query->whereDate('created_at', Carbon::today());
+                        break;
+                    case 'this_week':
+                        $query->whereBetween('created_at', [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()]);
+                        break;
+                    case 'this_month':
+                        $query->whereBetween('created_at', [$now->copy()->startOfMonth(), $now->copy()->endOfMonth()]);
+                        break;
+                    case 'last_30_days':
+                        $query->where('created_at', '>=', $now->copy()->subDays(30));
+                        break;
+                }
+            }
+
+            if ($request->input('export') === 'csv') {
+                return $this->exportCsv((clone $query)->latest()->get());
+            }
+
+            $transactions = $query->latest()->paginate(10);
+
+            $earningsQuery = Reservation::whereHas('property', function ($q) use ($userId) {
                 $q->where('user_id', $userId);
-            })
-            ->where('status', 'approved');
+            })->where('status', 'approved');
 
-        $currentMonthReceivables = (clone $earningsQuery)
-            ->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
-            ->sum('total_price');
+            $now = Carbon::now();
+            $prevMonth = $now->copy()->subMonth();
 
-        $lastMonthReceivables = (clone $earningsQuery)
-            ->whereBetween('created_at', [Carbon::now()->subMonth()->startOfMonth(), Carbon::now()->subMonth()->endOfMonth()])
-            ->sum('total_price');
+            $currentMonthReceivables = (float) ((clone $earningsQuery)
+                ->whereBetween('created_at', [$now->copy()->startOfMonth(), $now->copy()->endOfMonth()])
+                ->sum('total_price') ?? 0);
 
-        $currentMonthEarnings = (clone $earningsQuery)
-            ->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
-            ->sum('host_earnings');
+            $lastMonthReceivables = (float) ((clone $earningsQuery)
+                ->whereBetween('created_at', [$prevMonth->copy()->startOfMonth(), $prevMonth->copy()->endOfMonth()])
+                ->sum('total_price') ?? 0);
 
-        $lastMonthEarnings = (clone $earningsQuery)
-            ->whereBetween('created_at', [Carbon::now()->subMonth()->startOfMonth(), Carbon::now()->subMonth()->endOfMonth()])
-            ->sum('host_earnings');
+            $currentMonthEarnings = (float) ((clone $earningsQuery)
+                ->whereBetween('created_at', [$now->copy()->startOfMonth(), $now->copy()->endOfMonth()])
+                ->sum('host_earnings') ?? 0);
 
-        $receivablesGrowth = $lastMonthReceivables > 0 
-            ? (($currentMonthReceivables - $lastMonthReceivables) / $lastMonthReceivables) * 100 
-            : ($currentMonthReceivables > 0 ? 100 : 0);
+            $lastMonthEarnings = (float) ((clone $earningsQuery)
+                ->whereBetween('created_at', [$prevMonth->copy()->startOfMonth(), $prevMonth->copy()->endOfMonth()])
+                ->sum('host_earnings') ?? 0);
 
-        $earningsGrowth = $lastMonthEarnings > 0 
-            ? (($currentMonthEarnings - $lastMonthEarnings) / $lastMonthEarnings) * 100 
-            : ($currentMonthEarnings > 0 ? 100 : 0);
+            $receivablesGrowth = $lastMonthReceivables > 0.0
+                ? (($currentMonthReceivables - $lastMonthReceivables) / $lastMonthReceivables) * 100.0
+                : ($currentMonthReceivables > 0.0 ? 100.0 : 0.0);
 
-        $totalReceivables = (clone $earningsQuery)->sum('total_price');
-        $totalNetEarnings = (clone $earningsQuery)->sum('host_earnings');
+            $earningsGrowth = $lastMonthEarnings > 0.0
+                ? (($currentMonthEarnings - $lastMonthEarnings) / $lastMonthEarnings) * 100.0
+                : ($currentMonthEarnings > 0.0 ? 100.0 : 0.0);
 
-        $formatNumber = function ($number) {
-            if ($number >= 1000000) {
-                return number_format($number / 1000000, 1) . 'M';
-            } elseif ($number >= 1000) {
-                return number_format($number / 1000, 1) . 'K';
+            $totalReceivables = (float) ((clone $earningsQuery)->sum('total_price') ?? 0);
+            $totalNetEarnings = (float) ((clone $earningsQuery)->sum('host_earnings') ?? 0);
+
+            $cards = [
+                [
+                    'title'       => 'Total Receivables',
+                    'value'       => $this->formatCompactCurrency($totalReceivables),
+                    'growth'      => round($receivablesGrowth, 1),
+                    'is_positive' => $receivablesGrowth > 0.0,
+                    'is_neutral'  => $receivablesGrowth == 0.0,
+                    'is_currency' => true,
+                    'show_trend'  => true,
+                ],
+                [
+                    'title'       => 'Net Host Earnings',
+                    'value'       => $this->formatCompactCurrency($totalNetEarnings),
+                    'growth'      => round($earningsGrowth, 1),
+                    'is_positive' => $earningsGrowth > 0.0,
+                    'is_neutral'  => $earningsGrowth == 0.0,
+                    'is_currency' => true,
+                    'show_trend'  => true,
+                ],
+            ];
+
+            return view('host.pages.billing.index', compact('transactions', 'cards'));
+        } catch (QueryException $e) {
+            Log::error('Database error loading host billing transactions.', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
+            ]);
+
+            return view('host.pages.billing.index', $this->getFallbackBillingData())
+                ->with('error', 'Unable to load billing transactions right now due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error loading host billing transactions.', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
+            ]);
+
+            return view('host.pages.billing.index', $this->getFallbackBillingData())
+                ->with('error', 'Something went wrong while loading your billing transactions.');
+        }
+    }
+
+    public function cancelReservation(int|string $id): RedirectResponse
+    {
+        try {
+            $userId = Auth::id();
+            if (!$userId) {
+                return redirect()->route('login');
             }
-            return number_format($number, 2);
-        };
 
-       $cards = [
-            [
-                'title' => 'Total Receivables',
-                'value' => $formatNumber($totalReceivables),
-                'growth' => round($receivablesGrowth, 1),
-                'is_positive' => $receivablesGrowth >= 0,
-                'icon' => 'bi-wallet2',
-            ],
-            [
-                'title' => 'Net Host Earnings',
-                'value' => $formatNumber($totalNetEarnings),
-                'growth' => round($earningsGrowth, 1),
-                'is_positive' => $earningsGrowth >= 0,
-                'icon' => 'bi-cash-stack',
-            ]
-        ];
+            $reservation = Reservation::where('id', $id)
+                ->whereHas('property', function ($q) use ($userId) {
+                    $q->where('user_id', $userId);
+                })->firstOrFail();
 
-        return view('host.pages.billing.index', compact('transactions', 'cards'));
+            $reservation->update([
+                'status' => 'cancelled',
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('success', 'Reservation has been marked as Cancelled.');
+        } catch (ModelNotFoundException $e) {
+            return redirect()
+                ->back()
+                ->with('error', 'Reservation record was not found or is not accessible.');
+        } catch (QueryException $e) {
+            Log::error('Database error cancelling reservation from billing.', [
+                'user_id'        => Auth::id(),
+                'reservation_id' => $id,
+                'error'          => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('error', 'Unable to cancel reservation due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error cancelling reservation from billing.', [
+                'user_id'        => Auth::id(),
+                'reservation_id' => $id,
+                'error'          => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('error', 'Something went wrong while cancelling the reservation.');
+        }
     }
 
-    public function cancelReservation($id)
+    public function completeCashPayment(int|string $id): RedirectResponse
     {
-        $reservation = Reservation::where('id', $id)
-            ->whereHas('property', function ($q) {
-                $q->where('user_id', auth()->id());
-            })->firstOrFail();
+        try {
+            $userId = Auth::id();
+            if (!$userId) {
+                return redirect()->route('login');
+            }
 
-        $reservation->update([
-            'status' => 'cancelled'
-        ]);
+            $reservation = Reservation::with('property')
+                ->where('id', $id)
+                ->whereHas('property', function ($q) use ($userId) {
+                    $q->where('user_id', $userId);
+                })->firstOrFail();
 
-        return back()->with('success', 'Reservation has been marked as Cancelled.');
+            $reservation->update([
+                'status'                => 'approved',
+                'payment_method'        => 'Cash',
+                'transaction_reference' => 'CASH-' . strtoupper(Str::random(10)),
+                'paid_at'               => Carbon::now(),
+            ]);
+
+            if ($reservation->property) {
+                $today = Carbon::today();
+                $checkIn = Carbon::parse($reservation->check_in)->startOfDay();
+                $checkOut = Carbon::parse($reservation->check_out)->endOfDay();
+
+                if ($today->betweenIncluded($checkIn, $checkOut)) {
+                    $reservation->property->update([
+                        'status' => 'occupied',
+                    ]);
+                }
+            }
+
+            return redirect()
+                ->back()
+                ->with('success', 'Cash transaction settled and reservation confirmed.');
+        } catch (ModelNotFoundException $e) {
+            return redirect()
+                ->back()
+                ->with('error', 'Reservation record was not found or is not accessible.');
+        } catch (QueryException $e) {
+            Log::error('Database error completing cash payment.', [
+                'user_id'        => Auth::id(),
+                'reservation_id' => $id,
+                'error'          => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('error', 'Unable to settle cash payment due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error completing cash payment.', [
+                'user_id'        => Auth::id(),
+                'reservation_id' => $id,
+                'error'          => $e->getMessage(),
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('error', 'Something went wrong while settling the cash payment.');
+        }
     }
 
-    public function completeCashPayment($id)
+    private function formatCompactCurrency(float $number): string
     {
-        $reservation = Reservation::with('property')->where('id', $id)
-            ->whereHas('property', function ($q) {
-                $q->where('user_id', auth()->id());
-            })->firstOrFail();
+        if ($number >= 1000000.0) {
+            return number_format($number / 1000000.0, 1) . 'M';
+        }
+        if ($number >= 1000.0) {
+            return number_format($number / 1000.0, 1) . 'K';
+        }
+        return number_format($number, 2);
+    }
 
-        $reservation->update([
-            'status' => 'approved',
-            'payment_method' => 'Cash',
-            'transaction_reference' => 'CASH-' . strtoupper(Str::random(10)),
-            'paid_at' => now()
-        ]);
+    private function exportCsv($rows): StreamedResponse
+    {
+        $filename = 'billing-transactions-' . Carbon::now()->format('Y-m-d') . '.csv';
 
-        if ($reservation->property) {
-            $today = Carbon::today();
-            $checkIn = Carbon::parse($reservation->check_in)->startOfDay();
-            $checkOut = Carbon::parse($reservation->check_out)->endOfDay();
+        return response()->streamDownload(function () use ($rows) {
+            $handle = fopen('php://output', 'w');
+            if ($handle === false) {
+                return;
+            }
 
-            if ($today->betweenIncluded($checkIn, $checkOut)) {
-                $reservation->property->update([
-                    'status' => 'occupied'
+            fputcsv($handle, ['Guest Name', 'Guest Email', 'Property', 'Net Share (PHP)', 'Settlement Status', 'Date']);
+
+            foreach ($rows as $tx) {
+                $status = !empty($tx->paid_at)
+                    ? 'Paid'
+                    : (in_array((string) $tx->status, ['rejected', 'cancelled'], true) ? 'Cancelled' : 'Pending');
+
+                fputcsv($handle, [
+                    $tx->user->name ?? 'Deleted Profile',
+                    $tx->user->email ?? 'No email available',
+                    $tx->property->title ?? 'Listing Unavailable',
+                    number_format((float) ($tx->host_earnings ?? 0), 2, '.', ''),
+                    $status,
+                    $tx->created_at ? $tx->created_at->format('Y-m-d') : '',
                 ]);
             }
-        }
 
-        return back()->with('success', 'Cash transaction settled and reservation confirmed!');
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    private function getFallbackBillingData(): array
+    {
+        return [
+            'transactions' => new LengthAwarePaginator([], 0, 10, 1),
+            'cards'        => [
+                [
+                    'title'       => 'Total Receivables',
+                    'value'       => '0.00',
+                    'growth'      => 0.0,
+                    'is_positive' => false,
+                    'is_neutral'  => true,
+                    'is_currency' => true,
+                    'show_trend'  => true,
+                ],
+                [
+                    'title'       => 'Net Host Earnings',
+                    'value'       => '0.00',
+                    'growth'      => 0.0,
+                    'is_positive' => false,
+                    'is_neutral'  => true,
+                    'is_currency' => true,
+                    'show_trend'  => true,
+                ],
+            ],
+        ];
     }
 }

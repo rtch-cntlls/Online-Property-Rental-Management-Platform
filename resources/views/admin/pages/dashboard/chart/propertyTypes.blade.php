@@ -85,7 +85,7 @@
             </div>
         </div>
     @else
-        <div class="dash-empty-box rounded-4 border text-center py-5 px-3 my-auto">
+        <div class="dash-empty-box rounded-3 border text-center py-5 px-3 my-auto">
             <p class="dash-empty-text fw-medium mb-0">No property categories indexed yet.</p>
         </div>
     @endif

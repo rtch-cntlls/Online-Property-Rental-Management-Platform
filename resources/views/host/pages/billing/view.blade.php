@@ -1,94 +1,144 @@
-<div class="modal fade" id="txModal{{ $tx->id }}" tabindex="-1" aria-hidden="true">
+@php
+    $hostEarnings = (float) ($tx->host_earnings ?? 0);
+    $grossTotal = (float) ($tx->total_price ?? 0);
+    $reference = trim((string) ($tx->transaction_reference ?? ''));
+    $guestName = trim((string) ($tx->user->name ?? 'Deleted Profile'));
+    $guestEmail = trim((string) ($tx->user->email ?? ''));
+    $method = trim((string) ($tx->payment_method ?? ''));
+    $propertyTitle = trim((string) ($tx->property->title ?? 'Untitled Property'));
+
+    $checkInText = !empty($tx->check_in)
+        ? \Carbon\Carbon::parse($tx->check_in)->format('M d, Y')
+        : 'N/A';
+    $checkOutText = !empty($tx->check_out)
+        ? \Carbon\Carbon::parse($tx->check_out)->format('M d, Y')
+        : 'N/A';
+
+    $isPaid = !empty($tx->paid_at);
+    $isCancelled = in_array($tx->status ?? null, ['rejected', 'cancelled'], true);
+@endphp
+
+<div class="modal fade"
+     id="txModal{{ $tx->id }}"
+     tabindex="-1"
+     aria-labelledby="txModalLabel{{ $tx->id }}"
+     aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg rounded-3 overflow-hidden bg-white">
-            
-            <div class="modal-header border-bottom border-light px-4 py-3 bg-white">
+        <div class="modal-content host-tx-modal rounded-3 border border-light shadow-sm overflow-hidden bg-white">
+
+            <!-- Modal Header -->
+            <div class="modal-header host-tx-header border-bottom border-light px-4 py-3 bg-white">
                 <div>
-                    <h6 class="modal-title fw-bold text-dark mb-0">Transaction Specifications</h6>
-                    <small class="text-muted">Ledger audit details for this billing breakdown</small>
+                    <h6 class="modal-title fw-bold mb-1" id="txModalLabel{{ $tx->id }}">
+                        Transaction Specifications
+                    </h6>
+                    <p class="host-tx-subtitle mb-0">
+                        Ledger breakdown and settlement details for booking #{{ $tx->id }}.
+                    </p>
                 </div>
-                <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button"
+                        class="btn-close shadow-none"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
             </div>
 
+            <!-- Modal Body -->
             <div class="modal-body p-0">
                 <div class="row g-0">
-                    
-                    <div class="col-md-5 bg-light-subtle border-end border-light p-4 d-flex flex-column justify-content-between">
+
+                    <!-- Left Column: Payout & Settlement -->
+                    <div class="col-12 col-md-5 host-tx-summary-col border-end border-light p-4 d-flex flex-column justify-content-between">
                         <div>
-                            <span class="text-muted text-uppercase tracking-wider fw-semibold small d-block mb-1">Host Net Payout</span>
-                            <h2 class="fw-bold text-success mb-3">₱{{ number_format($tx->host_earnings, 2) }}</h2>
-                            
-                            <div class="mb-4">
-                                <span class="text-secondary small d-block mb-1">Settlement Flag</span>
-                                @if(!empty($tx->paid_at))
-                                    <span class="badge-status badge-status-success d-inline-flex align-items-center">
-                                        <i class="bi bi-check-circle-fill me-1"></i> Paid & Secured
-                                    </span>
-                                @elseif($tx->status === 'rejected' || $tx->status === 'cancelled')
-                                    <span class="badge-status badge-status-danger d-inline-flex align-items-center">
-                                        <i class="bi bi-dash-circle-fill me-1"></i> Cancelled
-                                    </span>
-                                @else
-                                    <span class="badge-status badge-status-warning d-inline-flex align-items-center">
-                                        <i class="bi bi-hourglass-split me-1"></i> Awaiting Cash
-                                    </span>
-                                @endif
+                            <span class="host-tx-eyebrow text-uppercase fw-bold d-block mb-1">
+                                Host Net Payout
+                            </span>
+                            <div class="host-tx-payout fw-bold  mb-3">
+                                &#8369;{{ number_format($hostEarnings, 2) }}
                             </div>
+
+                            <span class="host-tx-label d-block mb-2">Settlement Status</span>
+                            @if($isPaid)
+                                <span class="host-tx-badge host-tx-badge-paid rounded-pill d-inline-flex align-items-center gap-1 fw-semibold">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <span>Paid &amp; Settled</span>
+                                </span>
+                            @elseif($isCancelled)
+                                <span class="host-tx-badge host-tx-badge-cancelled rounded-pill d-inline-flex align-items-center gap-1 fw-semibold">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                    <span>Cancelled</span>
+                                </span>
+                            @else
+                                <span class="host-tx-badge host-tx-badge-pending rounded-pill d-inline-flex align-items-center gap-1 fw-semibold">
+                                    <i class="bi bi-clock-history"></i>
+                                    <span>Pending Settlement</span>
+                                </span>
+                            @endif
                         </div>
 
-                        <div class="pt-3 border-top border-light-subtle">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="text-secondary small">Gross Charged</span>
-                                <span class="text-dark fw-bold small">₱{{ number_format($tx->total_price, 2) }}</span>
-                            </div>
+                        <div class="pt-3 mt-4 border-top border-light d-flex align-items-center justify-content-between">
+                            <span class="host-tx-label">Gross Charged</span>
+                            <span class="host-tx-gross fw-bold ">
+                                &#8369;{{ number_format($grossTotal, 2) }}
+                            </span>
                         </div>
                     </div>
 
-                    <div class="col-md-7 p-4">
+                    <!-- Right Column: Audit Fields -->
+                    <div class="col-12 col-md-7 p-4 bg-white">
                         <div class="row g-3">
-                            
-                            <div class="col-12 pb-2 border-bottom border-light">
-                                <span class="text-secondary small d-block mb-1">Reference ID</span>
-                                @if($tx->transaction_reference)
-                                    <span class="font-monospace text-dark fw-bold bg-light px-2 py-1 rounded border text-uppercase small d-inline-block">
-                                        {{ $tx->transaction_reference }}
+
+                            <div class="col-12 pb-3 border-bottom border-light">
+                                <span class="host-tx-label d-block mb-1">Reference ID</span>
+                                @if($reference !== '')
+                                    <span class="host-tx-ref  fw-bold rounded-2 px-2 py-1 d-inline-block">
+                                        {{ $reference }}
                                     </span>
                                 @else
-                                    <span class="text-muted fst-italic small">-- Missing Code --</span>
+                                    <span class="host-tx-empty fst-italic">No reference code recorded</span>
                                 @endif
                             </div>
 
-                            <div class="col-sm-6 pb-2 border-bottom border-light">
-                                <span class="text-secondary small d-block mb-1">Guest Profile</span>
-                                <span class="fw-semibold text-dark d-block small text-truncate">{{ $tx->user->name ?? 'Deleted Profile' }}</span>
-                                <span class="text-muted small d-block text-truncate">{{ $tx->user->email ?? '' }}</span>
+                            <div class="col-12 col-sm-6 pb-3 border-bottom border-light">
+                                <span class="host-tx-label d-block mb-1">Guest</span>
+                                <span class="host-tx-value fw-semibold d-block text-truncate" title="{{ $guestName }}">
+                                    {{ $guestName }}
+                                </span>
+                                @if($guestEmail !== '')
+                                    <span class="host-tx-subvalue d-block text-truncate" title="{{ $guestEmail }}">
+                                        {{ $guestEmail }}
+                                    </span>
+                                @endif
                             </div>
 
-                            <div class="col-sm-6 pb-2 border-bottom border-light">
-                                <span class="text-secondary small d-block mb-1">Gateway Channel</span>
-                                <div class="pt-1">
-                                    @if($tx->payment_method === 'GCash')
-                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0 fw-semibold small">GCash</span>
-                                    @elseif($tx->payment_method === 'Maya')
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0 fw-semibold small">Maya</span>
-                                    @else
-                                        <span class="badge bg-light text-muted border rounded-pill px-2 py-0 fw-semibold small">Unselected</span>
-                                    @endif
-                                </div>
+                            <div class="col-12 col-sm-6 pb-3 border-bottom border-light">
+                                <span class="host-tx-label d-block mb-1">Payment Channel</span>
+                                @if($method === 'GCash')
+                                    <span class="host-tx-channel host-tx-channel-gcash rounded-2 fw-semibold d-inline-block mt-1">
+                                        GCash
+                                    </span>
+                                @elseif($method === 'Maya')
+                                    <span class="host-tx-channel host-tx-channel-maya rounded-2 fw-semibold d-inline-block mt-1">
+                                        Maya
+                                    </span>
+                                @else
+                                    <span class="host-tx-channel host-tx-channel-none rounded-2 fw-medium d-inline-block mt-1">
+                                        {{ $method !== '' ? $method : 'Not specified' }}
+                                    </span>
+                                @endif
                             </div>
 
-                            <div class="col-12 pb-2 border-bottom border-light">
-                                <span class="text-secondary small d-block mb-1">Property Listing</span>
-                                <span class="fw-medium text-dark small d-block text-truncate" title="{{ $tx->property->title }}">
-                                    {{ $tx->property->title }}
+                            <div class="col-12 pb-3 border-bottom border-light">
+                                <span class="host-tx-label d-block mb-1">Property</span>
+                                <span class="host-tx-value fw-semibold d-block text-truncate" title="{{ $propertyTitle }}">
+                                    {{ $propertyTitle }}
                                 </span>
                             </div>
 
                             <div class="col-12">
-                                <span class="text-secondary small d-block mb-1">Duration Run</span>
-                                <span class="text-dark small fw-medium d-flex align-items-center">
-                                    <i class="bi bi-calendar3 me-2 text-muted"></i>
-                                    {{ \Carbon\Carbon::parse($tx->check_in)->format('M d, Y') }} — {{ \Carbon\Carbon::parse($tx->check_out)->format('M d, Y') }}
+                                <span class="host-tx-label d-block mb-1">Stay Dates</span>
+                                <span class="host-tx-value fw-medium d-inline-flex align-items-center gap-2">
+                                    <i class="bi bi-calendar3 host-tx-icon"></i>
+                                    <span>{{ $checkInText }} &mdash; {{ $checkOutText }}</span>
                                 </span>
                             </div>
 
@@ -98,8 +148,13 @@
                 </div>
             </div>
 
-            <div class="modal-footer bg-light border-top border-light px-4 py-2 justify-content-end">
-                <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1 rounded-2 fw-medium" data-bs-dismiss="modal">Close</button>
+            <!-- Modal Footer -->
+            <div class="modal-footer host-tx-footer border-top border-light px-4 py-3 justify-content-end">
+                <button type="button"
+                        class="btn btn-sm host-tx-close-btn rounded-3 px-3 py-2 fw-semibold"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
             </div>
 
         </div>

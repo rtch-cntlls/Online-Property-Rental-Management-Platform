@@ -3,54 +3,61 @@
 namespace App\Http\Controllers\Host;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Property;
 use App\Models\Reservation;
 use Carbon\Carbon;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
+use Throwable;
 
 class HostDashboardController extends Controller
 {
-    public function index()
+    public function index(): View|RedirectResponse
     {
         try {
-            $host = auth()->user();
+            $hostId = Auth::id();
+            if (!$hostId) {
+                return redirect()->route('login');
+            }
 
             $now = Carbon::now();
             $startOfCurrentMonth = $now->copy()->startOfMonth();
-            $startOfLastMonth    = $now->copy()->subMonth()->startOfMonth();
-            $endOfLastMonth      = $now->copy()->subMonth()->endOfMonth();
+            $startOfLastMonth = $now->copy()->subMonth()->startOfMonth();
+            $endOfLastMonth = $now->copy()->subMonth()->endOfMonth();
 
-            $propertiesCount = Property::where('user_id', $host->id)->count();
-            $lastPropertiesCount = Property::where('user_id', $host->id)
+            $propertiesCount = Property::where('user_id', $hostId)->count();
+            $lastPropertiesCount = Property::where('user_id', $hostId)
                 ->where('created_at', '<=', $endOfLastMonth)
                 ->count();
-            $propertiesGrowth = $this->calculateGrowth($propertiesCount, $lastPropertiesCount);
+            $propertiesGrowth = $this->calculateGrowth((float) $propertiesCount, (float) $lastPropertiesCount);
 
-            $currentResCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+            $currentResCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->whereBetween('created_at', [$startOfCurrentMonth, $now])
                 ->count();
-            $lastResCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+            $lastResCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])
                 ->count();
-            $reservationsGrowth = $this->calculateGrowth($currentResCount, $lastResCount);
+            $reservationsGrowth = $this->calculateGrowth((float) $currentResCount, (float) $lastResCount);
 
-            $currentPendingCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+            $currentPendingCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->where('status', 'pending')
                 ->count();
-            $lastPendingCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+            $lastPendingCount = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->where('status', 'pending')
                 ->where('created_at', '<=', $endOfLastMonth)
                 ->count();
-            $pendingGrowth = $this->calculateGrowth($currentPendingCount, $lastPendingCount);
+            $pendingGrowth = $this->calculateGrowth((float) $currentPendingCount, (float) $lastPendingCount);
 
-            $currentRevenue = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+            $currentRevenue = (float) Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->where('status', 'approved')
                 ->whereBetween('created_at', [$startOfCurrentMonth, $now])
                 ->sum('host_earnings');
-                
-            $lastRevenue = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+
+            $lastRevenue = (float) Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->where('status', 'approved')
                 ->whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])
                 ->sum('host_earnings');
@@ -60,89 +67,105 @@ class HostDashboardController extends Controller
                 [
                     'title'       => 'Total Properties',
                     'icon'        => 'bi bi-building',
-                    'value'       => $this->formatShortNumber($propertiesCount),
+                    'value'       => $this->formatShortNumber((float) $propertiesCount),
                     'growth'      => round($propertiesGrowth, 1),
                     'is_positive' => $propertiesGrowth > 0,
-                    'is_neutral'  => $propertiesGrowth == 0,
+                    'is_neutral'  => $propertiesGrowth == 0.0,
                 ],
                 [
                     'title'       => 'Total Reservations',
                     'icon'        => 'bi bi-calendar-check',
-                    'value'       => $this->formatShortNumber($currentResCount),
+                    'value'       => $this->formatShortNumber((float) $currentResCount),
                     'growth'      => round($reservationsGrowth, 1),
                     'is_positive' => $reservationsGrowth > 0,
-                    'is_neutral'  => $reservationsGrowth == 0,
+                    'is_neutral'  => $reservationsGrowth == 0.0,
                 ],
                 [
                     'title'       => 'Pending Requests',
                     'icon'        => 'bi bi-hourglass-split',
-                    'value'       => $this->formatShortNumber($currentPendingCount),
+                    'value'       => $this->formatShortNumber((float) $currentPendingCount),
                     'growth'      => round($pendingGrowth, 1),
                     'is_positive' => $pendingGrowth < 0,
-                    'is_neutral'  => $pendingGrowth == 0,
+                    'is_neutral'  => $pendingGrowth == 0.0,
                 ],
                 [
                     'title'       => 'Total Earnings',
                     'icon'        => 'bi bi-cash-stack',
-                    'value'       => '₱' . $this->formatShortNumber($currentRevenue),
+                    'value'       => "\u{20B1}" . $this->formatShortNumber($currentRevenue),
                     'growth'      => round($revenueGrowth, 1),
                     'is_positive' => $revenueGrowth > 0,
-                    'is_neutral'  => $revenueGrowth == 0,
+                    'is_neutral'  => $revenueGrowth == 0.0,
                 ],
             ];
 
-            $chartDataPackage = $this->compilePreloadedChartMetrics($host->id);
-            $statusDistributionPackage = $this->compileBookingStatusMetrics($host->id);
-            $propertyPerformancePackage = $this->compilePropertyPerformanceMetrics($host->id);
-            $occupancyRatePackage = $this->compilePropertyOccupancyMetrics($host->id);
+            $chartDataPackage = $this->compilePreloadedChartMetrics($hostId);
+            $statusDistributionPackage = $this->compileBookingStatusMetrics($hostId);
+            $propertyPerformancePackage = $this->compilePropertyPerformanceMetrics($hostId);
+            $occupancyRatePackage = $this->compilePropertyOccupancyMetrics($hostId);
 
-            $recentReservations = Reservation::whereHas('property', fn($q) => $q->where('user_id', $host->id))
+            $recentReservations = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
                 ->with(['property', 'user'])
                 ->orderByDesc('created_at')
                 ->take(5)
                 ->get();
 
             return view('host.pages.dashboard.index', compact(
-                'cards', 
-                'chartDataPackage', 
-                'statusDistributionPackage', 
+                'cards',
+                'chartDataPackage',
+                'statusDistributionPackage',
                 'propertyPerformancePackage',
                 'occupancyRatePackage',
                 'recentReservations'
             ));
-
-        } catch (\Exception $e) {
-            Log::error('Host Dashboard Generation Failed: ' . $e->getMessage(), [
-                'user_id' => auth()->id(),
-                'trace' => $e->getTraceAsString()
+        } catch (QueryException $e) {
+            Log::error('Database error loading host dashboard.', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
             ]);
 
             return view('host.pages.dashboard.index', $this->getFallbackDashboardData())
-                ->with('error', 'We encountered an issue loading your analytics. Some data may be temporarily unavailable.');
+                ->with('error', 'Unable to load dashboard analytics right now due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error loading host dashboard.', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
+            ]);
+
+            return view('host.pages.dashboard.index', $this->getFallbackDashboardData())
+                ->with('error', 'Something went wrong while loading your host dashboard.');
         }
     }
 
-    private function calculateGrowth($current, $previous): float
+    private function calculateGrowth(float $current, float $previous): float
     {
-        if ($previous == 0) {
-            return $current > 0 ? 100.0 : 0.0;
+        if ($previous == 0.0) {
+            return $current > 0.0 ? 100.0 : 0.0;
         }
-        return (($current - $previous) / $previous) * 100;
+
+        return (($current - $previous) / $previous) * 100.0;
     }
 
-    private function formatShortNumber($number): string
+    private function formatShortNumber(float $number): string
     {
-        if ($number >= 1000000) return round($number / 1000000, 1) . 'M';
-        if ($number >= 1000) return round($number / 1000, 1) . 'K';
-        return number_format((float)$number, strpos($number, '.') !== false ? 2 : 0);
+        if ($number >= 1000000) {
+            return round($number / 1000000, 1) . 'M';
+        }
+
+        if ($number >= 1000) {
+            return round($number / 1000, 1) . 'K';
+        }
+
+        return fmod($number, 1.0) !== 0.0
+            ? number_format($number, 2)
+            : number_format($number, 0);
     }
 
-    private function compilePreloadedChartMetrics($hostId)
+    private function compilePreloadedChartMetrics(int|string $hostId): array
     {
         $now = Carbon::now();
 
         $thirtyDaysStart = $now->copy()->subDays(29)->startOfDay();
-        $thirtyDaysEnd   = $now->copy()->endOfDay();
+        $thirtyDaysEnd = $now->copy()->endOfDay();
 
         $thirtyDaysReservations = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
             ->whereBetween('created_at', [$thirtyDaysStart, $thirtyDaysEnd])
@@ -160,17 +183,16 @@ class HostDashboardController extends Controller
         for ($i = 29; $i >= 0; $i--) {
             $day = $now->copy()->subDays($i);
             $dateStr = $day->format('Y-m-d');
-
             $dayRecords = $thirtyDaysReservations->where('date_key', $dateStr);
 
-            $thirtyDaysPack['labels'][]    = $day->format('M d');
-            $thirtyDaysPack['earnings'][]  = (float) $dayRecords->where('status', 'approved')->sum('earnings');
+            $thirtyDaysPack['labels'][] = $day->format('M d');
+            $thirtyDaysPack['earnings'][] = (float) $dayRecords->where('status', 'approved')->sum('earnings');
             $thirtyDaysPack['confirmed'][] = (int) $dayRecords->where('status', 'approved')->sum('count');
-            $thirtyDaysPack['pending'][]   = (int) $dayRecords->where('status', 'pending')->sum('count');
+            $thirtyDaysPack['pending'][] = (int) $dayRecords->where('status', 'pending')->sum('count');
         }
 
         $thisYearStart = $now->copy()->startOfYear();
-        $thisYearEnd   = $now->copy()->endOfYear();
+        $thisYearEnd = $now->copy()->endOfYear();
 
         $thisYearReservations = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
             ->whereBetween('created_at', [$thisYearStart, $thisYearEnd])
@@ -188,18 +210,17 @@ class HostDashboardController extends Controller
         for ($m = 1; $m <= 12; $m++) {
             $month = Carbon::create($now->year, $m, 1);
             $monthKey = $month->format('Y-m');
-
             $monthRecords = $thisYearReservations->where('month_key', $monthKey);
 
-            $thisYearPack['labels'][]    = $month->format('M');
-            $thisYearPack['earnings'][]  = (float) $monthRecords->where('status', 'approved')->sum('earnings');
+            $thisYearPack['labels'][] = $month->format('M');
+            $thisYearPack['earnings'][] = (float) $monthRecords->where('status', 'approved')->sum('earnings');
             $thisYearPack['confirmed'][] = (int) $monthRecords->where('status', 'approved')->sum('count');
-            $thisYearPack['pending'][]   = (int) $monthRecords->where('status', 'pending')->sum('count');
+            $thisYearPack['pending'][] = (int) $monthRecords->where('status', 'pending')->sum('count');
         }
 
-        $lastYear      = $now->year - 1;
+        $lastYear = $now->year - 1;
         $lastYearStart = Carbon::create($lastYear, 1, 1)->startOfDay();
-        $lastYearEnd   = Carbon::create($lastYear, 12, 31)->endOfDay();
+        $lastYearEnd = Carbon::create($lastYear, 12, 31)->endOfDay();
 
         $lastYearReservations = Reservation::whereHas('property', fn($q) => $q->where('user_id', $hostId))
             ->whereBetween('created_at', [$lastYearStart, $lastYearEnd])
@@ -217,13 +238,12 @@ class HostDashboardController extends Controller
         for ($m = 1; $m <= 12; $m++) {
             $month = Carbon::create($lastYear, $m, 1);
             $monthKey = $month->format('Y-m');
-
             $monthRecords = $lastYearReservations->where('month_key', $monthKey);
 
-            $lastYearPack['labels'][]    = $month->format('M');
-            $lastYearPack['earnings'][]  = (float) $monthRecords->where('status', 'approved')->sum('earnings');
+            $lastYearPack['labels'][] = $month->format('M');
+            $lastYearPack['earnings'][] = (float) $monthRecords->where('status', 'approved')->sum('earnings');
             $lastYearPack['confirmed'][] = (int) $monthRecords->where('status', 'approved')->sum('count');
-            $lastYearPack['pending'][]   = (int) $monthRecords->where('status', 'pending')->sum('count');
+            $lastYearPack['pending'][] = (int) $monthRecords->where('status', 'pending')->sum('count');
         }
 
         return [
@@ -233,7 +253,7 @@ class HostDashboardController extends Controller
         ];
     }
 
-    private function compileBookingStatusMetrics($hostId)
+    private function compileBookingStatusMetrics(int|string $hostId): array
     {
         $sixMonthsAgo = Carbon::now()->subMonths(5)->startOfMonth();
 
@@ -255,18 +275,16 @@ class HostDashboardController extends Controller
             $monthKey = $targetMonth->format('Y-m');
 
             $pack['labels'][] = $targetMonth->format('M Y');
-            
             $monthData = $monthlyCounts->get($monthKey, collect([]));
-            $pack['confirmed'][] = $monthData->where('status', 'approved')->sum('aggregate');
-            $pack['pending'][]   = $monthData->where('status', 'pending')->sum('aggregate');
-            
-            $pack['cancelled'][] = $monthData->whereIn('status', ['cancelled', 'declined', 'rejected'])->sum('aggregate');
+            $pack['confirmed'][] = (int) $monthData->where('status', 'approved')->sum('aggregate');
+            $pack['pending'][] = (int) $monthData->where('status', 'pending')->sum('aggregate');
+            $pack['cancelled'][] = (int) $monthData->whereIn('status', ['cancelled', 'declined', 'rejected'])->sum('aggregate');
         }
 
         return $pack;
     }
 
-    private function compilePropertyPerformanceMetrics($hostId)
+    private function compilePropertyPerformanceMetrics(int|string $hostId): array
     {
         $performanceData = Property::where('user_id', $hostId)
             ->withSum(['reservations as revenue' => function ($query) {
@@ -280,9 +298,9 @@ class HostDashboardController extends Controller
         $datasets = [];
 
         foreach ($performanceData as $property) {
-            if ($property->revenue > 0) {
+            if ((float) $property->revenue > 0) {
                 $labels[] = $property->title;
-                $datasets[] = (float)$property->revenue;
+                $datasets[] = (float) $property->revenue;
             }
         }
 
@@ -293,7 +311,7 @@ class HostDashboardController extends Controller
         return ['labels' => $labels, 'data' => $datasets];
     }
 
-    private function compilePropertyOccupancyMetrics($hostId)
+    private function compilePropertyOccupancyMetrics(int|string $hostId): array
     {
         $startOf30DaysAgo = Carbon::now()->subDays(29)->startOfDay();
         $endOfToday = Carbon::now()->endOfDay();
@@ -323,7 +341,6 @@ class HostDashboardController extends Controller
             }
 
             $occupiedDays = min($occupiedDays, $totalTrackingDays);
-            
             $labels[] = $property->title;
             $rates[] = round(($occupiedDays / $totalTrackingDays) * 100, 1);
         }
@@ -333,9 +350,16 @@ class HostDashboardController extends Controller
 
     private function getFallbackDashboardData(): array
     {
-        $emptyCard = fn($title, $icon) => [
-            'title' => $title, 'icon' => $icon, 'value' => 0, 'growth' => 0, 'is_positive' => false, 'is_neutral' => true
+        $emptyCard = static fn(string $title, string $icon): array => [
+            'title'       => $title,
+            'icon'        => $icon,
+            'value'       => 0,
+            'growth'      => 0,
+            'is_positive' => false,
+            'is_neutral'  => true,
         ];
+
+        $emptySeries = ['labels' => [], 'earnings' => [], 'confirmed' => [], 'pending' => []];
 
         return [
             'cards' => [
@@ -344,11 +368,26 @@ class HostDashboardController extends Controller
                 $emptyCard('Pending Requests', 'bi bi-hourglass-split'),
                 $emptyCard('Total Earnings', 'bi bi-cash-stack'),
             ],
-            'chartDataPackage' => ['thirty_days' => ['labels' => [], 'earnings' => [], 'confirmed' => [], 'pending' => []]],
-            'statusDistributionPackage' => ['labels' => [], 'confirmed' => [], 'pending' => [], 'cancelled' => []],
-            'propertyPerformancePackage' => ['labels' => ['No Data'], 'data' => [1]],
-            'occupancyRatePackage' => ['labels' => [], 'rates' => []],
-            'recentReservations' => collect([])
+            'chartDataPackage' => [
+                'thirty_days' => $emptySeries,
+                'this_year'   => $emptySeries,
+                'last_year'   => $emptySeries,
+            ],
+            'statusDistributionPackage' => [
+                'labels'    => [],
+                'confirmed' => [],
+                'pending'   => [],
+                'cancelled' => [],
+            ],
+            'propertyPerformancePackage' => [
+                'labels' => ['No Data'],
+                'data'   => [1],
+            ],
+            'occupancyRatePackage' => [
+                'labels' => [],
+                'rates'  => [],
+            ],
+            'recentReservations' => collect([]),
         ];
     }
 }

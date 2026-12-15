@@ -3,77 +3,143 @@
 namespace App\Http\Controllers\Host;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Property;
 use App\Models\Reservation;
 use Carbon\Carbon;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
+use Throwable;
 
 class HostCalendarController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View|RedirectResponse
     {
-        $host = auth()->user();
-        $properties = Property::where('user_id', $host->id)->get();
-        $selectedPropertyId = $request->get('property_id', 'all');
+        try {
+            $hostId = Auth::id();
+            if (!$hostId) {
+                return redirect()->route('login');
+            }
 
-        $propertyColors = [
-            '#0ea5e9',
-            '#10b981',
-            '#8b5cf6',
-            '#f59e0b',
-            '#ec4899',
-            '#6366f1',
-            '#14b8a6',
-            '#f97316'
-        ];
+            $properties = Property::where('user_id', $hostId)
+                ->orderBy('title')
+                ->get();
 
-        $propertyColorMap = [];
-        foreach ($properties as $index => $prop) {
-            $propertyColorMap[$prop->id] = $propertyColors[$index % count($propertyColors)];
-        }
+            $rawPropertyFilter = (string) $request->input('property_id', 'all');
+            $validPropertyIds = $properties->pluck('id')->map(fn($id) => (string) $id)->all();
 
-        $reservationsQuery = Reservation::with(['property', 'user'])
-            ->where('status', 'approved')
-            ->whereHas('property', function ($q) use ($host) {
-                $q->where('user_id', $host->id);
-            });
+            $selectedPropertyId = ($rawPropertyFilter !== 'all' && in_array($rawPropertyFilter, $validPropertyIds, true))
+                ? $rawPropertyFilter
+                : 'all';
 
-        if ($selectedPropertyId && $selectedPropertyId !== 'all') {
-            $reservationsQuery->where('property_id', $selectedPropertyId);
-        }
-
-        $reservations = $reservationsQuery->get();
-
-        $events = [];
-        foreach ($reservations as $res) {
-            $guestName = $res->user->name ?? 'Guest';
-            $propertyTitle = $res->property->title ?? 'Property';
-            
-            $eventTitle = ($selectedPropertyId === 'all') 
-                ? "{$propertyTitle} • {$guestName}" 
-                : "{$guestName} ({$res->guests} guests)";
-
-            $propColor = $propertyColorMap[$res->property_id] ?? '#0ea5e9';
-
-            $events[] = [
-                'id' => $res->id,
-                'title' => $eventTitle,
-                'start' => Carbon::parse($res->check_in)->format('Y-m-d'),
-                'end' => Carbon::parse($res->check_out)->addDay()->format('Y-m-d'),
-                'backgroundColor' => $propColor,
-                'borderColor' => $propColor,
-                'textColor' => '#ffffff',
-                'classNames' => ['fw-medium', 'px-2', 'py-1', 'rounded-2', 'shadow-none'],
-                'extendedProps' => [
-                    'guest' => $guestName,
-                    'guests_count' => $res->guests,
-                    'total_price' => $res->total_price,
-                    'status' => $res->status,
-                    'property' => $propertyTitle
-                ]
+            $palette = [
+                '#1d6446',
+                '#0f766e',
+                '#2563eb',
+                '#b45309',
+                '#7c3aed',
+                '#be185d',
+                '#4d7c0f',
+                '#475569',
             ];
-        }
 
-        return view('host.pages.calendar.index', compact('properties', 'selectedPropertyId', 'events'));
+            $propertyColorMap = [];
+            $propertyLegend = [];
+            foreach ($properties as $index => $prop) {
+                $color = $palette[$index % count($palette)];
+                $propertyColorMap[(string) $prop->id] = $color;
+                $propertyLegend[] = [
+                    'id'    => $prop->id,
+                    'title' => $prop->title ?? 'Listing',
+                    'color' => $color,
+                ];
+            }
+
+            $reservationsQuery = Reservation::with(['property', 'user'])
+                ->where('status', 'approved')
+                ->whereHas('property', function ($q) use ($hostId) {
+                    $q->where('user_id', $hostId);
+                });
+
+            if ($selectedPropertyId !== 'all') {
+                $reservationsQuery->where('property_id', (int) $selectedPropertyId);
+            }
+
+            $reservations = $reservationsQuery->get();
+
+            $events = [];
+            foreach ($reservations as $res) {
+                $guestName = trim((string) ($res->user->name ?? 'Guest'));
+                $propertyTitle = trim((string) ($res->property->title ?? 'Property'));
+                $guestsCount = max(1, (int) ($res->guests ?? 1));
+
+                $eventTitle = $selectedPropertyId === 'all'
+                    ? "{$propertyTitle} • {$guestName}"
+                    : "{$guestName} ({$guestsCount} " . ($guestsCount === 1 ? 'guest' : 'guests') . ")";
+
+                $propColor = $propertyColorMap[(string) $res->property_id] ?? '#1d6446';
+
+                $checkInDate = $res->check_in ? Carbon::parse($res->check_in)->format('Y-m-d') : null;
+                $checkOutDate = $res->check_out ? Carbon::parse($res->check_out)->addDay()->format('Y-m-d') : null;
+
+                if (!$checkInDate || !$checkOutDate) {
+                    continue;
+                }
+
+                $events[] = [
+                    'id'              => $res->id,
+                    'title'           => $eventTitle,
+                    'start'           => $checkInDate,
+                    'end'             => $checkOutDate,
+                    'backgroundColor' => $propColor,
+                    'borderColor'     => $propColor,
+                    'textColor'       => '#ffffff',
+                    'extendedProps'   => [
+                        'guest'        => $guestName !== '' ? $guestName : 'Guest',
+                        'guests_count' => $guestsCount,
+                        'total_price'  => (float) ($res->total_price ?? 0),
+                        'status'       => (string) ($res->status ?? 'approved'),
+                        'property'     => $propertyTitle !== '' ? $propertyTitle : 'Property',
+                    ],
+                ];
+            }
+
+            return view('host.pages.calendar.index', compact(
+                'properties',
+                'selectedPropertyId',
+                'propertyLegend',
+                'events'
+            ));
+        } catch (QueryException $e) {
+            Log::error('Database error loading host calendar.', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
+            ]);
+
+            return view('host.pages.calendar.index', $this->getFallbackCalendarData())
+                ->with('error', 'Unable to load calendar schedules right now due to a database error.');
+        } catch (Throwable $e) {
+            Log::critical('Unexpected error loading host calendar.', [
+                'user_id' => Auth::id(),
+                'error'   => $e->getMessage(),
+            ]);
+
+            return view('host.pages.calendar.index', $this->getFallbackCalendarData())
+                ->with('error', 'Something went wrong while loading your calendar.');
+        }
+    }
+
+    private function getFallbackCalendarData(): array
+    {
+        return [
+            'properties'         => new Collection(),
+            'selectedPropertyId' => 'all',
+            'propertyLegend'     => [],
+            'events'             => [],
+        ];
     }
 }

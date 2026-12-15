@@ -52,16 +52,20 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="shortcut icon" href="{{ asset('images/logo.png') }}" type="image/x-icon">
     <link rel="stylesheet" href="{{ asset('css/guest/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/landing.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/guest/property.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/guest/property/property-page.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/guest/property/property-section.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/guest/property/show.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/guest/property/search.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/guest/property/booking.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/upgrade.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/about.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/auth.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/host-upgrade.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/guest/search.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/reservation.css') }}">
     <link rel="stylesheet" href="{{ asset('css/guest/settings.css') }}">
 </head>
@@ -158,7 +162,7 @@
                                      alt="Profile" width="30" height="30" class="rounded-circle border">
                                 <i class="bi bi-chevron-down text-brand-primary user-menu-chevron"></i>
                             </div>
-                            <ul class="dropdown-menu dropdown-menu-end p-3 mt-2 shadow-lg border user-menu-dropdown" aria-labelledby="userDropdown">
+                            <ul class="dropdown-menu dropdown-menu-end p-3 mt-2 shadow-sm border user-menu-dropdown" aria-labelledby="userDropdown">
                                 <li class="p-2 mb-2 rounded-3 bg-brand-tint">
                                     <div class="d-flex align-items-center gap-3">
                                         <img src="{{ auth()->user()->avatar ?? asset('images/profile.jpg') }}"
@@ -303,5 +307,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </body>
 </html>

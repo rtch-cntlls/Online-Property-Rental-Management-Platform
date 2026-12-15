@@ -1,0 +1,184 @@
+/* Host Multi-Calendar & Availability (Inherits tokens from host/layout.css) */
+.host-cal-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-cal-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-cal-filter-label {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-cal-select {
+    min-width: 220px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--admin-ink, #13211b);
+    border-color: var(--admin-border, #dce5e0) !important;
+    padding: 0.5rem 2rem 0.5rem 0.85rem;
+    cursor: pointer;
+}
+
+.host-cal-select:focus {
+    border-color: var(--admin-primary, #1d6446) !important;
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15) !important;
+}
+
+/* KPI Strip */
+.host-cal-kpi-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-cal-kpi-value {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+    margin-top: 6px;
+}
+
+.host-cal-accent {
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Legend & Calendar Canvas */
+.host-cal-legend-item {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-cal-swatch {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+}
+
+.host-cal-legend-name {
+    max-width: 180px;
+}
+
+.host-cal-scroll {
+    overflow-x: auto;
+}
+
+.host-cal-canvas {
+    min-width: 680px;
+    min-height: 640px;
+    --fc-border-color: #e6ede9;
+    --fc-today-bg-color: #eef5f1;
+    --fc-button-bg-color: #ffffff;
+    --fc-button-border-color: #dce5e0;
+    --fc-button-text-color: #13211b;
+    --fc-button-hover-bg-color: #eef5f1;
+    --fc-button-hover-border-color: #c6ddd1;
+    --fc-button-active-bg-color: #1d6446;
+    --fc-button-active-border-color: #1d6446;
+    --fc-button-active-text-color: #ffffff;
+}
+
+.host-cal-canvas .fc-toolbar-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-cal-canvas .fc-button {
+    font-size: 0.76rem;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: none !important;
+    padding: 0.38rem 0.75rem;
+}
+
+.host-cal-canvas .fc-col-header-cell-cushion {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+    text-decoration: none;
+    padding: 0.55rem 0.25rem;
+}
+
+.host-cal-canvas .fc-daygrid-day-number {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--admin-ink, #13211b);
+    text-decoration: none;
+    padding: 0.35rem 0.5rem;
+}
+
+.host-cal-canvas .fc-event {
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.host-cal-canvas .fc-event:hover {
+    opacity: 0.9;
+}
+
+/* Modal */
+.host-cal-modal-header,
+.host-cal-modal-footer {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-cal-meta-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-cal-prop-name {
+    font-size: 0.95rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-cal-meta-val {
+    font-size: 0.84rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-cal-checkin {
+    font-size: 0.82rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-cal-checkout {
+    font-size: 0.82rem;
+    color: #b91c1c;
+}
+
+.host-cal-payout-box {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-cal-payout-val {
+    font-size: 1.1rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-cal-close-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-cal-close-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}

@@ -1,37 +1,43 @@
-<div class="row g-3 mb-2">
+<div class="row g-3 mb-3">
     @foreach($cards as $card)
-        <div class="col-12 col-sm-6 col-xl-4">
-            <div class="card border-0 rounded-4 bg-white p-4 h-100">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <span class="text-dark fw-semibold small text-uppercase tracking-wider" style="font-size: 0.8rem;">
-                        {{ $card['title'] }}
+        @php
+            $growthVal = (float) ($card['growth'] ?? 0);
+            $isPositive = !empty($card['is_positive']);
+            $hasBaseline = array_key_exists('has_baseline', $card) ? (bool) $card['has_baseline'] : true;
+            $isNeutral = !$hasBaseline || $growthVal == 0.0;
+        @endphp
+
+        <div class="col-6 col-md-3">
+            <div class="host-reserve-kpi rounded-3 bg-white border border-light shadow-sm p-4 h-100 d-flex flex-column justify-content-between">
+                <div class="mb-3">
+                    <span class="host-reserve-kpi-label text-uppercase fw-bold">
+                        {{ $card['title'] ?? 'Metric' }}
                     </span>
-                    @if(isset($card['icon']))
-                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center text-dark shadow-sm" style="width: 32px; height: 32px;">
-                            <i class="bi {{ $card['icon'] }} fs-5"></i>
-                        </div>
-                    @endif
                 </div>
-                
-                <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
-                    <h5 class="fw-bold text-dark mb-0 tracking-tight">
-                        @if($card['is_currency'])
-                            <span class="fs-5 fw-normal text-muted me-1">PHP</span>
+
+                <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-baseline justify-content-between gap-2">
+                    <div class="host-reserve-kpi-value fw-bold mb-0">
+                        @if(!empty($card['is_currency']))
+                            <span class="host-reserve-currency fw-semibold me-1">PHP</span>
                         @endif
-                        {{ $card['value'] }}
-                    </h5>
-                    
-                    <div class="d-flex align-items-center" style="font-size: 0.8rem;">
-                        @if($card['is_positive'])
-                            <span class="text-success fw-semibold me-1 d-inline-flex align-items-center">
-                                <i class="bi bi-arrow-up-right me-1"></i>+{{ $card['growth'] }}%
+                        <span>{{ $card['value'] ?? 0 }}</span>
+                    </div>
+
+                    <div class="host-reserve-delta text-nowrap">
+                        @if($isNeutral)
+                            <span class="host-delta-flat fw-semibold">0%</span>
+                        @elseif($isPositive)
+                            <span class="host-delta-up fw-semibold d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-arrow-up-right"></i>
+                                <span>+{{ $growthVal }}%</span>
                             </span>
                         @else
-                            <span class="text-danger fw-semibold me-1 d-inline-flex align-items-center">
-                                <i class="bi bi-arrow-down-left me-1"></i>{{ $card['growth'] }}%
+                            <span class="host-delta-down fw-semibold d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-arrow-down-left"></i>
+                                <span>{{ $growthVal }}%</span>
                             </span>
                         @endif
-                        <span class="text-muted opacity-75 small">vs last month</span>
+                        <span class="host-delta-label ms-1">vs last month</span>
                     </div>
                 </div>
             </div>

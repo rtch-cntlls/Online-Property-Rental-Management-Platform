@@ -1,145 +1,183 @@
 @extends('layouts.host')
-@section('title', 'Billing Transactions')
 
+@section('title', 'Billing Transactions')
+@section('page_heading', 'Billing Transactions')
 @section('content')
 @include('components.sweetAlert')
 
-<div class="container-fluid px-0">
-
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<div class="host-billing-page">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
         <div>
-            <h4 class="fw-bold mb-1" style="font-size: 1.25rem; color: #0f172a; letter-spacing: -0.02em;">Incoming Revenue Track</h4>
-            <p class="text-muted mb-0" style="font-size: 0.85rem;">Monitor real-time guest payouts, e-wallet transaction flows, and settlement clearances.</p>
+            <h2 class="host-billing-title fw-bold mb-1">
+                Incoming Revenue Track
+            </h2>
+            <p class="host-billing-subtitle mb-0">
+                Monitor real-time guest payouts, e-wallet transaction flows, and settlement clearances.
+            </p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-white border border-light-subtle shadow-sm px-3 py-2 d-flex align-items-center gap-2 text-dark fw-semibold rounded-2" style="font-size: 0.78rem;">
-                <i class="bi bi-download text-secondary"></i> Export CSV
-            </button>
+
+        <div class="d-flex align-items-center gap-2 align-self-start align-self-md-center">
+            <a href="{{ route('host.billing.index', array_merge(request()->query(), ['export' => 'csv'])) }}"
+               class="btn btn-sm host-export-btn rounded-3 px-3 py-2 fw-semibold text-decoration-none d-inline-flex align-items-center gap-2 bg-white border border-light shadow-sm">
+                <i class="bi bi-download"></i>
+                <span>Export CSV</span>
+            </a>
         </div>
     </div>
 
+    <!-- KPI Cards -->
     @include('host.pages.billing.card')
 
+    <!-- Filter Toolbar -->
     @include('host.pages.billing.filter')
-    <div class="card rounded-4 overflow-hidden bg-white shadow-sm mb-4">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0" style="white-space: nowrap; font-size: 0.84rem;">
-                    <thead class="bg-light text-uppercase text-secondary fw-bold border-bottom border-light-subtle" style="font-size: 0.7rem; letter-spacing: 0.06em;">
+
+    <!-- Transactions Table Card -->
+    <div class="host-billing-table-card rounded-3 bg-white border border-light shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table host-billing-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4 host-col-guest">Guest Details</th>
+                        <th class="host-col-property">Property Unit</th>
+                        <th class="host-col-share">Net Share</th>
+                        <th class="host-col-status">Settlement</th>
+                        <th class="pe-4 text-end host-col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($transactions as $tx)
+                        @php
+                            $guestName = trim((string) ($tx->user->name ?? 'Deleted Profile'));
+                            $guestEmail = trim((string) ($tx->user->email ?? 'No email available'));
+                            $guestInitial = strtoupper(substr($guestName !== '' ? $guestName : 'G', 0, 1));
+                            $propertyTitle = trim((string) ($tx->property->title ?? 'Listing Unavailable'));
+                            $propertyType = trim((string) ($tx->property->type ?? 'Property'));
+                            $netShare = (float) ($tx->host_earnings ?? 0);
+
+                            if (!empty($tx->paid_at)) {
+                                $badgeClass = 'host-badge-paid';
+                                $badgeLabel = 'Paid';
+                            } elseif (in_array((string) $tx->status, ['rejected', 'cancelled'], true)) {
+                                $badgeClass = 'host-badge-cancelled';
+                                $badgeLabel = 'Cancelled';
+                            } else {
+                                $badgeClass = 'host-badge-pending';
+                                $badgeLabel = 'Pending';
+                            }
+
+                            $canManage = empty($tx->paid_at) && !in_array((string) $tx->status, ['cancelled', 'rejected'], true);
+                        @endphp
                         <tr>
-                            <th class="ps-4 py-3 text-muted" style="width: 28%;">Guest Details</th>
-                            <th class="py-3 text-muted" style="width: 28%;">Property Unit</th>
-                            <th class="py-3 text-muted" style="width: 16%;">Net Share</th>
-                            <th class="py-3 text-muted" style="width: 14%;">Settlement</th>
-                            <th class="pe-4 py-3 text-end text-muted" style="width: 14%;">Actions</th>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="host-billing-avatar rounded-3 fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                                        {{ $guestInitial }}
+                                    </span>
+                                    <div class="overflow-hidden lh-sm">
+                                        <div class="host-billing-guest-name fw-semibold text-truncate">
+                                            {{ $guestName }}
+                                        </div>
+                                        <div class="host-billing-guest-email text-truncate">
+                                            {{ $guestEmail }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="host-billing-prop-title fw-semibold text-truncate" title="{{ $propertyTitle }}">
+                                    {{ $propertyTitle }}
+                                </div>
+                                <span class="host-billing-type-badge rounded-2 border border-light text-uppercase fw-semibold d-inline-block mt-1">
+                                    {{ $propertyType }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="host-billing-amount fw-bold">
+                                    &#8369;{{ number_format($netShare, 2) }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="host-status-badge rounded-pill fw-semibold d-inline-flex align-items-center gap-2 {{ $badgeClass }}">
+                                    <span class="host-status-dot rounded-circle"></span>
+                                    <span>{{ $badgeLabel }}</span>
+                                </span>
+                            </td>
+
+                            <td class="pe-4 text-end">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                    <button type="button"
+                                            class="btn btn-sm host-detail-btn rounded-3 px-3 py-1 fw-semibold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#txModal{{ $tx->id }}">
+                                        Details
+                                    </button>
+
+                                    @if($canManage)
+                                        <div class="dropdown d-inline-block position-static">
+                                            <button type="button"
+                                                    class="btn btn-sm host-manage-btn rounded-3 px-3 py-1 fw-semibold dropdown-toggle"
+                                                    data-bs-toggle="dropdown"
+                                                    data-bs-boundary="viewport"
+                                                    aria-expanded="false">
+                                                Manage
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end host-billing-menu rounded-3 border border-light shadow-sm p-1">
+                                                <li>
+                                                    <form action="{{ route('host.billing.complete-cash', $tx->id) }}"
+                                                          method="POST"
+                                                          class="confirm-action-form"
+                                                          data-type="cash">
+                                                        @csrf
+                                                        <button type="button"
+                                                                class="dropdown-item host-menu-item host-menu-cash rounded-2 fw-semibold d-flex align-items-center gap-2 py-2">
+                                                            <i class="bi bi-cash-coin"></i>
+                                                            <span>Paid in Cash</span>
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                                <li><hr class="dropdown-divider my-1 border-light"></li>
+                                                <li>
+                                                    <form action="{{ route('host.billing.cancel', $tx->id) }}"
+                                                          method="POST"
+                                                          class="confirm-action-form"
+                                                          data-type="cancel">
+                                                        @csrf
+                                                        <button type="button"
+                                                                class="dropdown-item host-menu-item host-menu-cancel rounded-2 fw-semibold d-flex align-items-center gap-2 py-2">
+                                                            <i class="bi bi-x-circle"></i>
+                                                            <span>Guest Cancelled / No Stay</span>
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    @endif
+                                </div>
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($transactions as $tx)
-                            <tr style="transition: background-color 0.1s ease-in-out;">
-                                <td class="ps-4 py-3">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="rounded-circle d-flex justify-content-center align-items-center fw-bold shadow-sm border border-light-subtle text-uppercase flex-shrink-0"
-                                             style="width: 36px; height: 36px; background: #f8fafc; color: #2563eb; font-size: 0.78rem;">
-                                            {{ substr($tx->user->name ?? 'G', 0, 1) }}
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <span class="fw-semibold text-dark lh-sm mb-1" style="font-size: 0.85rem;">
-                                                {{ $tx->user->name ?? 'Deleted Profile' }}
-                                            </span>
-                                            <span class="text-muted" style="font-size: 0.75rem;">
-                                                {{ $tx->user->email ?? 'No email available' }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </td>
-                
-                                <td class="py-3">
-                                    <div class="fw-semibold text-dark text-truncate d-block mb-1" style="max-width: 260px; font-size: 0.85rem;" title="{{ $tx->property->title }}">
-                                        {{ $tx->property->title }}
-                                    </div>
-                                    <span class="badge bg-light text-secondary border border-light-subtle rounded-1 text-uppercase px-2 py-1" style="font-size: 9px; font-weight: 600; letter-spacing: 0.3px;">
-                                        {{ $tx->property->type ?? 'Property' }}
-                                    </span>
-                                </td>
-                
-                                <td class="py-3 fw-bold text-dark" style="font-size: 0.88rem;">
-                                    ₱{{ number_format($tx->host_earnings, 2) }}
-                                </td>
-                
-                                <td class="py-3">
-                                    @php
-                                        if (!empty($tx->paid_at)) {
-                                            $statusConfig = ['class' => 'bg-success bg-opacity-10 text-success border-success-subtle', 'label' => 'Paid'];
-                                        } else {
-                                            if ($tx->status === 'rejected' || $tx->status === 'cancelled') {
-                                                $statusConfig = ['class' => 'bg-danger bg-opacity-10 text-danger border-danger-subtle', 'label' => 'Cancelled'];
-                                            } else {
-                                                $statusConfig = ['class' => 'bg-warning bg-opacity-10 text-warning-emphasis border-warning-subtle', 'label' => 'Pending'];
-                                            }
-                                        }
-                                    @endphp
-                                    <span class="badge {{ $statusConfig['class'] }} border rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 fw-semibold" style="font-size: 0.72rem;">
-                                        <span class="d-inline-block rounded-circle" style="width: 5px; height: 5px; background-color: currentColor;"></span>
-                                        {{ $statusConfig['label'] }}
-                                    </span>
-                                </td>
-                                <td class="pe-4 py-3 text-end">
-                                    <div class="d-flex align-items-center justify-content-end gap-2">
-                                        <button class="btn btn-sm btn-light border border-light-subtle text-secondary fw-semibold px-2 py-1 shadow-none" data-bs-toggle="modal" data-bs-target="#txModal{{ $tx->id }}" style="font-size: 0.75rem; border-radius: 6px;">
-                                            Details
-                                        </button>
-                                
-                                        @if(empty($tx->paid_at) && $tx->status !== 'cancelled' && $tx->status !== 'rejected')
-                                            <div class="dropdown d-inline-block position-static">
-                                                <button class="btn btn-sm btn-dark px-2 py-1 dropdown-toggle shadow-none fw-semibold" type="button" data-bs-toggle="dropdown" data-bs-boundary="viewport" aria-expanded="false" style="font-size: 0.75rem; border-radius: 6px;">
-                                                    Manage
-                                                </button>
-                                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border border-light-subtle py-1 mt-1" style="font-size: 0.78rem; border-radius: 8px; z-index: 1050;">
-                                                    <li>
-                                                        <form action="{{ route('host.billing.complete-cash', $tx->id) }}" method="POST" class="confirm-action-form" data-type="cash">
-                                                            @csrf
-                                                            <button type="button" class="dropdown-item text-success d-flex align-items-center gap-2 py-2 fw-medium">
-                                                                <i class="bi bi-cash-coin fs-6"></i> Paid in Cash
-                                                            </button>
-                                                        </form>
-                                                    </li>
-                                                    <li><hr class="dropdown-divider my-1 border-light-subtle"></li>
-                                                    <li>
-                                                        <form action="{{ route('host.billing.cancel', $tx->id) }}" method="POST" class="confirm-action-form" data-type="cancel">
-                                                            @csrf
-                                                            <button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2 py-2 fw-medium">
-                                                                <i class="bi bi-x-circle-fill fs-6"></i> Guest Cancelled / No Stay
-                                                            </button>
-                                                        </form>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </td>
-                            </tr>
-                            @include('host.pages.billing.view', ['tx' => $tx])
-                        @empty
-                            <tr>
-                                <td colspan="5" class="text-center py-5 bg-white">
-                                    <div class="py-4">
-                                        <div class="mb-3 text-secondary opacity-50">
-                                            <i class="bi bi-receipt display-6"></i>
-                                        </div>
-                                        <h6 class="text-dark fw-bold mb-1" style="font-size: 0.95rem;">No transaction records found</h6>
-                                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Try altering your search or filter parameters to inspect historical reports.</p>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        @include('host.pages.billing.view', ['tx' => $tx])
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="host-billing-empty py-4">
+                                    <i class="bi bi-receipt d-block mb-2"></i>
+                                    <h3 class="host-billing-empty-title fw-bold mb-1">No transaction records found</h3>
+                                    <p class="mb-0">Try altering your search or filter parameters to inspect historical reports.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-        @if($transactions->hasPages())
-            <div class="card-footer mt-5 border-top border-light-subtle bg-white py-3">
-                <div class="text-muted mb-2" style="font-size: 0.78rem;">
+
+        @if(method_exists($transactions, 'hasPages') && $transactions->hasPages())
+            <div class="host-billing-footer px-4 py-3 border-top border-light bg-white">
+                <div class="host-billing-footer-note mb-2">
                     Showing revenue transactions for active property listings
                 </div>
                 <div>
@@ -149,63 +187,5 @@
         @endif
     </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const actionForms = document.querySelectorAll('.confirm-action-form');
-    
-    actionForms.forEach(form => {
-        const triggerBtn = form.querySelector('.trigger-submit-btn') || form.querySelector('button[type="button"]');
-        
-        if(triggerBtn) {
-            triggerBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                const actionType = form.getAttribute('data-type');
-                
-                let title = '';
-                let text = '';
-                let confirmButtonText = '';
-                let confirmButtonClass = '';
-
-                if (actionType === 'cash') {
-                    title = 'Collect Cash Payment?';
-                    text = 'Confirm that cash payment has been collected manually from the guest.';
-                    confirmButtonText = 'Confirm Payment';
-                    confirmButtonClass = 'btn btn-success btn-sm order-2 px-3 fw-semibold m-0';
-                } else {
-                    title = 'Cancel Booking Reference?';
-                    text = 'Are you sure you want to log this booking as a cancellation or a no-show?';
-                    confirmButtonText = 'Cancel Booking';
-                    confirmButtonClass = 'btn btn-danger btn-sm order-2 px-3 fw-semibold m-0';
-                }
-
-                Swal.fire({
-                    background: '#ffffff',
-                    color: '#0f172a',
-                    title: title,
-                    text: text,
-                    icon: 'question',
-                    iconColor: actionType === 'cash' ? '#10b981' : '#ef4444',
-                    buttonsStyling: false,
-                    showCancelButton: true,
-                    cancelButtonText: 'Dismiss',
-                    reverseButtons: true,
-                    customClass: {
-                        popup: 'rounded-3 border border-light-subtle shadow-sm p-4',
-                        title: 'fw-bold text-start p-0 m-0 fs-6 text-dark tracking-tight',
-                        htmlContainer: 'text-start text-muted m-0 mt-2 p-0 modal-text-muted',
-                        actions: 'w-100 justify-content-end gap-2 m-0 mt-4 p-0',
-                        confirmButton: confirmButtonClass,
-                        cancelButton: 'btn btn-light btn-sm order-1 px-3 fw-semibold border text-secondary m-0'
-                    }
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit();
-                    }
-                });
-            });
-        }
-    });
-});
-</script>
+<script src="{{ asset('script/host/billing/transactions.js') }}"></script>
 @endsection

@@ -1,0 +1,302 @@
+:root {
+    --admin-sidebar-width: 256px;
+    --admin-topbar-height: 64px;
+    --admin-surface: #ffffff;
+    --admin-canvas: #f8f9fa;
+    --admin-border: #dce5e0;
+    --admin-ink: #13211b;
+    --admin-ink-muted: #52635b;
+    --admin-primary: #1d6446;
+    --admin-primary-hover: #154b34;
+    --admin-primary-tint: #eef5f1;
+}
+
+.admin-panel-body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--admin-ink, #13211b);
+    min-height: 100vh;
+}
+
+/* Left Sidebar */
+.admin-sidebar {
+    width: var(--admin-sidebar-width, 256px);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1045;
+    background-color: var(--admin-surface, #ffffff);
+    border-right: 1px solid var(--admin-border, #dce5e0);
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 0.9rem;
+}
+
+.admin-sidebar-header {
+    padding: 0.25rem 0.4rem 1rem 0.4rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #edf2ef;
+}
+
+.admin-brand-logo {
+    border-radius: 7px;
+}
+
+.admin-brand-name {
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    color: var(--admin-ink, #13211b);
+}
+
+.admin-brand-tag {
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--admin-primary, #1d6446);
+    margin-top: 2px;
+}
+
+.admin-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--admin-border, #dce5e0) transparent;
+}
+
+.admin-nav-group {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7c8f86;
+    padding: 0.9rem 0.65rem 0.35rem 0.65rem;
+}
+
+.admin-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.58rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--admin-ink-muted, #52635b);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-link i {
+    font-size: 0.96rem;
+    color: #7c8f86;
+    transition: color 0.15s ease;
+}
+
+.admin-nav-link:hover {
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink, #13211b);
+}
+
+.admin-nav-link:hover i {
+    color: var(--admin-primary, #1d6446);
+}
+
+.admin-nav-link.is-active {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    font-weight: 600;
+}
+
+.admin-nav-link.is-active i {
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Sidebar Footer */
+.admin-sidebar-footer {
+    padding-top: 0.85rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid #edf2ef;
+}
+
+.admin-user-card {
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+    margin-bottom: 0.5rem;
+}
+
+.admin-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--admin-primary, #1d6446);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-user-name {
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.admin-user-role {
+    font-size: 0.68rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.admin-logout-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 8px;
+    padding: 0.52rem 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #b91c1c;
+    text-align: left;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-logout-btn:hover {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* Main Workspace Shell */
+.admin-main-shell {
+    min-height: 100vh;
+    margin-left: var(--admin-sidebar-width, 256px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Desktop & Mobile Topbars */
+.admin-topbar,
+.admin-mobile-topbar {
+    background-color: var(--admin-surface, #ffffff);
+    border-bottom: 1px solid var(--admin-border, #dce5e0);
+}
+
+.admin-topbar {
+    min-height: var(--admin-topbar-height, 64px);
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.admin-mobile-topbar {
+    z-index: 1030;
+}
+
+.admin-topbar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--admin-primary, #1d6446);
+    flex-shrink: 0;
+}
+
+.admin-topbar-title,
+.admin-mobile-heading {
+    font-size: 0.98rem;
+    letter-spacing: -0.015em;
+    color: var(--admin-ink, #13211b);
+}
+
+.admin-mobile-menu-btn {
+    color: var(--admin-ink, #13211b);
+    background-color: transparent;
+    padding: 0.25rem 0.45rem;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.admin-site-link,
+.admin-mobile-site-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+}
+
+.admin-site-link:hover,
+.admin-mobile-site-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.admin-topbar-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--admin-border, #dce5e0);
+}
+
+.admin-profile-pill {
+    color: var(--admin-ink, #13211b);
+}
+
+.admin-profile-name {
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.admin-profile-email {
+    font-size: 0.7rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.admin-profile-avatar {
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+
+/* Mobile Backdrop & Drawer */
+.admin-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(19, 33, 27, 0.45);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.admin-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 1050;
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .admin-main-shell {
+        margin-left: 0;
+    }
+
+    body.host-drawer-open {
+        overflow: hidden;
+    }
+}

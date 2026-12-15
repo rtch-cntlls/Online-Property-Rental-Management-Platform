@@ -1,55 +1,132 @@
-<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 py-3 mb-2">
-    <form action="{{ url()->current() }}" method="GET" id="filterForm" class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 m-0">
-        
-        <div class="position-relative border" style="min-width: 400px; max-width: 100%;">
-            <span class="position-absolute top-50 start-0 translate-middle-y ps-2 text-muted pointer-events-none" style="font-size: 0.85rem;">
-                <i class="bi bi-search"></i>
-            </span>
-            <input type="text" 
-                   name="keyword" 
-                   value="{{ request('keyword') }}" 
-                   class="form-control form-control-sm bg-light-subtle border border-light-subtle shadow-none text-dark" 
-                   placeholder="Search guests, properties..." 
-                   style="font-size: 0.8rem; padding-left: 2.2rem; padding-right: 0.75rem; height: 36px; border-radius: 6px; font-weight: 500;">
+@php
+    $currentKeyword = trim((string) request('keyword', ''));
+    $currentStatus = (string) request('status', 'all');
+    $currentRange = (string) request('date_range', '');
+
+    $statusOptions = [
+        'all'       => 'All Statuses',
+        'pending'   => 'Needs Review',
+        'confirmed' => 'Confirmed',
+        'rejected'  => 'Declined',
+        'cancelled' => 'Cancelled',
+    ];
+
+    $rangeOptions = [
+        ''             => 'Any Timestamp',
+        'today'        => 'Today',
+        'this_week'    => 'This week',
+        'this_month'   => 'This month',
+        'last_30_days' => 'Past 30 days',
+    ];
+
+    $activeStatusLabel = $statusOptions[$currentStatus] ?? 'All Statuses';
+    $activeRangeLabel = $rangeOptions[$currentRange] ?? 'Any Timestamp';
+
+    $hasActiveFilter = $currentKeyword !== ''
+        || ($currentStatus !== '' && $currentStatus !== 'all')
+        || $currentRange !== '';
+@endphp
+
+<div class="py-2 mb-3">
+    <form action="{{ url()->current() }}"
+          method="GET"
+          class="d-flex flex-wrap align-items-center gap-2 m-0">
+
+        <!-- Keyword Search -->
+        <div class="host-filter-search position-relative flex-grow-1 flex-sm-grow-0">
+            <label for="reserveKeywordInput" class="visually-hidden">
+                Search guest name, email, or property
+            </label>
+            <i class="bi bi-search host-filter-search-icon"></i>
+            <input id="reserveKeywordInput"
+                   type="text"
+                   name="keyword"
+                   value="{{ $currentKeyword }}"
+                   class="form-control form-control-sm host-filter-input rounded-3 bg-white border"
+                   placeholder="Search guest name, email, or property...">
         </div>
 
-        <div class="position-relative">
-            <select name="status" 
-                    onchange="document.getElementById('filterForm').submit();"
-                    class="form-select form-select-sm bg-white border border-light-subtle shadow-none text-secondary" 
-                    style="font-size: 0.8rem; height: 36px; border-radius: 6px; font-weight: 500; padding-left: 0.75rem; padding-right: 2rem; cursor: pointer;">
-                <option value="all" {{ request('status') == 'all' ? 'selected' : '' }}>All statuses</option>
-                <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Needs Review</option>
-                <option value="confirmed" {{ request('status') == 'confirmed' ? 'selected' : '' }}>Confirmed</option>
-                <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>Declined</option>
-                <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-            </select>
+        <!-- Customized Status Dropdown (Pure CSS, no JS) -->
+        <div class="host-dd position-relative">
+            <input type="checkbox" id="reserveStatusDdToggle" class="host-dd-state" aria-hidden="true">
+
+            <label for="reserveStatusDdToggle"
+                   class="host-dd-trigger rounded-3 border bg-white d-inline-flex align-items-center justify-content-between gap-3">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-funnel host-dd-icon"></i>
+                    <span class="host-dd-label fw-semibold">{{ $activeStatusLabel }}</span>
+                </span>
+                <i class="bi bi-chevron-down host-dd-chevron"></i>
+            </label>
+
+            <label for="reserveStatusDdToggle" class="host-dd-backdrop" aria-hidden="true"></label>
+
+            <div class="host-dd-menu rounded-3 border border-light bg-white shadow-sm p-1" role="menu">
+                @foreach($statusOptions as $val => $label)
+                    @php
+                        $isSelected = $currentStatus === (string) $val;
+                    @endphp
+                    <button type="submit"
+                            name="status"
+                            value="{{ $val }}"
+                            role="menuitemradio"
+                            aria-checked="{{ $isSelected ? 'true' : 'false' }}"
+                            class="host-dd-option rounded-2 w-100 d-flex align-items-center justify-content-between gap-2 text-start {{ $isSelected ? 'is-selected' : '' }}">
+                        <span>{{ $label }}</span>
+                        @if($isSelected)
+                            <i class="bi bi-check2 host-dd-check"></i>
+                        @endif
+                    </button>
+                @endforeach
+            </div>
         </div>
 
-        <div class="position-relative">
-            <select name="date_range" 
-                    onchange="document.getElementById('filterForm').submit();"
-                    class="form-select form-select-sm bg-white border border-light-subtle shadow-none text-secondary" 
-                    style="font-size: 0.8rem; height: 36px; border-radius: 6px; font-weight: 500; padding-left: 0.75rem; padding-right: 2rem; cursor: pointer;">
-                <option value="" {{ request('date_range') == '' ? 'selected' : '' }}>All time</option>
-                <option value="today" {{ request('date_range') == 'today' ? 'selected' : '' }}>Today</option>
-                <option value="this_week" {{ request('date_range') == 'this_week' ? 'selected' : '' }}>This week</option>
-                <option value="this_month" {{ request('date_range') == 'this_month' ? 'selected' : '' }}>This month</option>
-                <option value="last_30_days" {{ request('date_range') == 'last_30_days' ? 'selected' : '' }}>Past 30 days</option>
-            </select>
+        <!-- Customized Timestamp Dropdown (Pure CSS, no JS) -->
+        <div class="host-dd position-relative">
+            <input type="checkbox" id="reserveRangeDdToggle" class="host-dd-state" aria-hidden="true">
+
+            <label for="reserveRangeDdToggle"
+                   class="host-dd-trigger rounded-3 border bg-white d-inline-flex align-items-center justify-content-between gap-3">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-calendar3 host-dd-icon"></i>
+                    <span class="host-dd-label fw-semibold">{{ $activeRangeLabel }}</span>
+                </span>
+                <i class="bi bi-chevron-down host-dd-chevron"></i>
+            </label>
+
+            <label for="reserveRangeDdToggle" class="host-dd-backdrop" aria-hidden="true"></label>
+
+            <div class="host-dd-menu rounded-3 border border-light bg-white shadow-sm p-1" role="menu">
+                @foreach($rangeOptions as $val => $label)
+                    @php
+                        $isSelected = $currentRange === (string) $val;
+                    @endphp
+                    <button type="submit"
+                            name="date_range"
+                            value="{{ $val }}"
+                            role="menuitemradio"
+                            aria-checked="{{ $isSelected ? 'true' : 'false' }}"
+                            class="host-dd-option rounded-2 w-100 d-flex align-items-center justify-content-between gap-2 text-start {{ $isSelected ? 'is-selected' : '' }}">
+                        <span>{{ $label }}</span>
+                        @if($isSelected)
+                            <i class="bi bi-check2 host-dd-check"></i>
+                        @endif
+                    </button>
+                @endforeach
+            </div>
         </div>
-        
-        <button type="submit" class="btn btn-sm btn-dark d-md-none px-3 shadow-none" style="font-size: 0.8rem; height: 36px; border-radius: 6px; font-weight: 600;">
-            Apply Filters
+
+        <button type="submit"
+                class="btn btn-sm host-filter-submit-btn rounded-3 px-3 py-2 fw-semibold">
+            Search
         </button>
 
-        @if(request()->hasAny(['keyword', 'status', 'date_range']) && (request('keyword') != '' || (request('status') != '' && request('status') != 'all') || request('date_range') != ''))
-            <a href="{{ url()->current() }}" 
-               class="btn btn-sm btn-link text-decoration-none text-muted fw-medium d-inline-flex align-items-center justify-content-center gap-1 px-2" 
-               style="font-size: 0.78rem; height: 36px;">
-                <i class="bi bi-x-circle" style="font-size: 0.85rem;"></i> Clear filters
+        @if($hasActiveFilter)
+            <a href="{{ url()->current() }}"
+               class="btn btn-sm host-filter-clear-btn rounded-3 px-3 py-2 fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+                <i class="bi bi-x-circle"></i>
+                <span>Clear filters</span>
             </a>
         @endif
-
     </form>
 </div>

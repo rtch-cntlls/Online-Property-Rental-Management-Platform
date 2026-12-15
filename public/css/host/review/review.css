@@ -1,0 +1,275 @@
+/* Host Reviews & Ratings (Inherits tokens from host/layout.css) */
+.host-rev-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-rev-subtitle {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-rev-count-pill {
+    font-size: 0.76rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    padding: 0.4rem 0.85rem;
+}
+
+/* KPI Cards */
+.host-rev-kpi-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-rev-kpi-value {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-rev-currency {
+    font-size: 0.82rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-rev-delta {
+    font-size: 0.76rem;
+}
+
+.host-delta-up {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-delta-flat {
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-delta-down {
+    color: #b91c1c;
+}
+
+.host-delta-label {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Custom CSS Dropdown Menu (No JS) */
+.host-rev-dd {
+    display: inline-block;
+}
+
+.host-rev-dd-state {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.host-rev-dd-trigger {
+    min-width: 210px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--admin-ink, #13211b);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-rev-dd-trigger:hover {
+    background-color: var(--admin-primary-tint, #eef5f1) !important;
+}
+
+.host-rev-dd-icon {
+    font-size: 0.82rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-rev-dd-chevron {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    transition: transform 0.15s ease;
+}
+
+.host-rev-dd-state:checked ~ .host-rev-dd-trigger .host-rev-dd-chevron {
+    transform: rotate(180deg);
+}
+
+.host-rev-dd-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+}
+
+.host-rev-dd-state:checked ~ .host-rev-dd-backdrop {
+    display: block;
+}
+
+.host-rev-dd-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 225px;
+    z-index: 30;
+}
+
+.host-rev-dd-state:checked ~ .host-rev-dd-menu {
+    display: block;
+}
+
+.host-rev-dd-option {
+    border: none;
+    background: transparent;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--admin-ink, #13211b);
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.host-rev-dd-option:hover {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-rev-dd-option.is-selected {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    font-weight: 700;
+}
+
+.host-rev-dd-stars {
+    font-size: 0.68rem;
+    color: #d97706;
+}
+
+.host-rev-dd-all-icon {
+    font-size: 0.82rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-rev-dd-check {
+    font-size: 0.85rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-rev-reset-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-rev-reset-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #eef2f0;
+}
+
+/* Table */
+.host-rev-table thead th {
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink-muted, #52635b);
+    border-bottom: 1px solid var(--admin-border, #dce5e0);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.host-rev-table tbody td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #edf2ef;
+    vertical-align: middle;
+}
+
+.host-rev-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.host-rev-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.78rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.host-rev-guest-name {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 180px;
+}
+
+.host-rev-guest-email {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+    max-width: 180px;
+    margin-top: 2px;
+}
+
+.host-rev-prop-title {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 210px;
+}
+
+.host-rev-stars {
+    font-size: 0.8rem;
+    color: #d97706;
+}
+
+.host-rev-star-empty {
+    color: #cbd5d0;
+}
+
+.host-rev-score-num {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-rev-comment-col {
+    width: 34%;
+}
+
+.host-rev-comment-cell {
+    max-width: 340px;
+}
+
+.host-rev-comment {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-rev-no-comment {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-rev-date {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-rev-empty {
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.8rem;
+}
+
+.host-rev-empty i {
+    font-size: 1.65rem;
+    color: #93a49b;
+}
+
+.host-rev-empty-title {
+    font-size: 0.92rem;
+    color: var(--admin-ink, #13211b);
+}

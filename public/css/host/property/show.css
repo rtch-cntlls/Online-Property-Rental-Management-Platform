@@ -1,0 +1,286 @@
+/* Host Property Details View (Inherits tokens from host/layout.css) */
+.host-show-breadcrumb {
+    font-size: 0.74rem;
+}
+
+.host-show-breadcrumb .breadcrumb-item a {
+    color: var(--admin-primary, #1d6446);
+    font-weight: 600;
+}
+
+.host-show-title {
+    font-size: 1.28rem;
+    letter-spacing: -0.025em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-show-address {
+    font-size: 0.8rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-show-address i {
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Status Pill */
+.host-show-status-pill {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid transparent;
+}
+
+.host-show-status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+}
+
+.host-show-status-available {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.host-show-status-occupied {
+    color: #b45309;
+    background-color: #fef3c7;
+    border-color: #fde68a;
+}
+
+.host-show-status-suspended {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border-color: #fecaca;
+}
+
+/* Header Buttons */
+.host-show-gallery-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-show-gallery-btn:hover {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    color: var(--admin-primary, #1d6446);
+    border-color: #c6ddd1;
+}
+
+.host-show-edit-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-show-edit-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+/* Bento Gallery */
+.host-show-hero-frame {
+    height: 390px;
+    cursor: pointer;
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-show-side-frame {
+    height: 191px;
+    cursor: pointer;
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-show-media-img {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.host-show-hero-frame:hover .host-show-media-img,
+.host-show-side-frame:hover .host-show-media-img {
+    transform: scale(1.03);
+}
+
+.host-show-more-overlay {
+    background-color: rgba(19, 33, 27, 0.58);
+    backdrop-filter: blur(2px);
+    font-size: 0.82rem;
+    transition: background-color 0.2s ease;
+}
+
+.host-show-side-frame:hover .host-show-more-overlay {
+    background-color: rgba(29, 100, 70, 0.72);
+}
+
+.host-show-more-overlay i {
+    font-size: 1.3rem;
+}
+
+.host-show-photo-badge {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    color: #ffffff;
+    background-color: rgba(19, 33, 27, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.host-show-empty-media {
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px dashed #c6ddd1;
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.82rem;
+}
+
+.host-show-empty-media i {
+    font-size: 2rem;
+    color: #93a49b;
+}
+
+/* Capacity KPI Cards */
+.host-show-spec-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-show-spec-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    flex-shrink: 0;
+}
+
+.host-show-spec-num {
+    font-size: 1.05rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-show-spec-unit {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Section Headers & Narrative */
+.host-show-section-title {
+    font-size: 0.94rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-show-category-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    padding: 0.25rem 0.6rem;
+}
+
+.host-show-description {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--admin-ink, #13211b);
+    white-space: pre-line;
+}
+
+.host-show-description-empty {
+    font-size: 0.8rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+/* Amenities */
+.host-show-amenity-count {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-show-amenity-chip {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-show-amenity-chip i {
+    font-size: 0.82rem;
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Right Pricing & Earnings Insight Card */
+.host-show-rate-val {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-show-rate-unit {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-show-schedule-box {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-show-time-val {
+    font-size: 0.84rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-show-policy-row {
+    font-size: 0.8rem;
+}
+
+.host-show-policy-key {
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-show-policy-key i {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-show-policy-val {
+    color: var(--admin-ink, #13211b);
+}
+
+.host-show-earnings-card {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1 !important;
+}
+
+.host-show-insight-line {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-show-insight-fee {
+    color: #b91c1c;
+}
+
+.host-show-insight-total {
+    font-size: 0.86rem;
+    color: var(--admin-ink, #13211b);
+    border-color: #c6ddd1 !important;
+}
+
+.host-show-insight-net {
+    color: var(--admin-primary, #1d6446);
+}
+
+/* Gallery Modal */
+.host-show-modal-header {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-show-modal-thumb {
+    height: 220px;
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+@media (max-width: 991.98px) {
+    .host-show-hero-frame {
+        height: 280px;
+    }
+}

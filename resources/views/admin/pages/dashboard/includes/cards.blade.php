@@ -6,7 +6,7 @@
             $directionPrefix = $isUp ? 'Up ' : 'Down ';
         @endphp
 
-        <article class="dash-kpi-card rounded-4 bg-white border-0 shadow-sm px-4 py-3 flex-fill d-flex flex-column justify-content-between">
+        <article class="dash-kpi-card rounded-3 bg-white border-0 shadow-sm px-4 py-3 flex-fill d-flex flex-column justify-content-between">
             <div class="d-flex align-items-center justify-content-between gap-2 pb-2 border-bottom dash-kpi-top">
                 <span class="dash-kpi-label text-uppercase fw-bold">
                     {{ $card['title'] }}

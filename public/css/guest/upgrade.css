@@ -20,6 +20,7 @@
 .upgrade-eyebrow {
     font-size: 0.72rem;
     letter-spacing: 0.08em;
+    color: var(--brand-primary, #1d6446);
 }
 
 .upgrade-title {

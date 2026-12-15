@@ -1,36 +1,44 @@
-<div class="row g-3 mb-2">
+<div class="row g-3">
     @foreach($cards as $card)
+        @php
+            $growthVal = (float) ($card['growth'] ?? 0);
+            $isPositive = !empty($card['is_positive']);
+            $isNeutral = !empty($card['is_neutral']);
+        @endphp
+
         <div class="col-6">
-            <div class="card border-0 rounded-4 bg-white p-4 shadow-sm h-100 d-flex flex-column justify-content-between">
-                <div class="d-flex align-items-center justify-content-between mb-2 mb-sm-3">
-                    <span class="text-secondary fw-semibold text-uppercase tracking-wider text-truncate me-1" style="font-size: 0.75rem;">
-                        {{ $card['title'] }}
+            <div class="host-kpi-card shadow-sm rounded-3 bg-white border border-light p-3 p-sm-4 h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <span class="host-kpi-title text-uppercase fw-bold text-truncate">
+                        {{ $card['title'] ?? 'Metric' }}
                     </span>
-                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center text-dark flex-shrink-0" style="width: 32px; height: 32px;">
-                        <i class="{{ $card['icon'] }} fs-6"></i>
-                    </div>
+                    <span class="host-kpi-icon rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                        <i class="{{ $card['icon'] ?? 'bi bi-bar-chart' }}"></i>
+                    </span>
                 </div>
-                
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-baseline gap-1 gap-sm-2">
-                    <h4 class="fw-bold text-dark mb-0 tracking-tight">
-                        {{ $card['value'] }}
-                    </h4>
-                    
-                    <div class="text-nowrap" style="font-size: 0.75rem;">
-                        @if($card['is_positive'])
-                            <span class="text-success fw-semibold d-inline-flex align-items-center">
-                                <i class="bi bi-arrow-up-right me-1"></i>+{{ $card['growth'] }}%
+
+                <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-baseline justify-content-between gap-2">
+                    <div class="host-kpi-value fw-bold mb-0">
+                        {{ $card['value'] ?? 0 }}
+                    </div>
+
+                    <div class="host-kpi-delta text-nowrap">
+                        @if($isPositive)
+                            <span class="host-delta-up fw-semibold d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-arrow-up-right"></i>
+                                <span>{{ $growthVal > 0 ? '+' . $growthVal : $growthVal }}%</span>
                             </span>
-                        @elseif($card['is_neutral'])
-                            <span class="text-secondary fw-semibold d-inline-flex align-items-center">
-                                {{ $card['growth'] }}%
+                        @elseif($isNeutral)
+                            <span class="host-delta-flat fw-semibold d-inline-flex align-items-center">
+                                {{ $growthVal }}%
                             </span>
                         @else
-                            <span class="text-danger fw-semibold d-inline-flex align-items-center">
-                                <i class="bi bi-arrow-down-left me-1"></i>{{ $card['growth'] }}%
+                            <span class="host-delta-down fw-semibold d-inline-flex align-items-center gap-1">
+                                <i class="bi bi-arrow-down-left"></i>
+                                <span>{{ $growthVal }}%</span>
                             </span>
                         @endif
-                        <span class="text-muted ms-1 d-none d-lg-inline">vs last month</span>
+                        <span class="host-delta-label ms-1 d-none d-xl-inline">vs last month</span>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,468 @@
+.guest-show-section {
+    background-color: #ffffff;
+}
+
+.guest-show-breadcrumb {
+    font-size: 0.76rem;
+}
+
+.guest-show-breadcrumb .breadcrumb-item a {
+    color: var(--brand-primary, #1d6446);
+    font-weight: 600;
+}
+
+.guest-show-title {
+    font-size: 1.45rem;
+    letter-spacing: -0.025em;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-type-pill {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    padding: 0.25rem 0.6rem;
+}
+
+.guest-show-rating-pill {
+    font-size: 0.76rem;
+    color: var(--brand-ink, #13211b);
+    background-color: var(--brand-surface, #f4f7f5);
+    border: 1px solid #e3ebe7;
+    padding: 0.22rem 0.6rem;
+}
+
+.guest-show-rating-pill i {
+    color: var(--brand-primary, #1d6446);
+    font-size: 0.72rem;
+}
+
+.guest-show-rating-muted {
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-address {
+    font-size: 0.84rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-address i {
+    color: var(--brand-primary, #1d6446);
+}
+
+/* Gallery */
+.guest-show-gallery-wrap {
+    border-color: var(--brand-border, #dce5e0) !important;
+    background-color: var(--brand-surface, #f4f7f5);
+}
+
+.guest-show-main-photo {
+    height: 390px;
+    cursor: pointer;
+}
+
+.guest-show-side-photo {
+    height: 191px;
+    cursor: pointer;
+}
+
+.guest-show-zoom-img {
+    transition: transform 0.3s ease;
+}
+
+.guest-show-main-photo:hover .guest-show-zoom-img,
+.guest-show-side-photo:hover .guest-show-zoom-img {
+    transform: scale(1.03);
+}
+
+.guest-show-more-overlay {
+    background-color: rgba(19, 33, 27, 0.58);
+    font-size: 0.86rem;
+}
+
+.guest-show-photos-btn {
+    z-index: 4;
+    font-size: 0.78rem;
+    color: var(--brand-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--brand-border, #dce5e0);
+}
+
+.guest-show-photos-btn:hover {
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+}
+
+/* Host & Sections */
+.guest-show-host-heading {
+    font-size: 1.05rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-capacity-line {
+    font-size: 0.82rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-host-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 0.95rem;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+}
+
+.guest-show-tabs .nav-link {
+    font-size: 0.8rem;
+    color: var(--brand-muted, #5c6f66);
+    background-color: var(--brand-surface, #f4f7f5);
+    border: 1px solid #e3ebe7;
+}
+
+.guest-show-tabs .nav-link:hover {
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-tabs .nav-link.active {
+    color: #ffffff;
+    background-color: var(--brand-primary, #1d6446);
+    border-color: var(--brand-primary, #1d6446);
+}
+
+.guest-show-info-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+}
+
+.guest-show-info-title {
+    font-size: 0.84rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-info-copy {
+    font-size: 0.78rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-section-title {
+    font-size: 0.98rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-description {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--brand-ink, #13211b);
+    white-space: pre-line;
+}
+
+.guest-show-empty-text {
+    font-size: 0.82rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-amenity-row {
+    font-size: 0.82rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-amenity-row i {
+    color: var(--brand-primary, #1d6446);
+    font-size: 0.88rem;
+}
+
+.guest-show-review-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+}
+
+.guest-show-reviewer-name {
+    font-size: 0.82rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-review-date {
+    font-size: 0.72rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-stars {
+    font-size: 0.76rem;
+    color: var(--brand-primary, #1d6446);
+}
+
+.guest-show-star-empty {
+    color: #c7d4cd;
+}
+
+.guest-show-review-comment {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--brand-ink, #13211b);
+    white-space: pre-line;
+}
+
+.guest-show-host-meta {
+    font-size: 0.82rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-host-meta i {
+    color: var(--brand-primary, #1d6446);
+}
+
+/* Booking & Calendar Panels */
+.guest-show-sticky-stack {
+    position: sticky;
+    top: 5.5rem;
+}
+
+.guest-show-booking-panel,
+.guest-show-calendar-panel {
+    background-color: var(--brand-surface, #f8faf9);
+    border-color: var(--brand-border, #dce5e0) !important;
+}
+
+.guest-show-price {
+    font-size: 1.35rem;
+    letter-spacing: -0.025em;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-price-unit {
+    font-size: 0.82rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-min-badge {
+    font-size: 0.72rem;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+    padding: 0.22rem 0.55rem;
+}
+
+.guest-show-summary-row,
+.guest-show-breakdown-line {
+    font-size: 0.78rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-summary-row span:last-child {
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-breakdown-total {
+    font-size: 0.9rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-book-btn {
+    font-size: 0.84rem;
+    color: #ffffff;
+    background-color: var(--brand-primary, #1d6446);
+    border: 1px solid var(--brand-primary, #1d6446);
+}
+
+.guest-show-book-btn:hover {
+    color: #ffffff;
+    background-color: var(--brand-primary-hover, #154b34);
+    border-color: var(--brand-primary-hover, #154b34);
+}
+
+.guest-show-pending-btn {
+    font-size: 0.82rem;
+    color: var(--brand-muted, #5c6f66);
+    background-color: #ffffff;
+    border: 1px solid var(--brand-border, #dce5e0);
+}
+
+.guest-show-helper-note {
+    font-size: 0.74rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--brand-primary, #1d6446);
+}
+
+.guest-show-modal-header,
+.guest-show-modal-body {
+    background-color: var(--brand-surface, #f8faf9);
+}
+
+.guest-show-modal-thumb {
+    height: 210px;
+}
+
+@media (max-width: 991.98px) {
+    .guest-show-sticky-stack {
+        position: static;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .guest-show-main-photo {
+        height: 250px;
+    }
+}
+
+/* Custom Flatpickr Availability Calendar */
+.guest-show-calendar-panel .flatpickr-calendar {
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    border: 1px solid #e3ebe7;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 12px;
+    font-family: inherit;
+}
+
+.guest-show-calendar-panel .flatpickr-rContainer,
+.guest-show-calendar-panel .flatpickr-days,
+.guest-show-calendar-panel .dayContainer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+}
+
+.guest-show-calendar-panel .flatpickr-months {
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.guest-show-calendar-panel .flatpickr-months .flatpickr-month {
+    height: 34px;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-calendar-panel .flatpickr-current-month {
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding-top: 4px;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-calendar-panel .flatpickr-current-month .flatpickr-monthDropdown-months {
+    font-weight: 700;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-show-calendar-panel .flatpickr-current-month input.cur-year {
+    font-weight: 600;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-calendar-panel .flatpickr-months .flatpickr-prev-month,
+.guest-show-calendar-panel .flatpickr-months .flatpickr-next-month {
+    height: 30px;
+    width: 30px;
+    padding: 6px;
+    border-radius: 8px;
+    color: var(--brand-ink, #13211b);
+    fill: var(--brand-ink, #13211b);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.guest-show-calendar-panel .flatpickr-months .flatpickr-prev-month:hover,
+.guest-show-calendar-panel .flatpickr-months .flatpickr-next-month:hover {
+    background-color: var(--brand-primary-tint, #eef5f1);
+    color: var(--brand-primary, #1d6446);
+    fill: var(--brand-primary, #1d6446);
+}
+
+.guest-show-calendar-panel .flatpickr-weekdays {
+    height: 28px;
+    margin-bottom: 4px;
+}
+
+.guest-show-calendar-panel span.flatpickr-weekday {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-calendar-panel .flatpickr-day {
+    max-width: none;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--brand-ink, #13211b);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.guest-show-calendar-panel .flatpickr-day:hover:not(.flatpickr-disabled):not(.prevMonthDay):not(.nextMonthDay) {
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border-color: #c3d9ce;
+    color: var(--brand-primary, #1d6446);
+}
+
+.guest-show-calendar-panel .flatpickr-day.today {
+    border-color: var(--brand-primary, #1d6446);
+    color: var(--brand-primary, #1d6446);
+    font-weight: 700;
+    background-color: transparent;
+}
+
+.guest-show-calendar-panel .flatpickr-day.today:hover:not(.flatpickr-disabled) {
+    background-color: var(--brand-primary-tint, #eef5f1);
+}
+
+.guest-show-calendar-panel .flatpickr-day.selected,
+.guest-show-calendar-panel .flatpickr-day.selected:hover {
+    background-color: var(--brand-primary, #1d6446);
+    border-color: var(--brand-primary, #1d6446);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.guest-show-calendar-panel .flatpickr-day.flatpickr-disabled,
+.guest-show-calendar-panel .flatpickr-day.flatpickr-disabled:hover {
+    color: #9aa8a1;
+    background-color: #f4f7f5;
+    border-color: transparent;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.guest-show-calendar-panel .flatpickr-day.prevMonthDay,
+.guest-show-calendar-panel .flatpickr-day.nextMonthDay {
+    color: #c2cdc7;
+}
+
+/* Calendar Legend */
+.guest-show-cal-legend {
+    font-size: 0.72rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-show-cal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.guest-show-cal-dot-open {
+    background-color: var(--brand-primary, #1d6446);
+}
+
+.guest-show-cal-dot-booked {
+    background-color: #cbd5d0;
+}

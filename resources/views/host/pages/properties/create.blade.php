@@ -1,215 +1,443 @@
 @extends('layouts.host')
-@section('title', 'Add Property • E-Rent')
+
+@section('title', 'Add Property')
+@section('page_heading', 'Create New Listing')
+
 
 @section('content')
 @include('components.sweetAlert')
 
-<div class="">
-    <form action="{{ route('host.properties.store') }}" method="POST" enctype="multipart/form-data" id="propertyForm">
+<div class="host-create-prop-page">
+    <form action="{{ route('host.properties.store') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          id="propertyForm"
+          data-amenities='@json($propertyAmenities ?? [])'>
         @csrf
-        
-        <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <!-- Top Header & Navigation Controls -->
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
                 <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-1" style="font-size: 0.75rem;">
-                        <li class="breadcrumb-item"><a href="{{ route('host.properties') }}" class="text-decoration-none">Properties</a></li>
-                        <li class="breadcrumb-item active">New Listing</li>
+                    <ol class="breadcrumb host-breadcrumb mb-1">
+                        <li class="breadcrumb-item">
+                            <a href="{{ route('host.properties') }}" class="text-decoration-none">Properties</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">New Listing</li>
                     </ol>
                 </nav>
-                <h5 class="fw-bold text-dark m-0 tracking-tight">Create New Listing</h5>
+                <h2 class="host-create-title fw-bold mb-0">
+                    Create New Listing
+                </h2>
             </div>
-            <div class="d-flex gap-2">
-                <a href="{{ route('host.properties') }}" class="btn btn-secondary border btn-sm px-3 fw-medium">Cancel</a>
-                <button type="button" id="prevBtn" class="btn btn-outline-secondary btn-sm px-3 fw-medium d-none" onclick="changeStep(-1)">Back</button>
-                <button type="button" id="nextBtn" class="btn btn-primary btn-sm px-3 fw-medium border-0"
-                    onclick="changeStep(1)">Next Step</button>
-                <button type="submit" id="submitBtn" class="btn btn-success btn-sm px-3 fw-medium shadow-sm d-none">
-                    <i class="bi bi-cloud-arrow-up me-1"></i>Publish Listing
+
+            <div class="d-flex flex-wrap align-items-center gap-2 align-self-start align-self-md-center">
+                <a href="{{ route('host.properties') }}"
+                   class="btn btn-sm host-wizard-cancel-btn rounded-3 px-3 py-2 fw-semibold text-decoration-none">
+                    Cancel
+                </a>
+
+                <button type="button"
+                        id="prevBtn"
+                        class="btn btn-sm host-wizard-back-btn rounded-3 px-3 py-2 fw-semibold d-none">
+                    Back
+                </button>
+
+                <button type="button"
+                        id="nextBtn"
+                        class="btn btn-sm host-wizard-next-btn rounded-3 px-4 py-2 fw-semibold">
+                    Next Step
+                </button>
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-sm host-wizard-submit-btn rounded-3 px-4 py-2 fw-semibold d-none d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <span>Publish Listing</span>
                 </button>
             </div>
         </div>
 
-        <div class="bg-white border rounded-4 p-3 mb-4" style="border-color: #e2e8f0 !important;">
-            <div class="d-flex justify-content-around text-center position-relative">
-                <div class="step-indicator active-step" id="ind-0">
-                    <div class="indicator-circle mb-1 mx-auto d-flex align-items-center justify-content-center fw-bold" style="font-size: 0.75rem; width: 24px; height: 24px; border-radius: 50%;">1</div>
-                    <span class="fw-semibold text-dark" style="font-size: 0.725rem;">Core Info</span>
+        @if($errors->any())
+            <div class="alert alert-danger border-0 shadow-sm rounded-3 py-2 px-3 mb-4 host-create-alert" role="alert">
+                <ul class="mb-0 ps-3">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <!-- Stepper Bar -->
+        <div class="host-stepper-card rounded-3 bg-white border border-light shadow-sm p-3 mb-4">
+            <div class="row g-2 text-center">
+                <div class="col-6 col-sm-3">
+                    <div class="step-indicator active-step rounded-3 py-2 px-2" id="ind-0" data-step="0">
+                        <span class="indicator-circle mx-auto mb-1 d-flex align-items-center justify-content-center fw-bold rounded-circle">
+                            1
+                        </span>
+                        <span class="step-label fw-semibold d-block">Core Info</span>
+                    </div>
                 </div>
-                <div class="step-indicator" id="ind-1">
-                    <div class="indicator-circle mb-1 mx-auto d-flex align-items-center justify-content-center fw-bold" style="font-size: 0.75rem; width: 24px; height: 24px; border-radius: 50%;">2</div>
-                    <span class="fw-semibold text-muted" style="font-size: 0.725rem;">Logistics</span>
+
+                <div class="col-6 col-sm-3">
+                    <div class="step-indicator rounded-3 py-2 px-2" id="ind-1" data-step="1">
+                        <span class="indicator-circle mx-auto mb-1 d-flex align-items-center justify-content-center fw-bold rounded-circle">
+                            2
+                        </span>
+                        <span class="step-label fw-semibold d-block">Logistics</span>
+                    </div>
                 </div>
-                <div class="step-indicator" id="ind-2">
-                    <div class="indicator-circle mb-1 mx-auto d-flex align-items-center justify-content-center fw-bold" style="font-size: 0.75rem; width: 24px; height: 24px; border-radius: 50%;">3</div>
-                    <span class="fw-semibold text-muted" style="font-size: 0.725rem;">Amenities</span>
+
+                <div class="col-6 col-sm-3">
+                    <div class="step-indicator rounded-3 py-2 px-2" id="ind-2" data-step="2">
+                        <span class="indicator-circle mx-auto mb-1 d-flex align-items-center justify-content-center fw-bold rounded-circle">
+                            3
+                        </span>
+                        <span class="step-label fw-semibold d-block">Amenities</span>
+                    </div>
                 </div>
-                <div class="step-indicator" id="ind-3">
-                    <div class="indicator-circle mb-1 mx-auto d-flex align-items-center justify-content-center fw-bold" style="font-size: 0.75rem; width: 24px; height: 24px; border-radius: 50%;">4</div>
-                    <span class="fw-semibold text-muted" style="font-size: 0.725rem;">Media & Rates</span>
+
+                <div class="col-6 col-sm-3">
+                    <div class="step-indicator rounded-3 py-2 px-2" id="ind-3" data-step="3">
+                        <span class="indicator-circle mx-auto mb-1 d-flex align-items-center justify-content-center fw-bold rounded-circle">
+                            4
+                        </span>
+                        <span class="step-label fw-semibold d-block">Media &amp; Rates</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="row g-3">
-            <div class="col-12">
+        <!-- Step 1: Core Info -->
+        <div class="card border border-light bg-white rounded-3 shadow-sm wizard-step">
+            <div class="card-header bg-white border-bottom border-light px-4 py-3">
+                <h3 class="host-step-heading fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle"></i>
+                    <span>Basic Information</span>
+                </h3>
+                <p class="host-step-sub mb-0">
+                    Set up your property's foundational search title and listing summary.
+                </p>
+            </div>
 
-                <div class="card border bg-white rounded-4 shadow-sm wizard-step" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3 px-4">
-                        <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-info-circle me-2 text-primary"></i>Basic Information</h6>
-                        <p class="text-muted mb-0" style="font-size: 0.75rem;">Set up your property's foundational search and context terms.</p>
-                    </div>
-                    <div class="card-body p-4 pt-2">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Property Title</label>
-                            <input type="text" name="title" class="form-control form-control-sm @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="e.g. Modern Minimalist Condo near IT Park" required>
-                            @error('title')<div class="invalid-feedback" style="font-size: 0.725rem;">{{ $message }}</div>@enderror
-                        </div>
-                        <div class="mb-0">
-                            <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Description</label>
-                            <textarea name="description" rows="5" class="form-control form-control-sm @error('description') is-invalid @enderror" placeholder="Describe the atmosphere, neighborhood, and unique features..." required>{{ old('description') }}</textarea>
-                            @error('description')<div class="invalid-feedback" style="font-size: 0.725rem;">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <label for="propTitleInput" class="form-label host-field-label fw-bold mb-1">
+                        Property Title
+                    </label>
+                    <input id="propTitleInput"
+                           type="text"
+                           name="title"
+                           class="form-control host-input rounded-3 @error('title') is-invalid @enderror"
+                           value="{{ old('title') }}"
+                           placeholder="e.g. Modern Minimalist Condo near IT Park"
+                           required>
+                    @error('title')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
-                <div class="card border bg-white rounded-4 shadow-sm wizard-step d-none" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3 px-4">
-                        <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-house-gear me-2 text-primary"></i>Logistics & Capacities</h6>
-                        <p class="text-muted mb-0" style="font-size: 0.75rem;">Specify structural taxonomy, operational constraints, and room breakdowns.</p>
-                    </div>
-                    <div class="card-body p-4 pt-2">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Property Type</label>
-                                <select name="type" id="type" class="form-select form-select-sm @error('type') is-invalid @enderror" required>
-                                    <option value="" selected disabled>Select type...</option>
-                                    @foreach($propertyTypes as $category => $types)
-                                        <optgroup label="{{ ucfirst($category) }}">
-                                            @foreach($types as $type)
-                                                <option value="{{ $type }}" {{ old('type') == $type ? 'selected' : '' }}>{{ $type }}</option>
-                                            @endforeach
-                                        </optgroup>
+                <div>
+                    <label for="propDescInput" class="form-label host-field-label fw-bold mb-1">
+                        Description
+                    </label>
+                    <textarea id="propDescInput"
+                              name="description"
+                              rows="5"
+                              class="form-control host-input rounded-3 @error('description') is-invalid @enderror"
+                              placeholder="Describe the atmosphere, neighborhood, and unique features..."
+                              required>{{ old('description') }}</textarea>
+                    @error('description')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Logistics -->
+        <div class="card border border-light bg-white rounded-3 shadow-sm wizard-step d-none">
+            <div class="card-header bg-white border-bottom border-light px-4 py-3">
+                <h3 class="host-step-heading fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-house-gear"></i>
+                    <span>Logistics &amp; Capacities</span>
+                </h3>
+                <p class="host-step-sub mb-0">
+                    Specify structural category, operational hours, and room capacities.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-6">
+                        <label for="type" class="form-label host-field-label fw-bold mb-1">
+                            Property Type
+                        </label>
+                        <select name="type"
+                                id="type"
+                                class="form-select host-input rounded-3 @error('type') is-invalid @enderror"
+                                required>
+                            <option value="" disabled {{ old('type') ? '' : 'selected' }}>Select property type...</option>
+                            @foreach($propertyTypes as $category => $types)
+                                <optgroup label="{{ ucfirst((string) $category) }}">
+                                    @foreach($types as $type)
+                                        <option value="{{ $type }}" {{ old('type') === $type ? 'selected' : '' }}>
+                                            {{ $type }}
+                                        </option>
                                     @endforeach
-                                </select>
-                                @error('type')<div class="invalid-feedback" style="font-size: 0.725rem;">{{ $message }}</div>@enderror
+                                </optgroup>
+                            @endforeach
+                        </select>
+                        @error('type')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="propAddressInput" class="form-label host-field-label fw-bold mb-1">
+                            Location
+                        </label>
+                        <input id="propAddressInput"
+                               type="text"
+                               name="full_address"
+                               class="form-control host-input rounded-3 @error('full_address') is-invalid @enderror"
+                               value="{{ old('full_address') }}"
+                               placeholder="Street, Barangay, City, Region"
+                               required>
+                        @error('full_address')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <label for="maxGuestsInput" class="form-label host-field-label fw-bold mb-1">
+                            Max Guests
+                        </label>
+                        <input id="maxGuestsInput"
+                               type="number"
+                               min="1"
+                               name="max_guests"
+                               class="form-control host-input rounded-3 @error('max_guests') is-invalid @enderror"
+                               value="{{ old('max_guests', 1) }}"
+                               required>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label for="bedroomsInput" class="form-label host-field-label fw-bold mb-1">
+                            Bedrooms
+                        </label>
+                        <input id="bedroomsInput"
+                               type="number"
+                               min="0"
+                               name="bedrooms"
+                               class="form-control host-input rounded-3 @error('bedrooms') is-invalid @enderror"
+                               value="{{ old('bedrooms', 1) }}"
+                               required>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label for="bedsInput" class="form-label host-field-label fw-bold mb-1">
+                            Beds
+                        </label>
+                        <input id="bedsInput"
+                               type="number"
+                               min="0"
+                               name="beds"
+                               class="form-control host-input rounded-3 @error('beds') is-invalid @enderror"
+                               value="{{ old('beds', 1) }}"
+                               required>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label for="bathroomsInput" class="form-label host-field-label fw-bold mb-1">
+                            Bathrooms
+                        </label>
+                        <input id="bathroomsInput"
+                               type="number"
+                               min="0"
+                               name="bathrooms"
+                               class="form-control host-input rounded-3 @error('bathrooms') is-invalid @enderror"
+                               value="{{ old('bathrooms', 1) }}"
+                               required>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="checkInTimeInput" class="form-label host-field-label fw-bold mb-1">
+                            Check-in Time
+                        </label>
+                        <input id="checkInTimeInput"
+                               type="time"
+                               name="check_in_time"
+                               class="form-control host-input rounded-3"
+                               value="{{ old('check_in_time', '14:00') }}">
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="checkOutTimeInput" class="form-label host-field-label fw-bold mb-1">
+                            Check-out Time
+                        </label>
+                        <input id="checkOutTimeInput"
+                               type="time"
+                               name="check_out_time"
+                               class="form-control host-input rounded-3"
+                               value="{{ old('check_out_time', '12:00') }}">
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="fixedDaysInput" class="form-label host-field-label fw-bold mb-1">
+                            Stay (Min. Days)
+                        </label>
+                        <div class="input-group">
+                            <input id="fixedDaysInput"
+                                   type="number"
+                                   min="1"
+                                   name="fixed_days"
+                                   class="form-control host-input rounded-start-3"
+                                   value="{{ old('fixed_days', 1) }}"
+                                   placeholder="1">
+                            <span class="input-group-text host-input-addon rounded-end-3">Days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Amenities -->
+        <div class="card border border-light bg-white rounded-3 shadow-sm wizard-step d-none">
+            <div class="card-header bg-white border-bottom border-light px-4 py-3">
+                <h3 class="host-step-heading fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-stars"></i>
+                    <span>Amenities &amp; Inclusions</span>
+                </h3>
+                <p class="host-step-sub mb-0">
+                    Toggle features available for your selected property category.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                <div id="amenities-container" class="d-flex flex-wrap gap-2 py-1">
+                    <div class="host-amenities-empty fst-italic">
+                        Please select a Property Type in Step 2 to view available amenities.
+                    </div>
+                </div>
+                <input type="hidden" name="amenities" id="amenities-input" value="{{ old('amenities', '') }}">
+            </div>
+        </div>
+
+        <!-- Step 4: Media & Rates -->
+        <div class="card border border-light bg-white rounded-3 shadow-sm wizard-step d-none">
+            <div class="card-header bg-white border-bottom border-light px-4 py-3">
+                <h3 class="host-step-heading fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-wallet2"></i>
+                    <span>Photos &amp; Nightly Rates</span>
+                </h3>
+                <p class="host-step-sub mb-0">
+                    Upload property gallery photos and configure nightly rates and fee ratios.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <!-- Gallery Upload -->
+                    <div class="col-12 col-md-6">
+                        <label for="images" class="form-label host-field-label fw-bold mb-1">
+                            Property Photos
+                        </label>
+                        <div class="host-upload-zone rounded-3 p-4 text-center position-relative mb-3">
+                            <input type="file"
+                                   name="images[]"
+                                   id="images"
+                                   class="position-absolute opacity-0 w-100 h-100 start-0 top-0 host-upload-input"
+                                   multiple
+                                   accept="image/jpeg,image/png,image/jpg,image/webp,image/avif"
+                                   required>
+                            <div class="host-upload-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-2">
+                                <i class="bi bi-cloud-upload"></i>
                             </div>
-                    
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Location</label>
-                                <input type="text" name="full_address" class="form-control form-control-sm @error('full_address') is-invalid @enderror" value="{{ old('full_address') }}" placeholder="City, Region" required>
-                                @error('full_address')<div class="invalid-feedback" style="font-size: 0.725rem;">{{ $message }}</div>@enderror
+                            <div class="host-upload-title fw-bold mb-1">
+                                Click or drag photos to upload
+                            </div>
+                            <p class="host-upload-hint mb-0">
+                                JPG, PNG, or WEBP up to 5 MB each (max 10 images)
+                            </p>
+                        </div>
+
+                        <div id="image-preview-container" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Pricing & Fee Breakdown -->
+                    <div class="col-12 col-md-6">
+                        <div class="mb-3">
+                            <label for="price_per_night" class="form-label host-field-label fw-bold mb-1">
+                                Base Price per Night
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text host-input-addon rounded-start-3 fw-semibold">&#8369;</span>
+                                <input type="number"
+                                       step="0.01"
+                                       min="0"
+                                       name="price_per_night"
+                                       id="price_per_night"
+                                       class="form-control host-input rounded-end-3 @error('price_per_night') is-invalid @enderror"
+                                       value="{{ old('price_per_night') }}"
+                                       placeholder="0.00"
+                                       required>
                             </div>
                         </div>
-                
+
                         <div class="row g-3 mb-3">
-                            <div class="col-6 col-md-3">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Max Guests</label>
-                                <input type="number" name="max_guests" class="form-control form-control-sm @error('max_guests') is-invalid @enderror" value="{{ old('max_guests', 1) }}" required>
+                            <div class="col-6">
+                                <label for="cleaningFeeInput" class="form-label host-field-label fw-bold mb-1">
+                                    Cleaning Fee
+                                </label>
+                                <input id="cleaningFeeInput"
+                                       type="number"
+                                       step="0.01"
+                                       min="0"
+                                       name="cleaning_fee"
+                                       class="form-control host-input rounded-3"
+                                       value="{{ old('cleaning_fee', 0) }}"
+                                       placeholder="0.00">
                             </div>
-                            <div class="col-6 col-md-3">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Bedrooms</label>
-                                <input type="number" name="bedrooms" class="form-control form-control-sm @error('bedrooms') is-invalid @enderror" value="{{ old('bedrooms', 1) }}" required>
-                            </div>
-                            <div class="col-6 col-md-3">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Beds</label>
-                                <input type="number" name="beds" class="form-control form-control-sm @error('beds') is-invalid @enderror" value="{{ old('beds', 1) }}" required>
-                            </div>
-                            <div class="col-6 col-md-3">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Bathrooms</label>
-                                <input type="number" name="bathrooms" class="form-control form-control-sm @error('bathrooms') is-invalid @enderror" value="{{ old('bathrooms', 1) }}" required>
+
+                            <div class="col-6">
+                                <label for="serviceFeeInput" class="form-label host-field-label fw-bold mb-1">
+                                    Service Fee
+                                </label>
+                                <input id="serviceFeeInput"
+                                       type="number"
+                                       step="0.01"
+                                       min="0"
+                                       name="service_fee"
+                                       class="form-control host-input rounded-3"
+                                       value="{{ old('service_fee', 0) }}"
+                                       placeholder="0.00">
                             </div>
                         </div>
-                
-                        <div class="row g-3">
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Check-in</label>
-                                <input type="time" name="check_in_time" class="form-control form-control-sm" value="{{ old('check_in_time', '14:00') }}">
+
+                        <div class="host-payout-estimate-box rounded-3 border border-light p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2 host-estimate-row">
+                                <span>Platform Fee (3%)</span>
+                                <span class="host-estimate-fee fw-semibold " id="fee-amount">
+                                    - &#8369;0.00
+                                </span>
                             </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Check-out</label>
-                                <input type="time" name="check_out_time" class="form-control form-control-sm" value="{{ old('check_out_time', '12:00') }}">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Stay (Min. Days)</label>
-                                <div class="input-group input-group-sm">
-                                    <input type="number" name="fixed_days" class="form-control form-control-sm" value="{{ old('fixed_days', 1) }}" placeholder="1">
-                                    <span class="input-group-text bg-light text-muted" style="font-size: 0.75rem;">Days</span>
-                                </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top border-light host-estimate-total">
+                                <span class="fw-bold">Your Payout Estimate</span>
+                                <span class="host-estimate-net fw-bold " id="net-earnings">
+                                    &#8369;0.00
+                                </span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="card border bg-white rounded-4 shadow-sm wizard-step d-none" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3 px-4">
-                        <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-stars me-2 text-primary"></i>Amenities</h6>
-                        <p class="text-muted mb-0" style="font-size: 0.75rem;">Select inclusions based on your chosen listing type.</p>
-                    </div>
-                    <div class="card-body p-4 pt-2">
-                        <div id="amenities-container" class="d-flex flex-wrap gap-1 py-2">
-                            <div class="text-muted small py-2 italic">Please select a Property Type first to see available amenities.</div>
-                        </div>
-                        <input type="hidden" name="amenities" id="amenities-input" value="{{ old('amenities', '') }}">
-                    </div>
-                </div>
-
-                <div class="card border bg-white rounded-4 shadow-sm wizard-step d-none" style="border-color: #e2e8f0 !important;">
-                    <div class="card-header bg-white border-0 pt-3 px-4">
-                        <h6 class="fw-bold text-dark m-0" style="font-size: 0.9rem;"><i class="bi bi-wallet2 me-2 text-primary"></i>Photos & Financial Ratios</h6>
-                        <p class="text-muted mb-0" style="font-size: 0.75rem;">Upload media galleries and configure platform fee margins.</p>
-                    </div>
-                    <div class="card-body p-4 pt-2">
-                        <div class="row g-4">
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Property Photos</label>
-                                <div class="upload-zone border border-2 border-dashed rounded-4 p-4 text-center position-relative mb-3 bg-light" style="border-color: #cbd5e1 !important;">
-                                    <input type="file" name="images[]" id="images" class="position-absolute opacity-0 w-100 h-100 start-0 top-0" style="cursor:pointer" multiple accept="image/*" required>
-                                    <i class="bi bi-cloud-upload text-primary opacity-70" style="font-size: 1.75rem;"></i>
-                                    <h6 class="mt-2 fw-bold mb-0" style="font-size: 0.85rem;">Click to upload photos</h6>
-                                    <p class="text-muted small mb-0" style="font-size: 0.7rem;">High-quality JPG or PNG files (Max 10 images)</p>
-                                </div>
-                                <div id="image-preview-container" class="d-flex flex-wrap gap-2"></div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Base Price per Night</label>
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-light border-end-0">₱</span>
-                                        <input type="number" name="price_per_night" id="price_per_night" class="form-control border-start-0 ps-0" value="{{ old('price_per_night') }}" placeholder="0.00" required>
-                                    </div>
-                                </div>
-                                <div class="row g-2">
-                                    <div class="col-6 mb-3">
-                                        <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Cleaning Fee</label>
-                                        <input type="number" name="cleaning_fee" class="form-control form-control-sm" value="{{ old('cleaning_fee', 0) }}" placeholder="0">
-                                    </div>
-                                    <div class="col-6 mb-3">
-                                        <label class="form-label fw-semibold text-secondary" style="font-size: 0.775rem;">Service Fee</label>
-                                        <input type="number" name="service_fee" class="form-control form-control-sm" value="{{ old('service_fee', 0) }}" placeholder="0">
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-light rounded-4 mt-1">
-                                    <div class="d-flex justify-content-between mb-1" style="font-size: 0.75rem;">
-                                        <span class="text-secondary">Platform Fee (3%)</span>
-                                        <span class="text-danger fw-medium" id="fee-amount">- ₱0.00</span>
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center fw-bold" style="font-size: 0.85rem;">
-                                        <span class="text-dark">Your Payout Estimate</span>
-                                        <span class="text-success" id="net-earnings">₱0.00</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </form>
 </div>
-<script>
-    window.amenitiesData = @json($propertyAmenities);
-</script>
-<script src="{{ asset('script/host/property/CreateProperty.js') }}"></script>
+    <script src="{{ asset('script/host/property/CreateProperty.js') }}"></script>
 @endsection

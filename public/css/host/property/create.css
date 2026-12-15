@@ -1,0 +1,237 @@
+/* Host Create Property Wizard (Inherits tokens from host/layout.css) */
+.host-breadcrumb {
+    font-size: 0.74rem;
+}
+
+.host-breadcrumb .breadcrumb-item a {
+    color: var(--admin-primary, #1d6446);
+    font-weight: 600;
+}
+
+.host-create-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-create-alert {
+    font-size: 0.8rem;
+}
+
+/* Header Action Buttons */
+.host-wizard-cancel-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: #ffffff;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-wizard-cancel-btn:hover {
+    color: var(--admin-ink, #13211b);
+    background-color: #eef2f0;
+}
+
+.host-wizard-back-btn {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+.host-wizard-back-btn:hover {
+    background-color: #eef2f0;
+}
+
+.host-wizard-next-btn,
+.host-wizard-submit-btn {
+    font-size: 0.78rem;
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border: 1px solid var(--admin-primary, #1d6446);
+}
+
+.host-wizard-next-btn:hover,
+.host-wizard-submit-btn:hover {
+    color: #ffffff;
+    background-color: var(--admin-primary-hover, #154b34);
+    border-color: var(--admin-primary-hover, #154b34);
+}
+
+/* Stepper */
+.step-indicator {
+    transition: background-color 0.15s ease;
+}
+
+.indicator-circle {
+    width: 26px;
+    height: 26px;
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.step-label {
+    font-size: 0.73rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.step-indicator.active-step {
+    background-color: var(--admin-primary-tint, #eef5f1);
+}
+
+.step-indicator.active-step .indicator-circle {
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.step-indicator.active-step .step-label {
+    color: var(--admin-primary, #1d6446);
+    font-weight: 700;
+}
+
+.step-indicator.completed-step .indicator-circle {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.step-indicator.completed-step .step-label {
+    color: var(--admin-ink, #13211b);
+}
+
+/* Step Card Headers & Fields */
+.host-step-heading {
+    font-size: 0.94rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-step-heading i {
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-step-sub {
+    font-size: 0.76rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-field-label {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-input {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+    padding: 0.55rem 0.8rem;
+}
+
+.host-input:focus {
+    background-color: #ffffff;
+    border-color: var(--admin-primary, #1d6446);
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15);
+}
+
+.host-input-addon {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+/* Amenities Pills */
+.host-amenities-empty {
+    font-size: 0.8rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.btn-amenity {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--admin-ink, #13211b);
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 1px solid var(--admin-border, #dce5e0);
+    padding: 0.4rem 0.85rem;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-amenity:hover {
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: #c6ddd1;
+}
+
+.btn-amenity.is-selected {
+    color: #ffffff;
+    background-color: var(--admin-primary, #1d6446);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+/* Media Upload Zone & Thumbnails */
+.host-upload-zone {
+    background-color: var(--admin-canvas, #f8f9fa);
+    border: 2px dashed #c6ddd1;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.host-upload-zone:hover {
+    background-color: var(--admin-primary-tint, #eef5f1);
+    border-color: var(--admin-primary, #1d6446);
+}
+
+.host-upload-input {
+    cursor: pointer;
+}
+
+.host-upload-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+    color: var(--admin-primary, #1d6446);
+    background-color: var(--admin-primary-tint, #eef5f1);
+}
+
+.host-upload-title {
+    font-size: 0.84rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-upload-hint {
+    font-size: 0.72rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.preview-img {
+    width: 74px;
+    height: 74px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--admin-border, #dce5e0);
+}
+
+/* Payout Estimate Box */
+.host-payout-estimate-box {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-estimate-row {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-estimate-fee {
+    color: #b91c1c;
+}
+
+.host-estimate-total {
+    font-size: 0.86rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-estimate-net {
+    color: var(--admin-primary, #1d6446);
+}

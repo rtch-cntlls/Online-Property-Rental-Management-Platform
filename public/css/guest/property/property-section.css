@@ -1,0 +1,123 @@
+.property-section {
+    background-color: #ffffff;
+}
+
+.property-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--brand-primary, #1d6446);
+}
+
+.property-heading {
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    color: var(--brand-ink, #13211b);
+}
+
+.property-view-all {
+    font-size: 0.82rem;
+    color: var(--brand-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--brand-border, #dce5e0);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.property-view-all:hover {
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border-color: #c3d9ce;
+}
+
+/* Empty State */
+.property-empty-state {
+    background-color: var(--brand-surface, #f8faf9);
+    border-color: var(--brand-border, #dce5e0) !important;
+}
+
+.property-empty-img {
+    opacity: 0.75;
+}
+
+.property-empty-title {
+    font-size: 1rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.property-empty-copy {
+    font-size: 0.85rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+/* Listing Card */
+.property-card-link:focus-visible .property-media-frame {
+    outline: 2px solid var(--brand-primary, #1d6446);
+    outline-offset: 2px;
+}
+
+.property-media-frame {
+    aspect-ratio: 4 / 3;
+    background-color: var(--brand-surface, #f4f7f5);
+    border-color: #e6ede9 !important;
+}
+
+.property-card-img {
+    transition: transform 0.3s ease;
+}
+
+.property-card-link:hover .property-card-img {
+    transform: scale(1.03);
+}
+
+.property-placeholder {
+    font-size: 0.78rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.property-placeholder i {
+    font-size: 1.5rem;
+    color: #96a89f;
+}
+
+.property-title {
+    font-size: 0.96rem;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--brand-ink, #13211b);
+    transition: color 0.15s ease;
+}
+
+.property-card-link:hover .property-title {
+    color: var(--brand-primary, #1d6446);
+}
+
+.property-location {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.property-spec {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.property-price {
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    color: var(--brand-ink, #13211b);
+}
+
+.property-price-unit {
+    font-size: 0.78rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.property-stay-tag {
+    font-size: 0.72rem;
+    color: var(--brand-muted, #5c6f66);
+    background-color: var(--brand-surface, #f4f7f5);
+    border: 1px solid #e3ebe7;
+    border-radius: 6px;
+    padding: 2px 7px;
+}

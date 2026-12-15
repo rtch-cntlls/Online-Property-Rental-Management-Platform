@@ -1,0 +1,116 @@
+/* Host Property Performance Split (Inherits tokens from host/layout.css) */
+.host-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--admin-primary, #1d6446);
+}
+
+.host-section-title {
+    font-size: 0.98rem;
+    letter-spacing: -0.015em;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-perf-subtitle {
+    font-size: 0.78rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-perf-chart-box {
+    background-color: var(--admin-canvas, #f8f9fa);
+}
+
+.host-perf-canvas-wrap {
+    width: 190px;
+    height: 190px;
+}
+
+.host-perf-summary {
+    background-color: var(--admin-primary-tint, #eef5f1);
+}
+
+.host-perf-insight-icon {
+    color: var(--admin-primary, #1d6446);
+    font-size: 0.95rem;
+}
+
+.host-perf-summary-title {
+    font-size: 0.82rem;
+    color: var(--admin-ink, #13211b);
+}
+
+.host-perf-summary-text {
+    font-size: 0.77rem;
+    line-height: 1.5;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-perf-meta-label {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+}
+
+.host-perf-meta-value {
+    font-size: 0.76rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 175px;
+}
+
+.host-perf-table-wrap {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.host-perf-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--admin-canvas, #f8f9fa);
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.host-perf-table tbody td {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    vertical-align: middle;
+}
+
+.host-perf-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.host-perf-prop-name {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    max-width: 150px;
+}
+
+.host-perf-amount {
+    font-size: 0.78rem;
+    color: var(--admin-ink, #13211b);
+    white-space: nowrap;
+}
+
+.host-perf-share {
+    font-size: 0.74rem;
+    color: var(--admin-ink-muted, #52635b);
+    white-space: nowrap;
+}
+
+.host-perf-empty {
+    color: var(--admin-ink-muted, #52635b);
+    font-size: 0.78rem;
+}
+
+.host-perf-empty i {
+    font-size: 1.35rem;
+    color: #93a49b;
+}

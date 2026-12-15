@@ -30,17 +30,6 @@
 }
 
 /* Booking Card */
-.trip-card {
-    border-color: var(--brand-border) !important;
-    box-shadow: 0 10px 26px rgba(19, 33, 27, 0.05);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.trip-card:hover {
-    transform: translateY(-3px);
-    border-color: #b8c9c1 !important;
-    box-shadow: 0 16px 34px rgba(29, 100, 70, 0.1);
-}
 
 .trip-media {
     height: 184px;
@@ -151,12 +140,6 @@
 }
 
 /* Empty & Modal */
-.trip-empty-card {
-    max-width: 500px;
-    border-color: var(--brand-border) !important;
-    box-shadow: 0 12px 30px rgba(19, 33, 27, 0.05);
-}
-
 .trip-empty-title {
     font-size: 1.15rem;
 }

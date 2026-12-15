@@ -34,7 +34,7 @@
         @endphp
 
         <div class="col-md-6 col-xl-4">
-            <article class="dash-prop-card rounded-4 bg-white border-0 h-100 overflow-hidden d-flex flex-column">
+            <article class="dash-prop-card rounded-3 bg-white border-0 h-100 overflow-hidden d-flex flex-column">
                 <div class="dash-prop-media position-relative overflow-hidden">
                     @if($imgUrl)
                         <img src="{{ $imgUrl }}"
@@ -108,7 +108,7 @@
         </div>
     @empty
         <div class="col-12">
-            <div class="dash-empty-box rounded-4 border text-center py-4 px-3">
+            <div class="dash-empty-box rounded-3 border text-center py-4 px-3">
                 <p class="dash-empty-text fw-medium mb-0">No properties have been listed yet.</p>
             </div>
         </div>

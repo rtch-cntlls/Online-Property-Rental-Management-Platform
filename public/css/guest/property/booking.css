@@ -1,0 +1,116 @@
+/* Reserve Booking Modal */
+.guest-reserve-dialog {
+    max-width: 440px;
+}
+
+.guest-reserve-header,
+.guest-reserve-footer {
+    background-color: var(--brand-surface, #f8faf9);
+}
+
+.guest-reserve-header .modal-title {
+    font-size: 0.96rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-reserve-sub {
+    font-size: 0.74rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-reserve-body {
+    background-color: #ffffff;
+}
+
+.guest-reserve-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+    color: var(--brand-primary, #1d6446);
+}
+
+.guest-reserve-optional {
+    letter-spacing: 0;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-reserve-addon {
+    font-size: 0.82rem;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-surface, #f8faf9);
+    border: 1px solid var(--brand-border, #dce5e0);
+}
+
+.guest-reserve-input {
+    font-size: 0.82rem;
+    color: var(--brand-ink, #13211b);
+    background-color: #ffffff;
+    border: 1px solid var(--brand-border, #dce5e0);
+}
+
+.guest-reserve-input:focus {
+    background-color: #ffffff;
+    border-color: var(--brand-primary, #1d6446);
+    box-shadow: 0 0 0 0.2rem rgba(29, 100, 70, 0.15);
+}
+
+.guest-reserve-textarea {
+    min-height: 78px;
+    resize: vertical;
+}
+
+.guest-reserve-hint {
+    font-size: 0.72rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-reserve-meta-box,
+.guest-reserve-summary {
+    background-color: var(--brand-surface, #f8faf9);
+    border-color: #e6ede9 !important;
+}
+
+.guest-reserve-meta-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-reserve-meta-val {
+    font-size: 0.84rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-reserve-limit-tag {
+    font-size: 0.64rem;
+    color: var(--brand-primary, #1d6446);
+    background-color: var(--brand-primary-tint, #eef5f1);
+    border: 1px solid #c6ddd1;
+    padding: 1px 6px;
+}
+
+.guest-reserve-line {
+    font-size: 0.78rem;
+    color: var(--brand-muted, #5c6f66);
+}
+
+.guest-reserve-line span:last-child {
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-reserve-total {
+    font-size: 0.9rem;
+    color: var(--brand-ink, #13211b);
+}
+
+.guest-reserve-submit-btn {
+    font-size: 0.84rem;
+    color: #ffffff;
+    background-color: var(--brand-primary, #1d6446);
+    border: 1px solid var(--brand-primary, #1d6446);
+}
+
+.guest-reserve-submit-btn:hover {
+    color: #ffffff;
+    background-color: var(--brand-primary-hover, #154b34);
+    border-color: var(--brand-primary-hover, #154b34);
+}
