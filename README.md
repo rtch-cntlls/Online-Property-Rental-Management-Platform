@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/landing.png>" alt="E-Rent Banner" width="100%">
+  <img src="public/images/landing.png" alt="E-Rent Banner" width="100%">
 </p>
 
 # E-Rent
